@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>O Cofre das Moedas Gulosas</title>
 <meta name="theme-color" content="#0f1e3d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Cofre">
 <meta name="application-name" content="Cofre das Moedas">
 <meta name="format-detection" content="telephone=no">
@@ -33,7 +33,7 @@ body{-webkit-user-select:none;user-select:none}
 input{-webkit-user-select:text;user-select:text}
 html,body{margin:0;padding:0;overscroll-behavior-y:none;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:17px;line-height:1.45}
 body{min-height:100%;background-image:radial-gradient(rgba(255,255,255,.05) 1.5px,transparent 1.5px);background-size:16px 16px}
-#app{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom))}
+#app{max-width:480px;margin:0 auto;padding:0 18px calc(130px + env(safe-area-inset-bottom))}
 #app.nobar{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 .px{image-rendering:pixelated;image-rendering:crisp-edges}
 h1,h2,h3{font-family:var(--font-d);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
@@ -1405,7 +1405,7 @@ function logoHTML(){
    '<span class="t2">COFRE DAS</span><span class="t3">MOEDAS<br>GULOSAS</span></div>';
 }
 
-const APP_VER='1.6.0',IG_URL='https://www.instagram.com/jp.digitaal/';
+const APP_VER='1.6.1',IG_URL='https://www.instagram.com/jp.digitaal/';
 function sp(){return P.av.g==='m'?'Seu personagem':'Sua personagem';}
 function fixAvName(){if(FI.avatar)FI.avatar.nome=P.av.g==='m'?'Meu personagem':'Minha personagem';if(FI.tapete)FI.tapete.nome=P.av.g==='m'?'Tapete azul':'Tapete rosa';}
 function hasSave(){return !!(P.intro||P.corretas>0||P.moedas>0);}
