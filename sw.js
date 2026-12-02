@@ -1,10 +1,11 @@
 /* Service worker do Cofre das Moedas Gulosas: guarda tudo no aparelho para jogar sem internet. */
-const VERSION='cofre-70b9eedaf3';
-const CORE=["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "fonts/AtkinsonHyperlegible-400.woff2", "fonts/AtkinsonHyperlegible-700.woff2", "fonts/PressStart2P-400.woff2", "audio/acerto_1.mp3", "audio/acerto_2.mp3", "audio/acerto_3.mp3", "audio/acerto_4.mp3", "audio/acerto_5.mp3", "audio/acerto_6.mp3", "audio/acerto_7.mp3", "audio/acerto_8.mp3", "audio/bau.mp3", "audio/boas_vindas.mp3", "audio/compra.mp3", "audio/compra_2.mp3", "audio/dica_1.mp3", "audio/erro_1.mp3", "audio/erro_2.mp3", "audio/erro_3.mp3", "audio/erro_4.mp3", "audio/erro_5.mp3", "audio/erro_6.mp3", "audio/fim_ok.mp3", "audio/fim_ok_2.mp3", "audio/fim_ok_3.mp3", "audio/fim_pouco.mp3", "audio/fim_tempo.mp3", "audio/fim_zero.mp3", "audio/intro_2.mp3", "audio/intro_3.mp3", "audio/intro_4.mp3", "audio/intro_5.mp3", "audio/intro_6.mp3", "audio/missao_cie.mp3", "audio/missao_cie_2.mp3", "audio/missao_his.mp3", "audio/missao_his_2.mp3", "audio/missao_mat.mp3", "audio/missao_mat_2.mp3", "audio/missao_por.mp3", "audio/missao_por_2.mp3", "audio/missao_rapido.mp3", "audio/missao_rapido_2.mp3", "audio/missao_rev.mp3", "audio/missao_rev_2.mp3", "audio/nivel.mp3", "audio/pausa.mp3", "audio/sequencia.mp3", "audio/sequencia_2.mp3", "audio/vale.mp3", "audio/volta_1.mp3", "audio/volta_2.mp3", "audio/volta_3.mp3", "audio/volta_4.mp3"];
+const VERSION='cofre-1db51572df';
+const CORE=["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "fonts/AtkinsonHyperlegible-400.woff2", "fonts/AtkinsonHyperlegible-700.woff2", "fonts/PressStart2P-400.woff2", "audio/acerto_1.mp3", "audio/acerto_2.mp3", "audio/acerto_3.mp3", "audio/acerto_4.mp3", "audio/acerto_5.mp3", "audio/acerto_6.mp3", "audio/acerto_7.mp3", "audio/acerto_8.mp3", "audio/bau.mp3", "audio/boas_vindas.mp3", "audio/compra.mp3", "audio/compra_2.mp3", "audio/dica_1.mp3", "audio/erro_1.mp3", "audio/erro_2.mp3", "audio/erro_3.mp3", "audio/erro_4.mp3", "audio/erro_5.mp3", "audio/erro_6.mp3", "audio/fim_ok.mp3", "audio/fim_ok_2.mp3", "audio/fim_ok_3.mp3", "audio/fim_pouco.mp3", "audio/fim_tempo.mp3", "audio/fim_zero.mp3", "audio/intro_2.mp3", "audio/intro_3.mp3", "audio/intro_4.mp3", "audio/intro_5.mp3", "audio/intro_6.mp3", "audio/missao_cie.mp3", "audio/missao_cie_2.mp3", "audio/missao_his.mp3", "audio/missao_his_2.mp3", "audio/missao_mat.mp3", "audio/missao_mat_2.mp3", "audio/missao_por.mp3", "audio/missao_por_2.mp3", "audio/missao_rapido.mp3", "audio/missao_rapido_2.mp3", "audio/missao_rev.mp3", "audio/missao_rev_2.mp3", "audio/musica_fundo.mp3", "audio/nivel.mp3", "audio/pausa.mp3", "audio/sequencia.mp3", "audio/sequencia_2.mp3", "audio/vale.mp3", "audio/volta_1.mp3", "audio/volta_2.mp3", "audio/volta_3.mp3", "audio/volta_4.mp3"];
 
 self.addEventListener('install',function(e){
-  e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(CORE);}).then(function(){return self.skipWaiting();}));
+  e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(CORE);}).then(function(){if(!self.registration.active)return self.skipWaiting();}));
 });
+self.addEventListener('message',function(e){if(e.data==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==VERSION;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));
 });
@@ -33,6 +34,7 @@ self.addEventListener('fetch',function(e){
   if(req.method!=='GET')return;
   const url=new URL(req.url);
   if(url.origin!==location.origin)return;
+  if(url.pathname.endsWith('version.json')){e.respondWith(fetch(req,{cache:'no-store'}).catch(function(){return new Response('{}',{status:503});}));return;}
   e.respondWith((async function(){
     const cache=await caches.open(VERSION);
     let hit=await cache.match(req,{ignoreSearch:true});
