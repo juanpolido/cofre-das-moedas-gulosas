@@ -110,6 +110,34 @@ canvas.stage,canvas.rwd{width:min(100%,calc(22svh * 1.875));min-width:220px;marg
 @keyframes floaty{50%{transform:translateY(-8px)}}
 .splash{min-height:calc(100vh - 40px);display:flex;flex-direction:column;justify-content:center;gap:26px;padding:calc(28px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom))}
 
+
+/* ===== abertura JP Digital ===== */
+#boot{position:fixed;inset:0;z-index:100;background:#301738;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#FCF9FC;text-align:center;cursor:pointer;transition:opacity .45s ease;padding:24px}
+#boot.out{opacity:0;pointer-events:none}
+#boot .b-by{font:700 13px var(--font-d);letter-spacing:.32em;text-transform:uppercase;color:#d9c3e3;opacity:0;animation:bIn .6s ease .35s forwards}
+#boot .b-name{display:flex;gap:.02em;font:700 clamp(40px,13vw,64px)/1 var(--font-d);letter-spacing:.06em}
+#boot .b-name span{opacity:0;transform:translateY(14px) scale(.9);animation:bLet .5s cubic-bezier(.2,.9,.3,1.2) forwards}
+#boot .b-name .sp{width:.35em}
+#boot .b-line{height:4px;width:0;background:linear-gradient(90deg,transparent,#c58ae6,#FCF9FC,#c58ae6,transparent);animation:bLine .9s ease 1.5s forwards}
+#boot .b-tag{font:400 15px var(--font-d);color:#d9c3e3;opacity:0;animation:bIn .6s ease 1.9s forwards}
+#boot .b-skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));font:400 13px var(--font-d);color:#a98bb8;opacity:0;animation:bIn .5s ease 1s forwards}
+@keyframes bIn{to{opacity:1}}
+@keyframes bLet{to{opacity:1;transform:none}}
+@keyframes bLine{to{width:min(260px,70vw)}}
+@media (prefers-reduced-motion:reduce){#boot *{animation:none!important;opacity:1!important;transform:none!important}#boot .b-line{width:min(260px,70vw)!important}}
+
+/* ===== menu inicial ===== */
+.menu{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:calc(22px + env(safe-area-inset-top)) 0 calc(22px + env(safe-area-inset-bottom))}
+.menu .logo{margin-bottom:10px}
+.menu .btn{margin-bottom:12px}
+.menu .btn small{display:block;font:400 13px var(--font-d);opacity:.8;margin-top:2px}
+.menu .btn.has-sub{flex-direction:column;gap:0}
+a.btn{text-decoration:none}
+.menu-foot{margin-top:10px;text-align:center;font-size:14px;color:var(--muted)}
+.menu-foot b{color:var(--ink)}
+.about p{font-size:17px}
+.about a{color:var(--sky);font-weight:700}
+
 /* abas */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:4px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
 .tabs>div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -235,6 +263,7 @@ canvas.avprev{height:min(22svh,160px);width:auto;aspect-ratio:1/2}
 </head>
 <body>
 <div id="app"></div>
+<div id="boot" role="img" aria-label="Jogo desenvolvido por JP Digital"><div class="b-by">Jogo desenvolvido por</div><div class="b-name" aria-hidden="true"><span style="animation-delay:.75s">J</span><span style="animation-delay:.85s">P</span><span class="sp"></span><span style="animation-delay:.95s">D</span><span style="animation-delay:1.03s">I</span><span style="animation-delay:1.11s">G</span><span style="animation-delay:1.19s">I</span><span style="animation-delay:1.27s">T</span><span style="animation-delay:1.35s">A</span><span style="animation-delay:1.43s">L</span></div><div class="b-line"></div><div class="b-tag">Design e desenvolvimento web</div><div class="b-skip">toque para pular</div></div>
 <div id="modal"></div>
 <script>
 (function(){
@@ -1140,10 +1169,16 @@ function logoHTML(){
    '<span class="t2">COFRE DAS</span><span class="t3">MOEDAS<br>GULOSAS</span></div>';
 }
 
+const APP_VER='1.1.0',IG_URL='https://www.instagram.com/jp.digitaal/';
+function hasSave(){return !!(P.intro||P.corretas>0||P.moedas>0);}
 function viewSplash(){
-  return '<div class="splash">'+logoHTML()+
-   '<div class="roomwrap pb-flat"><canvas class="room" width="120" height="100" role="img" aria-label="Sua base em pixel art"></canvas></div>'+
-   '<div><button class="btn gold" data-act="jogar">'+(P.intro?'Continuar aventura':'Começar aventura')+'</button></div></div>';
+  const sv=hasSave();
+  return '<div class="menu">'+logoHTML()+
+   '<button class="btn '+(sv?'':'gold ')+'pb" data-act="novo">Novo jogo</button>'+
+   '<button class="btn '+(sv?'gold ':'')+'has-sub pb" data-act="jogar"'+(sv?'':' disabled')+'>Continuar'+(sv?(P.nome?'<small>'+esc(P.nome)+' · '+P.moedas+' moedas</small>':'<small>'+P.moedas+' moedas</small>'):'<small>nenhum jogo salvo ainda</small>')+'</button>'+
+   '<button class="btn pb" data-act="sobre">Sobre o jogo</button>'+
+   '<a class="btn grape pb" href="'+IG_URL+'" target="_blank" rel="noopener">Conhecer a JP Digital</a>'+
+   '<p class="menu-foot">Jogo gratuito, desenvolvido por <b>JP Digital</b> · v'+APP_VER+'</p></div>';
 }
 
 function viewBase(){
@@ -1452,7 +1487,7 @@ function installBox(){
 function modalSettings(){
   const tg=(id,rot,on)=>'<div class="toggle"><span>'+rot+'</span><button class="btn sm '+(on?'mint':'')+' pb-flat" data-act="tgl" data-id="'+id+'" aria-pressed="'+on+'">'+(on?'Ligado':'Desligado')+'</button></div>';
   modal('<h2>Opções</h2>'+tg('sons','Sons',P.sons)+tg('voz','Falas gravadas do guia',P.voz)+(TTS?tg('vozAparelho','Voz do aparelho quando não houver gravação',P.vozAparelho)+tg('leAuto','Ler perguntas em voz alta sozinho',P.leAuto):'')+tg('reduz','Menos animações',P.reduz)+
-   installBox()+'<p class="small muted">Seu progresso fica salvo neste aparelho.</p><button class="btn coral pb" data-act="reset">Recomeçar do zero</button><button class="btn gold pb" data-act="close">Fechar</button>');
+   installBox()+'<p class="small muted">Seu progresso fica salvo neste aparelho.</p><button class="btn pb" data-act="menu">Voltar ao menu</button><button class="btn coral pb" data-act="reset">Recomeçar do zero</button><button class="btn gold pb" data-act="close">Fechar</button>');
 }
 const INTRO=['boas_vindas','intro_2','intro_3','intro_4','intro_5','intro_6'];
 let INTRO_I=0;
@@ -1529,6 +1564,20 @@ function equip(kind,i){
 }
 const ACT={
   jogar:function(){V.splash=false;if(P.intro){V.say=say(rid('volta',4));render();}else{render();modalIntro(0);}},
+  novo:function(){
+    if(!hasSave()){ACT.novo2();return;}
+    modal('<h2>Começar um jogo novo?</h2><p>Isso apaga as moedas, os itens e o progresso deste aparelho.</p><button class="btn coral pb" data-act="novo2">Sim, começar do zero</button><button class="btn pb" data-act="close">Voltar</button>');
+  },
+  novo2:function(){P=padrao();save();V.m=null;V.sel=null;V.tab='base';V.splash=false;modal('');render();modalIntro(0);},
+  sobre:function(){
+    modal('<div class="about stack" style="padding:0;gap:12px"><h2>Sobre o jogo</h2>'+
+     '<p>Oi! Eu sou o Juan, da JP Digital. Já fui aluno da Etec e sei o frio na barriga que o vestibulinho dá.</p>'+
+     '<p>Fiz este jogo para ajudar o pessoal que vai fazer a prova. É de graça, sem anúncio e sem cadastro: seu progresso fica salvo só no seu aparelho.</p>'+
+     '<p>As perguntas vêm de provas reais. Estude um pouquinho todo dia, junte moedas e boa sorte!</p>'+
+     '<p class="small muted">Desenvolvido por JP Digital · versão '+APP_VER+'</p></div>'+
+     '<a class="btn grape pb" href="'+IG_URL+'" target="_blank" rel="noopener">Conhecer a JP Digital</a><button class="btn gold pb" data-act="close">Fechar</button>');
+  },
+  menu:function(){modal('');V.m=null;clearInterval(TM);V.splash=true;render();},
   introgo:function(){modalIntro(INTRO_I+1);},
   introagain:function(){modalIntro(INTRO_I);},
   introskip:function(){modalIntro(INTRO.length-1);},
@@ -1649,6 +1698,14 @@ document.addEventListener('input',e=>{
 V.say={id:'volta_1',txt:FALAS.volta_1};
 syncLevel();
 render();
+(function(){
+  const b=document.getElementById('boot');if(!b)return;
+  const rm=P.reduz||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+  let done=false;
+  function fim(){if(done)return;done=true;b.classList.add('out');setTimeout(()=>b.remove(),500);}
+  b.addEventListener('click',fim);document.addEventListener('keydown',fim,{once:true});
+  setTimeout(fim,rm?1400:3400);
+})();
 
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 })();
