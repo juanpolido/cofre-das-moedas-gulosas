@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O Cofre das Moedas Gulosas</title>
+<meta name="theme-color" content="#0f1e3d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cofre">
+<meta name="application-name" content="Cofre das Moedas">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/PressStart2P-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/AtkinsonHyperlegible-400.woff2) format('woff2');}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/AtkinsonHyperlegible-700.woff2) format('woff2');}
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/PressStart2P-400.woff2) format('woff2');}
+/* Layout: coluna única para celular. Topo fixo com moedas, sala em pixel art como destaque, abas grandes na base. Bordas feitas de sombras duras para o visual de pixel. */
+:root{
+  --bg:#0f1e3d; --panel:#1b3262; --panel-2:#27478a; --ink:#fff7e3; --muted:#b9c8e6; --line:#07101f;
+  --gold:#ffcf3a; --coral:#ff5d8f; --mint:#36e2a3; --sky:#4cc9f0; --grape:#8f6bff;
+  --font-d:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif; --font-p:'Press Start 2P',ui-monospace,monospace; --font-b:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font-family:inherit;-webkit-user-select:none;user-select:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-touch-callout:none}
+body{-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+html,body{margin:0;padding:0;overscroll-behavior-y:none;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:17px;line-height:1.45}
+body{min-height:100%;background-image:radial-gradient(rgba(255,255,255,.05) 1.5px,transparent 1.5px);background-size:16px 16px}
+#app{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom))}
+#app.nobar{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+h1,h2,h3{font-family:var(--font-d);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:24px;color:var(--gold)}
+h3{font-size:21px}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* caixas de pixel */
+.pb{border:0;border-radius:0;box-shadow:-4px 0 0 0 var(--line),4px 0 0 0 var(--line),0 -4px 0 0 var(--line),0 4px 0 0 var(--line),inset 0 -4px 0 0 rgba(0,0,0,.25),inset 0 4px 0 0 rgba(255,255,255,.14),0 8px 0 0 rgba(0,0,0,.35)}
+.pb-flat{box-shadow:-4px 0 0 0 var(--line),4px 0 0 0 var(--line),0 -4px 0 0 var(--line),0 4px 0 0 var(--line),inset 0 -4px 0 0 rgba(0,0,0,.25),inset 0 4px 0 0 rgba(255,255,255,.14)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 0 12px;background:var(--bg);border-bottom:4px solid var(--line)}
+.mini-logo{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.mini-logo img{width:36px;height:34px;flex:none}
+.mini-logo span{font-family:var(--font-p);font-size:8px;line-height:1.7;color:var(--gold);text-shadow:2px 2px 0 var(--line)}
+.coins{display:flex;align-items:center;gap:8px;background:var(--panel);padding:6px 12px;font-family:var(--font-d);font-weight:700;font-size:22px;margin:4px}
+.coins img{width:32px;height:32px}
+.icon-btn{width:48px;height:48px;background:var(--panel);color:var(--ink);font:700 13px var(--font-d);cursor:pointer;margin:4px}
+
+/* botões */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 8px);margin:4px 4px 8px;min-height:58px;padding:12px 16px;background:var(--panel-2);color:var(--ink);font:700 20px/1.15 var(--font-d);cursor:pointer;text-align:center;position:relative}
+.btn:active{transform:translateY(4px);box-shadow:-4px 0 0 0 var(--line),4px 0 0 0 var(--line),0 -4px 0 0 var(--line),0 4px 0 0 var(--line),inset 0 -4px 0 0 rgba(0,0,0,.25)}
+.btn.gold{background:var(--gold);color:#2a1d00}
+.btn.mint{background:var(--mint);color:#04281c}
+.btn.coral{background:var(--coral);color:#3a0618}
+.btn.grape{background:var(--grape);color:#fff}
+.btn.ghost{background:transparent;box-shadow:-4px 0 0 0 var(--panel-2),4px 0 0 0 var(--panel-2),0 -4px 0 0 var(--panel-2),0 4px 0 0 var(--panel-2)}
+.btn.sm{min-height:46px;font-size:17px;padding:8px 14px;width:auto;margin:4px 4px 8px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+.stack{display:flex;flex-direction:column;gap:16px;padding:18px 0 4px}
+.row{display:flex;gap:12px}
+.row>*{flex:1;min-width:0}
+
+/* cartões */
+.card{background:var(--panel);padding:16px;margin:4px}
+.card.hot{background:#2a3f7a;box-shadow:-4px 0 0 0 var(--gold),4px 0 0 0 var(--gold),0 -4px 0 0 var(--gold),0 4px 0 0 var(--gold),0 8px 0 0 var(--line)}
+.roomwrap{background:#09142b;margin:4px;overflow:hidden}
+canvas.room,canvas.stage,canvas.rwd{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+canvas.stage,canvas.rwd{width:min(100%,calc(22svh * 1.875));min-width:220px;margin:0 auto}
+@media (max-height:700px){canvas.stage{width:min(100%,calc(19svh * 1.875))}}
+.bubble{display:flex;gap:12px;align-items:center;background:var(--ink);color:#1b1430;padding:10px 14px;margin:4px;position:relative}
+.bubble canvas{flex:none;width:64px;height:60px;image-rendering:pixelated}
+.bubble p{font-size:17px;line-height:1.35;font-weight:700}
+.bar{height:20px;background:#09142b;margin:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--mint) 0 12px,#27c98c 12px 16px)}
+.lvl{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:10px}
+.lvl b{font-family:var(--font-d);font-size:20px;color:var(--mint)}
+
+/* logo */
+.logo{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;position:relative}
+.logo .t1{font-family:var(--font-p);font-size:11px;color:var(--sky);text-shadow:2px 2px 0 var(--line)}
+.logo .t2,.logo .t3{font-family:var(--font-p);font-size:25px;line-height:1.25;color:var(--gold);text-shadow:-3px -3px 0 var(--line),3px -3px 0 var(--line),-3px 3px 0 var(--line),3px 3px 0 var(--line),0 6px 0 #b86a14,0 9px 0 var(--line)}
+.logo .t3{color:#ff9bc0;text-shadow:-3px -3px 0 var(--line),3px -3px 0 var(--line),-3px 3px 0 var(--line),3px 3px 0 var(--line),0 6px 0 #b0305d,0 9px 0 var(--line)}
+.logo .mascot{width:128px;height:120px;image-rendering:pixelated}
+.intro-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px}
+.intro-hero img{width:128px;height:120px;image-rendering:pixelated;animation:boia 1.6s ease-in-out infinite}
+@keyframes boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.intro-hero img{animation:none}}
+.intro-cap{background:var(--ink);color:#1b1430;padding:12px 14px;width:100%;position:relative}
+.intro-cap .who{display:inline-block;font-family:var(--font-p);font-size:10px;color:#fff;background:var(--coral);padding:5px 7px;margin:-24px 0 8px;letter-spacing:.5px}
+.intro-cap p{font-size:18px;font-weight:700;line-height:1.4}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:10px;height:10px;background:#27478a}.dots i.on{background:var(--gold)}
+.intro-row{display:flex;gap:10px}.intro-row .btn{flex:1}
+.intro-row .btn[aria-pressed="true"]{background:var(--mint);color:#04281c}
+.intro-row .btn[aria-pressed="true"]::before{content:'✓ '}
+.logo .coinfly{position:absolute;width:32px;height:32px;image-rendering:pixelated}
+.cf1{left:6%;top:30px;animation:floaty 2.2s steps(4) infinite}
+.cf2{right:8%;top:6px;animation:floaty 2.6s steps(4) infinite .6s}
+.cf3{right:14%;top:96px;animation:floaty 2s steps(4) infinite 1s}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.splash{min-height:calc(100vh - 40px);display:flex;flex-direction:column;justify-content:center;gap:26px;padding:calc(28px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom))}
+
+/* abas */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:4px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.tabs>div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tab{min-height:56px;background:var(--panel);color:var(--muted);font:700 17px var(--font-d);cursor:pointer;display:flex;align-items:center;justify-content:center;margin:4px}
+.tab[aria-current="page"]{background:var(--gold);color:#2a1d00}
+
+/* missões */
+.mission{display:flex;flex-direction:column;gap:10px}
+.mission .tag{align-self:flex-start;font:700 13px var(--font-d);letter-spacing:.08em;padding:2px 8px;background:var(--line);color:var(--sky)}
+.dom{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:14px;font-weight:700;padding:3px 10px;background:var(--panel-2)}
+.chip.ok{background:var(--mint);color:#04281c}
+.chip.rev{background:var(--coral);color:#3a0618}
+.chip.pra{background:var(--gold);color:#2a1d00}
+
+/* jogo */
+.locks{display:flex;gap:8px;align-items:center;justify-content:center}
+.locks img{width:30px;height:34px}
+.qcard{padding:16px}
+.qtxt{font-size:21px;font-weight:700;line-height:1.35;margin-bottom:14px}
+.alts{display:flex;flex-direction:column;gap:12px}
+.alt{display:flex;gap:12px;align-items:center;min-height:62px;padding:10px 14px;text-align:left;background:var(--panel-2);color:var(--ink);font:700 19px/1.25 var(--font-b);cursor:pointer;width:calc(100% - 8px);margin:4px 4px 6px}
+.alt .l{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--line);font-family:var(--font-p);font-size:11px;color:var(--gold)}
+.alt:active{transform:translateY(4px)}
+.alt.good{background:var(--mint);color:#04281c}
+.alt.miss{background:#74335a}
+.alt.gone{opacity:.28;text-decoration:line-through}
+.alt[disabled]{cursor:default}
+.tools{display:flex;gap:10px;margin-top:10px}
+.fb{padding:12px 14px;margin:4px}
+.fb.ok{background:#0f5a45}
+.fb.no{background:#4b2a52}
+.fb b{display:block;font:700 21px var(--font-d);margin-bottom:4px}
+.timer{height:16px}
+.timer>i{background:var(--gold);transition:width 1s linear}
+.streak{display:flex;gap:6px;justify-content:center;align-items:center;font:700 15px var(--font-d);color:var(--muted)}
+.streak i{width:14px;height:14px;background:#2a3f7a;display:inline-block}
+.streak i.on{background:var(--gold)}
+
+/* cofre numérico e linha do tempo */
+.safe{display:flex;gap:8px;justify-content:center;margin:2px 0 14px}
+.safe .d{width:50px;height:64px;background:#09142b;display:grid;place-items:center;font:700 38px var(--font-p);color:var(--mint);box-shadow:-4px 0 0 0 var(--line),4px 0 0 0 var(--line),0 -4px 0 0 var(--line),0 4px 0 0 var(--line)}
+.safe .d.pre{color:var(--gold)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.key{min-height:60px;background:var(--panel-2);color:var(--ink);font:700 28px var(--font-d);cursor:pointer;margin:4px}
+.key:active{transform:translateY(4px)}
+.key.ok{background:var(--gold);color:#2a1d00;font-size:20px}
+.key.del{background:var(--coral);color:#3a0618;font-size:18px}
+.unit{text-align:center;color:var(--muted);margin-bottom:8px}
+.slots{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.slot{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 10px;background:#09142b;width:calc(100% - 8px);margin:4px;color:var(--ink);font:700 17px var(--font-b);text-align:left}
+.slot .n{flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--line);font-family:var(--font-p);font-size:11px;color:var(--gold)}
+.slot.fill{background:var(--panel-2);cursor:pointer}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chipbtn{min-height:56px;padding:8px 12px;background:var(--grape);color:#fff;font:700 17px var(--font-b);text-align:left;cursor:pointer;width:calc(100% - 8px);margin:4px}
+.chipbtn[disabled]{opacity:.25}
+
+/* loja */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg .btn{min-height:50px;margin-bottom:6px}
+.seg .btn[aria-pressed="true"]{background:var(--gold);color:#2a1d00}
+.subseg{display:flex;gap:8px;flex-wrap:wrap}
+.subseg .btn{flex:1 1 auto;min-width:80px}
+.subseg .btn[aria-pressed="true"]{background:var(--mint);color:#04281c}
+.item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--panel-2);margin:4px 4px 8px;flex-wrap:wrap}
+.item.sel{background:#3a5aa8;box-shadow:-4px 0 0 0 var(--gold),4px 0 0 0 var(--gold),0 -4px 0 0 var(--gold),0 4px 0 0 var(--gold)}
+.item .n{flex:1;min-width:110px;font-weight:700}
+.item .n small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.item .acts{display:flex;gap:6px}
+.sw{display:inline-block;width:34px;height:34px;flex:none;box-shadow:-3px 0 0 0 var(--line),3px 0 0 0 var(--line),0 -3px 0 0 var(--line),0 3px 0 0 var(--line)}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin:4px 4px 8px}
+.swatches button{width:46px;height:46px;cursor:pointer;box-shadow:-3px 0 0 0 var(--line),3px 0 0 0 var(--line),0 -3px 0 0 var(--line),0 3px 0 0 var(--line)}
+.swatches button[aria-pressed="true"]{outline:4px solid var(--gold);outline-offset:3px}
+.sticky-room{position:sticky;top:var(--hh,64px);z-index:15;background:var(--bg);padding:10px 0 12px}
+.deco{display:flex;gap:12px;align-items:stretch}
+.deco .roomwrap{flex:1 1 auto;min-width:0;margin:4px}
+.dpad{flex:0 0 112px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.dpad .g{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.dpad .btn{min-height:46px;font-size:22px;padding:4px;margin:2px 2px 4px;width:calc(100% - 4px)}
+.dpad .btn.t{font-size:15px}
+.dpad p{font-size:13px;color:var(--muted);text-align:center;line-height:1.3}
+.avbox{display:grid;place-items:center;background:#09142b;padding:6px;margin:4px;flex:0 0 auto}
+canvas.avprev{width:80px;height:160px;image-rendering:pixelated}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px}
+.opt{background:var(--panel-2);padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font:700 14px/1.2 var(--font-b);cursor:pointer;text-align:center;min-height:116px;position:relative}
+.opt img{width:64px;height:64px}
+.opt[aria-pressed="true"]{background:var(--mint);color:#04281c}
+.opt .pr{font-size:13px;color:var(--gold);font-weight:700}
+.opt[aria-pressed="true"] .pr{color:#04281c}
+input[type=text],input[type=number]{width:calc(100% - 8px);margin:4px;min-height:50px;padding:8px 12px;border:0;background:#09142b;color:var(--ink);font:700 18px var(--font-b);box-shadow:-4px 0 0 0 var(--line),4px 0 0 0 var(--line),0 -4px 0 0 var(--line),0 4px 0 0 var(--line)}
+
+/* missão: topo fixo com cena, para a reação ficar sempre visível */
+.mtop{position:sticky;top:0;z-index:15;background:var(--bg);padding-bottom:8px;border-bottom:4px solid var(--line);margin:0 -18px;padding-left:18px;padding-right:18px}
+.mbar{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 0 0}
+.mbar .btn{flex:0 0 auto;min-height:44px;margin:4px 4px 6px;font-size:17px}
+.mbar .coins{margin-left:auto;font-size:19px;padding:4px 10px}
+.mbar .coins img{width:32px;height:32px}
+.obj{font:700 18px/1.25 var(--font-d);color:var(--gold);text-align:center;margin:8px 0 6px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.lrow .locks img{width:24px;height:27px}
+.streak{font-size:13px}
+.flash{min-height:30px;margin:4px 4px 0;padding:3px 12px;font-weight:700;color:#2a1d00;opacity:0;transition:opacity .2s}
+.flash.on{background:var(--gold);opacity:1}
+.after{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+/* janelas baixas: o quarto fixo não pode comer a lista de opções */
+.deco .roomwrap canvas.room{width:auto;max-width:100%;height:min(22svh,200px);margin:0 auto}
+canvas.avprev{height:min(22svh,160px);width:auto;aspect-ratio:1/2}
+@media (max-height:640px){.sticky-room{position:static}}
+/* modal e aviso */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,10,22,.8);display:flex;align-items:flex-end;justify-content:center;padding:20px}
+.modal .box{width:100%;max-width:480px;max-height:88%;overflow:auto;background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:14px;margin-bottom:env(safe-area-inset-bottom)}
+.toast{position:fixed;left:50%;top:calc(var(--hh,0px) + 10px);transform:translateX(-50%);z-index:60;background:var(--gold);color:#2a1d00;padding:8px 14px;font-weight:700;max-width:88%;text-align:center;pointer-events:none}
+.pop{position:fixed;z-index:70;transform:translateX(-50%);display:flex;align-items:center;gap:4px;font-family:var(--font-p);font-size:13px;color:var(--gold);text-shadow:2px 2px 0 var(--line);pointer-events:none;animation:up .9s steps(6) forwards}
+.pop img{width:16px;height:16px}
+@keyframes up{0%{opacity:0;transform:translate(-50%,8px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-30px)}}
+.shake{animation:shake .35s steps(4)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px}
+.big{font-family:var(--font-p);font-size:18px;color:var(--gold)}
+.reduz *,.reduz *::before{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.pop,.logo .coinfly,.shake{animation:none!important}.timer>i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<script>
+(function(){
+'use strict';
+
+/* ================= dados ================= */
+const SAVE='cofre-moedas-gulosas-v2';
+
+const QS=[
+ {id:'m1',mat:'mat',t:'num',tema:'Porcentagem',q:'Uma blusa custa R$ 80,00 e está com 25% de desconto. Quanto ela custa agora? (só o número de reais)',ans:'60',unit:'reais',exp:'25% de 80 é 20, porque 25% é a quarta parte. Então 80 − 20 = 60.',dica:'25% é o mesmo que dividir por 4.'},
+ {id:'m2',mat:'mat',t:'mc',tema:'Razão',q:'Numa sala há 12 meninas e 18 meninos. Qual é a razão entre o número de meninas e o total de alunos?',o:['2/3','2/5','3/5','3/2'],c:1,exp:'O total é 12 + 18 = 30. A razão é 12/30, que simplificada por 6 dá 2/5.',dica:'Some tudo primeiro. O total fica embaixo da fração.'},
+ {id:'m3',mat:'mat',t:'num',tema:'Velocidade média',q:'Um ônibus percorre 180 km em 3 horas. Qual foi a velocidade média?',ans:'60',unit:'km/h',exp:'Velocidade média é distância dividida pelo tempo: 180 ÷ 3 = 60 km/h.',dica:'Divida os quilômetros pelas horas.'},
+ {id:'m4',mat:'mat',t:'num',tema:'Volume',q:'Uma caixa tem 5 cm de comprimento, 4 cm de largura e 3 cm de altura. Qual é o volume?',ans:'60',unit:'cm³',exp:'Volume = comprimento × largura × altura = 5 × 4 × 3 = 60 cm³.',dica:'Multiplique as três medidas.'},
+ {id:'m5',mat:'mat',t:'num',tema:'Média',q:'As notas de Ana foram 6, 8 e 10. Qual é a média?',ans:'8',unit:'pontos',exp:'A soma é 6 + 8 + 10 = 24. Dividindo por 3 notas, a média é 8.',dica:'Some as notas e divida pela quantidade de notas.'},
+ {id:'m6',mat:'mat',t:'num',tema:'Fração de quantidade',q:'Quanto é 3/4 de 20?',ans:'15',unit:'',exp:'20 ÷ 4 = 5 é um quarto. Três quartos são 5 × 3 = 15.',dica:'Divida 20 por 4 e depois multiplique por 3.'},
+ {id:'h1',mat:'his',t:'mc',tema:'Grandes Navegações',q:'As Grandes Navegações aconteceram principalmente em quais séculos?',o:['X e XI','XV e XVI','XVIII e XIX','XX e XXI'],c:1,exp:'Foi nos séculos XV e XVI que portugueses e espanhóis cruzaram os oceanos e chegaram a novas terras, inclusive ao Brasil.',dica:'Pense no ano 1500, quando os portugueses chegaram ao Brasil.'},
+ {id:'h2',mat:'his',t:'mc',tema:'Antigo Egito',q:'Qual rio foi essencial para a vida no Antigo Egito?',o:['Rio Nilo','Rio Amazonas','Rio Tâmisa','Rio Sena'],c:0,exp:'O Nilo inundava as margens e deixava a terra fértil. Por isso a civilização egípcia cresceu ao redor dele.',dica:'Esse rio fica na África e atravessa o deserto.'},
+ {id:'h3',mat:'his',t:'mc',tema:'Brasil Colônia',q:'No início da colonização, qual foi o principal produto da economia do Brasil colonial?',o:['Café','Açúcar','Ouro','Borracha'],c:1,exp:'O cultivo da cana-de-açúcar nos engenhos foi a base da economia no século XVI. Esse trabalho usava pessoas escravizadas.',dica:'Pense em doce e em engenhos.'},
+ {id:'h4',mat:'his',t:'mc',tema:'Comércio triangular',q:'O "comércio triangular" ligava a Europa, a África e qual continente?',o:['Ásia','Oceania','América','Antártida'],c:2,exp:'Os europeus levavam produtos à África, pessoas africanas escravizadas eram levadas à América e os produtos americanos, como o açúcar, seguiam para a Europa.',dica:'O Brasil fica neste continente.'},
+ {id:'h5',mat:'his',t:'mc',tema:'Antigo Egito',q:'Os egípcios usavam o papiro para quê?',o:['Fazer roupas','Escrever textos e registros','Fazer moedas de ouro','Plantar cereais'],c:1,exp:'O papiro era uma planta transformada em folhas. Os egípcios escreviam nele, como em um papel.',dica:'O papiro é o antepassado do papel.'},
+ {id:'h6',mat:'his',t:'ord',tema:'Linha do tempo',q:'Restaure o Arquivo do Tempo: toque nos acontecimentos do mais antigo para o mais recente.',itens:['Construção das pirâmides do Egito','Início das Grandes Navegações','Chegada dos portugueses ao Brasil (1500)','Independência do Brasil (1822)'],exp:'As pirâmides são de mais de 4 mil anos atrás. Depois vieram as Grandes Navegações no século XV, a chegada ao Brasil em 1500 e a Independência em 1822.',dica:'As pirâmides vêm primeiro. A Independência é a mais recente.'},
+ {id:'h7',mat:'his',t:'mc',tema:'Antigo Egito',q:'Em qual continente fica o Egito?',o:['Europa','África','América','Oceania'],c:1,exp:'O Egito fica no nordeste da África, às margens do rio Nilo.',dica:'É o mesmo continente do Nilo.'},
+/* ===== Banco ETEC (provas oficiais, gabarito conferido) ===== */
+ {"id":"e01","mat":"mat","t":"mc","tema":"Porcentagem e proporção","src":"ETEC 1º sem/2025 · Q05","q":"Cada saca de café verde tem 60 kg e rende 48 kg de café torrado. Assim, o café perde cerca de I% da sua massa na torrefação. Para produzir uma tonelada (1 000 kg) de café torrado, são necessárias, no mínimo, II sacas de café verde. Quais são os valores de I e II?","o":["12 e 21","12 e 35","20 e 35","20 e 21","21 e 35"],"c":3,"exp":"Perda: 60 − 48 = 12 kg, e 12 é 20% de 60. Sacas: 1 000 ÷ 48 = 20,8, e como não dá para usar pedaço de saca, são necessárias 21. Resposta: 20 e 21.","dica":"Primeiro ache quanta massa se perde e compare com 60. Depois divida 1 000 por 48 e arredonde para cima."},
+ {"id":"e02","mat":"mat","t":"mc","tema":"Contagem","src":"ETEC 1º sem/2025 · Q16","q":"Uma campanha de marketing quer usar uma sigla de 3 letras diferentes retiradas do nome da fruta ABACAXI. Quantas siglas podem ser formadas?","o":["24","35","60","98","210"],"c":2,"exp":"Letras diferentes em ABACAXI: A, B, C, X e I, são 5. Para a 1ª letra há 5 opções, para a 2ª há 4 e para a 3ª há 3. Então 5 × 4 × 3 = 60.","dica":"A letra A aparece 3 vezes, mas só conta uma vez. Veja quantas letras diferentes sobram."},
+ {"id":"e03","mat":"mat","t":"mc","tema":"Porcentagem","src":"ETEC 1º sem/2025 · Q17","q":"Num evento com 200 pessoas, 38% têm de 18 a 24 anos, e essas pessoas ficam no setor de congelados. Entre elas, 75% são homens. Quantos homens estão no setor de congelados?","o":["19","57","93","107","143"],"c":1,"exp":"38% de 200 = 76 pessoas de 18 a 24 anos. Desses, 75% são homens: 75% de 76 = 57.","dica":"Faça em duas etapas: primeiro 38% de 200, depois 75% do resultado."},
+ {"id":"e04","mat":"mat","t":"mc","tema":"Volume","src":"ETEC 1º sem/2025 · Q25","q":"Um dormente de madeira tem 2 m de comprimento, 0,24 m de largura e 0,16 m de altura. Nas ferrovias brasileiras são usados 1 600 dormentes por quilômetro. Qual é o volume total de madeira, em metros cúbicos, para uma linha de 2 km?","o":["76,80","122,88","168,92","245,76","368,64"],"c":3,"exp":"Volume de 1 dormente: 2 × 0,24 × 0,16 = 0,0768 m³. Em 2 km há 1 600 × 2 = 3 200 dormentes. Então 3 200 × 0,0768 = 245,76 m³.","dica":"Ache o volume de um dormente e o número de dormentes em 2 km. Depois multiplique um pelo outro."},
+ {"id":"e05","mat":"mat","t":"mc","tema":"Função do 2º grau","src":"ETEC 1º sem/2025 · Q31","q":"A eficácia de um tratamento, em porcentagem, é dada por E(t) = −2t² + 15t + 9, em que t é o tempo em semanas. Qual é a eficácia após 6 semanas?","o":["11%","27%","43%","59%","75%"],"c":1,"exp":"Troque t por 6: −2 · 6² + 15 · 6 + 9. Como 6² = 36, fica −72 + 90 + 9 = 27%.","dica":"Faça primeiro a potência (6²), depois as multiplicações, e só no fim some e subtraia."},
+ {"id":"e06","mat":"mat","t":"mc","tema":"Velocidade média","src":"ETEC 1º sem/2025 · Q36","q":"Um trator tem velocidade média de 10 km/h. Quanto tempo, em minutos, ele leva para percorrer o perímetro de uma plantação quadrada de lado 500 m?","o":["3","12","20","200"],"c":1,"exp":"Perímetro: 4 × 500 = 2 000 m = 2 km. Tempo = 2 ÷ 10 = 0,2 hora. Como 1 hora tem 60 min, 0,2 × 60 = 12 minutos.","dica":"Perímetro é a soma dos 4 lados. Passe para km antes de dividir pela velocidade."},
+ {"id":"e07","mat":"mat","t":"mc","tema":"Porcentagem (lucro)","src":"ETEC 2º sem/2025 · Q11","q":"Um comerciante compra um produto por R$ 120,00 e o vende por R$ 150,00. Qual é a porcentagem de lucro nessa venda?","o":["15%","22%","14%","25%","18%"],"c":3,"exp":"Lucro: 150 − 120 = 30 reais. O lucro é calculado sobre o preço de compra: 30 ÷ 120 = 0,25, ou seja, 25%.","dica":"Ache quanto ele lucrou em reais e compare com o que ele pagou."},
+ {"id":"e08","mat":"mat","t":"mc","tema":"Valor numérico","src":"ETEC 2º sem/2025 · Q12","q":"A expressão −3x + 4y² − (6xy)/5 − 2x² vale quanto para x = 1 e y = 0?","o":["−5","4","−3","2","−1"],"c":0,"exp":"Com y = 0, todos os termos com y viram zero. Sobra −3 · 1 − 2 · 1² = −3 − 2 = −5.","dica":"Quando y é zero, tudo que está multiplicado por y desaparece."},
+ {"id":"e09","mat":"mat","t":"mc","tema":"Volume e litros","src":"ETEC 2º sem/2025 · Q13","q":"Uma cisterna tem forma de bloco retangular com 8 m de comprimento, 5 m de largura e 1 m de altura. Qual é a capacidade máxima de água dela?","o":["30 000 litros","40 000 litros","300 litros","40 litros","400 litros"],"c":1,"exp":"Volume: 8 × 5 × 1 = 40 m³. Cada 1 m³ tem 1 000 litros, então 40 m³ = 40 000 litros.","dica":"Lembre: 1 metro cúbico dá 1 000 litros."},
+ {"id":"e10","mat":"mat","t":"mc","tema":"Média aritmética","src":"ETEC 2º sem/2025 · Q14","q":"Idades dos alunos de um recital: Paula 14, Camila 12, Pedro 16, Silvio 12, Eduardo 14 e Maria 10. Qual é a média das idades?","o":["12 anos","14 anos","11 anos","15 anos","13 anos"],"c":4,"exp":"Soma: 14 + 12 + 16 + 12 + 14 + 10 = 78. São 6 alunos, então 78 ÷ 6 = 13 anos.","dica":"Some todas as idades e divida pela quantidade de alunos."},
+ {"id":"e11","mat":"mat","t":"mc","tema":"Probabilidade","src":"ETEC 2º sem/2025 · Q15","q":"Em uma cesta há 18 frutas: 3 maçãs, 9 peras e 6 laranjas. Se uma fruta for retirada ao acaso, qual é a probabilidade de ser uma pera?","o":["1/2","4/5","1/4","2/3","1/6"],"c":0,"exp":"Probabilidade = casos favoráveis ÷ total de casos = 9 ÷ 18 = 1/2.","dica":"Conte quantas peras há e divida pelo total de frutas. Depois simplifique."},
+ {"id":"e12","mat":"mat","t":"mc","tema":"Polígonos","src":"ETEC 2º sem/2025 · Q16","q":"A soma dos ângulos internos, o ângulo interno, o ângulo externo e o número de diagonais de um pentágono regular são, respectivamente:","o":["540°, 102°, 72°, 7","580°, 108°, 72°, 5","540°, 108°, 72°, 5","540°, 102°, 72°, 5","580°, 102°, 72°, 7"],"c":2,"exp":"Soma dos internos: (5 − 2) · 180° = 540°. Cada interno: 540° ÷ 5 = 108°. Externo: 360° ÷ 5 = 72°. Diagonais: 5 · (5 − 3) ÷ 2 = 5.","dica":"Soma dos ângulos internos = (n − 2) · 180°. O externo é 360° dividido por n."},
+ {"id":"e13","mat":"mat","t":"mc","tema":"Função do 1º grau","src":"ETEC 2º sem/2025 · Q17","q":"Camila recebe, por dia de trabalho, R$ 25,00 fixos, mais R$ 1,50 por cada caixa que produz. Sendo c o número de caixas, qual fórmula dá o valor V que ela ganha em um dia?","o":["V = 25,00 ÷ c + 1,50","V = 25,00 · c ÷ 1,50","V = 25,00 · c + 1,50","V = 1,50 · 25,00 · c","V = 1,50 · c + 25,00"],"c":4,"exp":"O valor fixo (25,00) entra somando. O valor variável é 1,50 vezes o número de caixas: 1,50 · c. Então V = 1,50 · c + 25,00.","dica":"O que muda com o número de caixas é multiplicado por c. O que não muda só é somado."},
+ {"id":"e14","mat":"mat","t":"mc","tema":"Área e unidades","src":"ETEC 2º sem/2025 · Q18","q":"A tampa de um freezer é um quadrado de área 9 m². Qual é o lado dessa tampa, em cm e em mm, respectivamente?","o":["300 cm e 3 mm","30 cm e 3 mm","300 cm e 3000 mm","300 cm e 30000 mm","30 cm e 3000 mm"],"c":2,"exp":"Área do quadrado = lado × lado, então lado = √9 = 3 m. 3 m = 300 cm (1 m = 100 cm) e 300 cm = 3 000 mm (1 cm = 10 mm).","dica":"Ache o lado em metros primeiro. Depois converta: 1 m = 100 cm e 1 cm = 10 mm."},
+ {"id":"e15","mat":"mat","t":"mc","tema":"Raiz quadrada exata","src":"ETEC 2º sem/2025 · Q19","q":"Qual alternativa contém somente números que possuem raiz quadrada exata?","o":["1, 4, 16, 18, 36","36, 49, 81, 100, 144","25, 36, 47, 64, 121","1, 25, 64, 81, 136","36, 49, 64, 82, 100"],"c":1,"exp":"Tem raiz exata quem é quadrado perfeito. Na B: 36 = 6², 49 = 7², 81 = 9², 100 = 10², 144 = 12². Nas outras aparecem 18, 47, 136 ou 82, que não são.","dica":"Procure em cada linha o número que não é quadrado perfeito. Ele elimina a alternativa."},
+ {"id":"e16","mat":"mat","t":"mc","tema":"Expressões numéricas","src":"ETEC 2º sem/2025 · Q20","q":"Qual expressão tem como resultado o número 4?","o":["(2 · 4)² ÷ 64","3² ÷ 2²","(16 ÷ 4)² ÷ 16","(9 − 5)² ÷ 4¹","64 ÷ 2³"],"c":3,"exp":"Na D: (9 − 5)² = 4² = 16, e 16 ÷ 4¹ = 4. As outras dão: A = 1, B = 9/4, C = 1 e E = 8.","dica":"Resolva primeiro o que está entre parênteses, depois as potências, depois a divisão."},
+ {"id":"e17","mat":"mat","t":"mc","tema":"Razão","src":"ETEC 1º sem/2026 · Q02","q":"Há cerca de 207 cães-guia em atividade no Brasil e cerca de 6,5 milhões de pessoas com deficiência visual. Qual alternativa apresenta a melhor aproximação da razão entre cães-guia e pessoas com deficiência visual?","o":["1 para cada 29 000","1 para cada 30 500","1 para cada 31 400","1 para cada 31 800","1 para cada 32 700"],"c":2,"exp":"Divida 6 500 000 por 207, e o resultado é cerca de 31 400. Então há 1 cão-guia para cada 31 400 pessoas.","dica":"Se cada cão atende um grupo, divida o total de pessoas pelo número de cães."},
+ {"id":"e18","mat":"mat","t":"mc","tema":"Proporção e tempo","src":"ETEC 1º sem/2026 · Q13","q":"Um projeto de equoterapia tem 12 cavalos e atende de terça a sexta-feira. Cada pessoa faz 2 sessões por semana, de 30 minutos cada. Cada cavalo não pode trabalhar mais de 3 horas por dia. Qual é o número máximo de pessoas atendidas por semana?","o":["144","180","288","360","576"],"c":0,"exp":"Cada cavalo faz 3 h ÷ 0,5 h = 6 sessões por dia. De terça a sexta são 4 dias, então 6 × 4 = 24 sessões por cavalo na semana. Com 12 cavalos: 12 × 24 = 288 sessões. Como cada pessoa usa 2 sessões, 288 ÷ 2 = 144 pessoas.","dica":"Conte quantas sessões de 30 min cabem em 3 horas, e depois multiplique pelos dias e pelos cavalos."},
+ {"id":"e19","mat":"mat","t":"mc","tema":"Volume do cilindro","src":"ETEC 1º sem/2026 · Q27","q":"Um melanossomo (parte da pena de uma ave) é um cilindro com diâmetro de 300 nm e altura de 500 nm. Qual expressão deve ser multiplicada por π para calcular o volume dele, em nm³?","o":["150² × 500","250 × 300²","300 × 500²","500 × 300²","600 × 500²"],"c":0,"exp":"O volume do cilindro é π · r² · h. O raio é metade do diâmetro: 300 ÷ 2 = 150. Então a expressão que multiplica π é 150² × 500.","dica":"A fórmula usa o raio, não o diâmetro. O raio é a metade do diâmetro."},
+ {"id":"e20","mat":"mat","t":"mc","tema":"Velocidade média","src":"ETEC 1º sem/2026 · Q31","q":"Uma manada percorreu 240 km em 4 dias. O grupo humano que seguiu a mesma trilha fez o mesmo percurso em 6 dias. O que podemos afirmar corretamente?","o":["a manada foi 20 km/dia mais rápida que os humanos","a manada foi 40 km/dia mais lenta que os humanos","a manada foi 20 km/dia mais lenta que os humanos","os humanos foram 40 km/dia mais lentos que a manada","os humanos foram 20 km/dia mais rápidos que a manada"],"c":0,"exp":"Manada: 240 ÷ 4 = 60 km/dia. Humanos: 240 ÷ 6 = 40 km/dia. A diferença é 60 − 40 = 20 km/dia, e quem foi mais rápida foi a manada.","dica":"Calcule os km por dia de cada grupo e compare os dois números."},
+ {"id":"e21","mat":"mat","t":"mc","tema":"Taxa de lotação","src":"ETEC 1º sem/2026 · Q43","q":"Uma fazenda cria 900 animais com massa média de 250 kg, em uma área de 100 ha. Sabendo que 1 UA equivale a 450 kg de massa animal, qual é a taxa de lotação, em UA/ha?","o":["2,5","5,0","7,5","12,5","18,0"],"c":1,"exp":"Massa total: 900 × 250 = 225 000 kg. Em UA: 225 000 ÷ 450 = 500 UA. Taxa por hectare: 500 ÷ 100 = 5,0 UA/ha.","dica":"Ache a massa total, converta para UA e só depois divida pela área."},
+ {"id":"e22","mat":"his","t":"mc","tema":"Revolução dos Cravos","src":"ETEC 1º sem/2025 · Q10","q":"O evento histórico que derrubou a ditadura de Salazar em Portugal, em 1974, foi batizado de:","o":["Guerra da Papoula, ocorrida na China","Guerra das Duas Rosas, ocorrida na Inglaterra","Revolução do Mandacaru, ocorrida no Brasil","Revolução do Lótus, ocorrida na Índia","Revolução dos Cravos, ocorrida em Portugal"],"c":4,"exp":"Foi a Revolução dos Cravos, em Portugal. Os cravos vermelhos viraram símbolo do movimento que derrubou a ditadura e abriu caminho para a independência das colônias africanas.","dica":"Pense em uma flor. A revolução aconteceu no mesmo país da ditadura derrubada."},
+ {"id":"e23","mat":"his","t":"mc","tema":"Descolonização da África","src":"ETEC 1º sem/2025 · Q11","q":"Entre as antigas colônias portuguesas na África, que se tornaram independentes após a Revolução dos Cravos, podemos citar corretamente:","o":["Angola e Cabo Verde","Nigéria e África do Sul","Madagascar e Senegal","Etiópia e Saara Ocidental","República Centro-Africana e Mali"],"c":0,"exp":"Angola, Cabo Verde, Moçambique, Guiné-Bissau e São Tomé e Príncipe eram colônias de Portugal. Os outros países da lista foram colônias de outros povos, como Inglaterra e França, ou nunca foram de Portugal.","dica":"Pense onde se fala português na África."},
+ {"id":"e24","mat":"his","t":"mc","tema":"Grandes Navegações","src":"ETEC 1º sem/2025 · Q14","q":"Assinale a alternativa que apresenta, corretamente, a forma como o cravo-da-índia foi introduzido no território brasileiro:","o":["Foi trazido pelos portugueses no processo das Grandes Navegações, que conectaram Europa, Ásia, África e América do Sul.","As primeiras mudas chegaram há cerca de 5 000 anos pela Amazônia, por uma rede de trilhas incas chamada \"caminho do rei\".","Os caçadores-coletores da cultura de Clóvis trouxeram o cravo-da-índia pelo Estreito de Bering, há cerca de 13 000 anos.","As mulheres negras africanas trouxeram o cravo-da-índia, a canela e o gengibre, além de um novo jeito de preparar a comida.","O cravo-da-índia, típico do norte da Itália, foi introduzido durante a imigração italiana, entre 1870 e 1930."],"c":0,"exp":"O cravo-da-índia é uma especiaria da Ásia. Os portugueses o espalharam pelo mundo nas Grandes Navegações dos séculos XV e XVI, e assim chegou ao Brasil.","dica":"Pense em como produtos da Ásia chegaram à América no tempo de Cabral."},
+ {"id":"e25","mat":"his","t":"mc","tema":"Brasil colonial","src":"ETEC 1º sem/2025 · Q43","q":"A produção de açúcar no Brasil colonial se baseou em três características que definiram as estruturas da nossa sociedade até hoje. Quais são elas?","o":["diversificação de culturas, reforma agrária e mão de obra assalariada","rotação trienal de cultivos, feudalismo e mão de obra servil","monocultura, latifúndio e mão de obra escravizada","sistema agroflorestal, agricultura familiar e mão de obra livre","produção orgânica, propriedade coletiva da terra e trabalho voluntário"],"c":2,"exp":"O açúcar era produzido em grandes propriedades (latifúndio), plantando-se só cana (monocultura) e com trabalho de pessoas escravizadas. Essa estrutura deixou marcas de desigualdade que existem até hoje.","dica":"Lembre dos engenhos: uma só planta, terras enormes e trabalho forçado."},
+ {"id":"e26","mat":"his","t":"mc","tema":"Antigo Egito","src":"ETEC 1º sem/2025 · Q44","q":"Os egípcios antigos também utilizavam partes do papiro para:","o":["fabricar uma arma que garantiu sua hegemonia no norte da África","construir os canais que desviavam a água do rio Nilo para as plantações de trigo","produzir o material fino e resistente usado como suporte para a escrita","criar os pigmentos usados na maquiagem para os olhos e os lábios","compor unguentos e pomadas usados no tratamento de doenças de pele"],"c":2,"exp":"Do caule do papiro, que crescia às margens do Nilo, os egípcios faziam folhas finas e resistentes para escrever. Por isso papiro é o antepassado do papel.","dica":"O papiro é o antepassado de algo que você usa na escola."},
+ {"id":"e27","mat":"his","t":"mc","tema":"Guerra Fria","src":"ETEC 1º sem/2026 · Q07","q":"O envio de animais ao espaço, como a cachorrinha Laika em 1957, foi característico de qual período histórico?","o":["Primeira Revolução Industrial","Segunda Guerra Mundial","Reconstrução Europeia","Grandes Navegações","Guerra Fria"],"c":4,"exp":"Laika foi enviada pela União Soviética em 1957, na corrida espacial. Essa corrida era uma disputa de poder entre União Soviética e Estados Unidos, no período chamado Guerra Fria.","dica":"Quem disputava a corrida espacial? Pense nas duas superpotências do século XX."},
+ {"id":"e28","mat":"his","t":"mc","tema":"Deriva continental","src":"ETEC 1º sem/2026 · Q17","q":"Um dos argumentos de Wegener para a teoria da deriva continental, de base paleontológica, se respalda na existência de:","o":["água doce presente em todos os continentes","formações geomorfológicas similares em continentes diferentes","fósseis idênticos encontrados em continentes hoje afastados","destroços de navios localizados ao longo das costas oceânicas","justaposição entre as linhas de costa da Ásia e da América do Sul"],"c":2,"exp":"Paleontologia estuda fósseis. Wegener mostrou que fósseis idênticos aparecem em continentes hoje separados pelo oceano, o que indica que eles já estiveram juntos. (Esta questão é de História/Geografia na prova.)","dica":"Paleontologia é o estudo dos fósseis. Procure a alternativa que fala deles."},
+/* ===== Ciências (Biologia, Química, Física, Geografia) ===== */
+ {"id":"c01","mat":"cie","t":"mc","tema":"Biologia · plantas","src":"ETEC 1º sem/2025 · Q01","q":"Em relação ao cultivo de plantas, uma ação que devemos adotar é:","o":["evitar adubar a terra, para impedir excesso de nutrientes tóxicos e a proliferação de pragas e plantas daninhas","permitir que lesmas e caramujos cresçam entre as plantas, para estimular a polinização e a formação dos frutos","usar a quantidade certa de água para cada tipo de planta, para o solo não ficar encharcado e as raízes conseguirem respirar","usar o controle biológico, para impedir a proliferação de pragas e insetos transmissores de doenças","escolher locais bem ventilados, para impedir a evaporação da água do solo e facilitar a condução de seiva"],"c":2,"exp":"As raízes também respiram. Com água demais, o solo fica sem ar e a raiz apodrece. Por isso cada planta precisa da quantidade certa de água.","dica":"Pense no que acontece com a raiz quando o vaso fica cheio de água."},
+ {"id":"c02","mat":"cie","t":"mc","tema":"Física · Lei de Ohm","src":"ETEC 1º sem/2025 · Q06","q":"Uma diferença de potencial de 1 × 10⁻¹ V é aplicada entre dois pontos do caule de uma planta, e a corrente medida é de 2 × 10⁻⁸ A. Pela Lei de Ohm (U = R · i), a resistência do caule, em ohm, é:","o":["5 × 10⁻⁹","5 × 10⁻⁷","5 × 10⁻¹","5 × 10⁶","5 × 10⁸"],"c":3,"exp":"R = U ÷ i = (1 × 10⁻¹) ÷ (2 × 10⁻⁸). Divida os números: 1 ÷ 2 = 0,5. Nas potências, subtraia os expoentes: −1 − (−8) = 7. Fica 0,5 × 10⁷ = 5 × 10⁶ ohm.","dica":"Isole o R: R = U ÷ i. Na divisão de potências de 10, os expoentes se subtraem."},
+ {"id":"c03","mat":"cie","t":"mc","tema":"Química · separação de misturas","src":"ETEC 1º sem/2025 · Q15","q":"Para obter o eugenol do cravo, usa-se um aparelho que aquece cravo com água, transforma em vapor e depois condensa esse vapor de novo em líquido. Esse processo se chama:","o":["filtração","decantação","sublimação","destilação","floculação"],"c":3,"exp":"Aquecer até virar vapor e depois resfriar para voltar a líquido é a destilação. É assim que se separam líquidos com pontos de ebulição diferentes.","dica":"Ferver, virar vapor e condensar de novo: qual é o nome disso?"},
+ {"id":"c04","mat":"cie","t":"mc","tema":"Biologia · fotossíntese e respiração","src":"ETEC 1º sem/2025 · Q19","q":"Sobre fotossíntese e respiração, é correto afirmar que:","o":["ambas transformam dióxido de carbono e água em glicose e oxigênio","ambas dependem da clorofila para absorver a energia luminosa","a fotossíntese ocorre tanto na presença quanto na ausência de luz","apenas a respiração ocorre tanto na presença como na ausência de luz","apenas a respiração transforma o dióxido de carbono em glicose"],"c":3,"exp":"A fotossíntese precisa de luz. A respiração acontece o tempo todo, de dia e de noite, em todos os seres vivos.","dica":"Uma das duas para quando fica escuro. A outra nunca para."},
+ {"id":"c05","mat":"cie","t":"mc","tema":"Química · substâncias","src":"ETEC 1º sem/2025 · Q20","q":"Sobre a fotossíntese, representada por 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, é correto afirmar que:","o":["temos apenas uma substância simples","temos apenas uma substância composta","a água é produto da reação","o gás carbônico é liberado","ocorre com liberação de energia"],"c":0,"exp":"Substância simples tem um só elemento. Aqui só o O₂ é simples. CO₂, H₂O e a glicose têm mais de um elemento, então são compostas.","dica":"Procure a substância feita de um único tipo de átomo."},
+ {"id":"c06","mat":"cie","t":"mc","tema":"Biologia · luz e plantas","src":"ETEC 1º sem/2025 · Q21","q":"Três grupos de plantas ficaram em: I, luz branca; II, só luz verde; III, escuro. Depois de algumas semanas, qual grupo cresce mais?","o":["III, porque a ausência de luz reduz o estresse das plantas","II, porque a luz verde é a mais absorvida pelas folhas","I, porque a luz branca tem todas as cores do espectro visível, o que estimula a fotossíntese","I, porque a luz branca tem a mesma frequência da ultravioleta","II, porque a luz verde estimula melhor a floração"],"c":2,"exp":"A folha é verde porque reflete o verde, ou seja, quase não usa essa cor. A luz branca tem todas as cores, inclusive o vermelho e o azul, que a clorofila mais aproveita.","dica":"Se a folha é verde, ela está jogando fora qual cor?"},
+ {"id":"c07","mat":"cie","t":"mc","tema":"Geografia · Caatinga","src":"ETEC 1º sem/2025 · Q22","q":"O bioma do umbuzeiro, do juazeiro, do mandacaru e do cajueiro tem formação vegetal:","o":["homogênea, com uma estação seca e outra úmida e predomínio de palmeiras","heterogênea densa, com árvores altas e copas largas","heterogênea, ligada ao clima semiárido, com folhas pequenas, caules grossos e raízes profundas","homogênea, densa e exuberante, com árvores de grande porte","homogênea, com predomínio de coníferas"],"c":2,"exp":"Esse bioma é a Caatinga, do semiárido nordestino. As plantas guardam água e perdem pouca: folhas pequenas ou espinhos, caule grosso e raiz funda.","dica":"Mandacaru é um cacto. Pense em um lugar com pouca chuva."},
+ {"id":"c08","mat":"cie","t":"mc","tema":"Física · energia","src":"ETEC 1º sem/2025 · Q35","q":"Em um trator movido a diesel, qual transformação de energia mais contribui para a produtividade agrícola?","o":["química para cinética","elétrica para térmica","química para sonora","cinética para térmica"],"c":0,"exp":"O diesel guarda energia química. Ao queimar no motor, ela vira movimento, que é a energia cinética que puxa o arado.","dica":"O combustível guarda energia. O trator precisa se mexer."},
+ {"id":"c09","mat":"cie","t":"mc","tema":"Química · átomos","src":"ETEC 1º sem/2025 · Q41","q":"Elementos da moringa: ⁴⁰₂₀Ca, ³⁹₁₉K, ³¹₁₅P, ²⁴₁₂Mg e ⁵⁶₂₆Fe (número de massa em cima, número atômico embaixo). Qual alternativa está correta?","o":["O cálcio tem 20 nêutrons.","O ferro tem número atômico 56.","O potássio tem número atômico 15.","O elemento de menor número de massa é o fósforo.","O elemento com mais nêutrons é o magnésio."],"c":0,"exp":"Nêutrons = massa − número atômico. Cálcio: 40 − 20 = 20. O ferro tem número atômico 26, o potássio 19, o menor número de massa é o do magnésio (24) e quem tem mais nêutrons é o ferro (30).","dica":"Nêutrons = número de cima − número de baixo."},
+ {"id":"c10","mat":"cie","t":"mc","tema":"Ciências · ciclo da água","src":"ETEC 2º sem/2025 · Q41","q":"Estudantes viram que a água evapora de rios e oceanos, condensa na atmosfera e volta como chuva. A importância desse processo está ligada à:","o":["redução da velocidade dos ventos","interrupção da formação de rios","remoção total das impurezas da água","renovação constante dos recursos hídricos","impedimento do crescimento das plantas"],"c":3,"exp":"O ciclo da água faz a água circular sem parar e abastece rios, lagos e lençóis. É isso que renova a água disponível.","dica":"Pense no que aconteceria com os rios se nunca chovesse."},
+ {"id":"c11","mat":"cie","t":"mc","tema":"Ciências · energia solar","src":"ETEC 2º sem/2025 · Q42","q":"Placas fotovoltaicas transformam luz do Sol em energia elétrica. Essa forma de energia é sustentável porque:","o":["depende da queima de combustíveis fósseis","libera gases tóxicos","gasta muita água potável","é renovável e não polui","exige desmatamento em larga escala"],"c":3,"exp":"O Sol não acaba (é renovável) e a placa gera energia sem soltar fumaça (não poluente).","dica":"Sustentável = não acaba e não suja."},
+ {"id":"c12","mat":"cie","t":"mc","tema":"Física · som","src":"ETEC 2º sem/2025 · Q43","q":"Sons de instrumentos variam em altura (grave ou agudo) e intensidade (forte ou fraco). Isso é explicado por:","o":["massa dos objetos","pressão atmosférica","frequência e amplitude das ondas sonoras","natureza do material sonoro","presença de luz no ambiente"],"c":2,"exp":"A frequência define se o som é grave ou agudo (altura). A amplitude define se é forte ou fraco (intensidade).","dica":"Altura e intensidade são duas propriedades de uma onda."},
+ {"id":"c13","mat":"cie","t":"mc","tema":"Biologia · alimentação","src":"ETEC 2º sem/2025 · Q44","q":"Comer mais fibras e menos gordura saturada ajuda a prevenir:","o":["doenças virais tropicais","distúrbios metabólicos como obesidade e diabetes tipo 2","doenças respiratórias crônicas","degeneração muscular precoce","problemas de fertilidade"],"c":1,"exp":"Gordura e açúcar em excesso estão ligados a obesidade e diabetes tipo 2. As fibras ajudam a controlar o açúcar no sangue.","dica":"Qual dessas doenças tem a ver com o que a gente come?"},
+ {"id":"c14","mat":"cie","t":"mc","tema":"Ciências · aquecimento global","src":"ETEC 2º sem/2025 · Q45","q":"O aumento das temperaturas do planeta nas últimas décadas está principalmente ligado à:","o":["formação da camada de ozônio","diminuição da atividade solar","emissão de gases de efeito estufa por atividades humanas","aceleração da rotação da Terra","diminuição da fotossíntese em plantas aquáticas"],"c":2,"exp":"Queimar combustíveis e desmatar libera gás carbônico e outros gases que prendem calor na atmosfera. Isso é o efeito estufa intensificado.","dica":"Pense em fumaça de carro e de fábrica."},
+ {"id":"c15","mat":"cie","t":"mc","tema":"Física · calor","src":"ETEC 2º sem/2025 · Q46","q":"Um líquido aquecido num recipiente fechado fez o vapor pressionar as paredes. Isso indica:","o":["perda de massa do líquido","agitação das moléculas aumentada pelo calor","absorção de luz pelas moléculas","dissolução do recipiente","reação química com a água"],"c":1,"exp":"Calor faz as moléculas se moverem mais rápido. Elas batem com mais força nas paredes, e isso é pressão.","dica":"O que o calor faz com as moléculas?"},
+ {"id":"c16","mat":"cie","t":"mc","tema":"Biologia · decomposição","src":"ETEC 2º sem/2025 · Q47","q":"Depois de vários dias em lugar úmido, estudantes viram fungos e folhas escurecidas. Isso indica:","o":["ação de decompositores reciclando a matéria orgânica","germinação de sementes","perda de nutrientes do solo","absorção de luz pelas folhas","congelamento dos compostos"],"c":0,"exp":"Fungos e bactérias são decompositores: eles desmancham restos de seres vivos e devolvem os nutrientes ao solo.","dica":"Fungo apareceu. Qual é o papel dele na natureza?"},
+ {"id":"c17","mat":"cie","t":"mc","tema":"Ciências · água e comunidade","src":"ETEC 2º sem/2025 · Q48","q":"Moradores criaram captação de água da chuva e filtros naturais para ter água potável. Isso representa:","o":["aumento da umidade local","troca da água por energia solar","falta de recursos naturais","soluções sustentáveis criadas pela própria população","dependência de produtos industrializados"],"c":3,"exp":"A própria comunidade criou formas de aproveitar a água sem desperdício e sem depender de fora. É uma solução sustentável.","dica":"Quem criou a solução? E ela cuida do ambiente?"},
+ {"id":"c18","mat":"cie","t":"mc","tema":"Biologia · fibras e glicose","src":"ETEC 2º sem/2025 · Q49","q":"Alimentos com mais fibras têm menor pico de glicose no sangue. Isso sugere:","o":["eliminação do açúcar pelo suor","conversão das fibras em glicose","acúmulo de glicose nos tecidos","bloqueio total da absorção no intestino","absorção mais lenta da glicose e melhor controle glicêmico"],"c":4,"exp":"As fibras deixam a digestão mais lenta, então a glicose entra no sangue aos poucos, sem picos.","dica":"Menor pico quer dizer que o açúcar entrou mais devagar."},
+ {"id":"c19","mat":"cie","t":"mc","tema":"Biologia · biodiversidade","src":"ETEC 2º sem/2025 · Q50","q":"Estudantes acharam mais espécies na zona rural do que na urbana. Isso pode ser explicado por:","o":["mais redes elétricas no campo","muita poluição rural","reflorestamento urbano","menor interferência humana nos habitats naturais","troca de animais nativos por domésticos"],"c":3,"exp":"Na cidade, prédios e asfalto ocupam o lugar das matas. No campo sobram mais áreas naturais para os seres vivos.","dica":"Onde a natureza foi menos alterada?"},
+ {"id":"c20","mat":"cie","t":"mc","tema":"Química · respiração","src":"ETEC 1º sem/2026 · Q15","q":"Na respiração aeróbica, o oxigênio reage com a glicose e libera energia. O principal gás produzido é:","o":["dióxido de carbono (CO₂)","monóxido de carbono (CO)","nitrogênio (N₂)","hidrogênio (H₂)","ozônio (O₃)"],"c":0,"exp":"Na respiração entra oxigênio e sai gás carbônico (CO₂), além de água e energia. É o CO₂ que a gente solta ao expirar.","dica":"Que gás sai quando você expira?"},
+ {"id":"c21","mat":"cie","t":"mc","tema":"Química · substâncias","src":"ETEC 1º sem/2026 · Q16","q":"O oxigênio (O₂) e a glicose (C₆H₁₂O₆) são, respectivamente:","o":["substância composta e substância simples","substância simples e substância composta","composta e composta","composta e mistura","simples e mistura"],"c":1,"exp":"O₂ só tem oxigênio, então é simples. A glicose tem carbono, hidrogênio e oxigênio, então é composta.","dica":"Conte quantos elementos diferentes cada uma tem."},
+ {"id":"c22","mat":"cie","t":"mc","tema":"Ciências · notação científica","src":"ETEC 1º sem/2026 · Q19","q":"O campo magnético da Terra perto da superfície é de 50 μT, cerca de um centésimo da força de um ímã de geladeira. Sendo 1 μT = 1 × 10⁻⁶ T, quanto vale o campo do ímã, em tesla?","o":["5,0 × 10⁻⁹","0,5 × 10⁻⁶","5,0 × 10⁻⁶","0,5 × 10⁻³","5,0 × 10⁻³"],"c":4,"exp":"O ímã é 100 vezes mais forte: 50 × 100 = 5 000 μT. Em tesla: 5 000 × 10⁻⁶ = 5 × 10⁻³ T. Em notação científica o número fica entre 1 e 10, por isso 5,0 e não 0,5.","dica":"Se a Terra é um centésimo do ímã, multiplique por 100."},
+ {"id":"c23","mat":"cie","t":"mc","tema":"Química · água","src":"ETEC 1º sem/2026 · Q28","q":"Sobre a água (H₂O), é correto afirmar que é:","o":["uma mistura de átomos de hidrogênio e oxigênio","uma mistura dos gases hidrogênio e oxigênio","um composto formado por 3 elementos químicos","um composto de 1 molécula de hidrogênio e 1 de oxigênio","um composto formado por 2 átomos de hidrogênio unidos a 1 átomo de oxigênio"],"c":4,"exp":"H₂O: o 2 pequeno mostra 2 átomos de hidrogênio, e o O sozinho é 1 átomo de oxigênio, ligados numa molécula. São só 2 elementos, e não é mistura.","dica":"Leia a fórmula H₂O: quantos de cada?"},
+ {"id":"c24","mat":"cie","t":"mc","tema":"Química · pH","src":"ETEC 1º sem/2026 · Q30","q":"Um indicador fica vermelho em pH de 0 a 6, verde de 7 a 9 e azul de 10 a 14. O suco gástrico tem pH 2. Que cor o indicador terá?","o":["azul, porque a solução é básica","azul, porque a solução é ácida","verde, porque a solução é neutra","vermelha, porque a solução é ácida","vermelha, porque a solução é básica"],"c":3,"exp":"pH 2 está na faixa de 0 a 6, que é vermelha. pH abaixo de 7 é ácido. O estômago é bem ácido.","dica":"pH menor que 7 é ácido, igual a 7 é neutro e maior que 7 é básico."},
+ {"id":"c25","mat":"cie","t":"mc","tema":"Ciências · ciclo da água","src":"ETEC 1º sem/2026 · Q32","q":"O ciclo da água, que leva chuva de uma região para outra, depende principalmente de qual princípio físico?","o":["aceleração centrípeta dos ventos tropicais","diminuição da pressão atmosférica no solo","aquecimento constante de rochas vulcânicas","grande aumento da umidade nos desertos","evaporação e condensação provocadas pela energia solar"],"c":4,"exp":"O Sol aquece a água, que evapora. No alto ela esfria e condensa em nuvens, que viram chuva. O motor do ciclo é a energia do Sol.","dica":"Quem esquenta a água dos oceanos?"},
+ {"id":"c26","mat":"cie","t":"mc","tema":"Química · átomos","src":"ETEC 1º sem/2026 · Q35","q":"A hemoglobina contém ferro, ⁵⁶₂₆Fe. É correto afirmar que ele tem:","o":["número de massa 56","número atômico 30","30 prótons","56 elétrons","26 nêutrons"],"c":0,"exp":"O número de cima (56) é o de massa e o de baixo (26) é o atômico, igual ao número de prótons e de elétrons. Nêutrons: 56 − 26 = 30.","dica":"Em cima fica a massa e embaixo ficam os prótons."},
+ {"id":"c27","mat":"cie","t":"mc","tema":"Física · calor","src":"ETEC 1º sem/2026 · Q39","q":"Os inuítes usam roupas de pele de caribu para manter a temperatura do corpo. Qual alternativa justifica isso?","o":["A pele absorve muita água e evita o suor.","A perda de calor do corpo para o ambiente mantém o corpo aquecido.","A pele ajuda no equilíbrio térmico por causa da convecção, mantendo o corpo aquecido.","A reflexão total da luz do Sol aumenta a temperatura do corpo.","Proteínas vivas isolantes da pele facilitam a transferência de calor."],"c":2,"exp":"Os pelos prendem uma camada de ar parado junto ao corpo. Isso diminui a troca de calor por convecção com o ar gelado, e o corpo fica quente. (Gabarito oficial: C.)","dica":"Pense no ar preso entre os pelos."},
+ {"id":"c28","mat":"cie","t":"mc","tema":"Física · pressão","src":"ETEC 1º sem/2026 · Q40","q":"Camelos andam na areia fofa sem afundar. Isso tem a ver com qual princípio físico?","o":["radiação solar, porque a areia úmida sustenta o animal","gravidade dos desertos, que diminui o peso","condutividade térmica, porque os cascos são isolantes","resistividade elétrica, porque a areia conduz eletricidade","pressão, porque os cascos largos distribuem o peso numa área maior"],"c":4,"exp":"Pressão = força ÷ área. Com pés largos, o mesmo peso se espalha numa área maior, a pressão cai e o camelo não afunda. É o mesmo motivo de raquetes de neve.","dica":"Pressão é peso dividido pela área. Pé largo muda o quê?"},
+ {"id":"c29","mat":"cie","t":"mc","tema":"Ciências · equinócio","src":"ETEC 1º sem/2026 · Q42","q":"Uma mensagem dizia que o equinócio traria 40 °C ao Brasil porque o Sol estaria sobre o Equador. Qual conceito mostra o erro?","o":["O equinócio provoca ondas de calor intenso ao sul do Equador.","O Sol sobre o Equador concentra radiação em todo o Brasil.","O equinócio tem a ver com a inclinação do eixo da Terra: o dia e a noite duram 12 horas cada. Ele não causa ondas de calor.","40 °C são previsíveis no equinócio por aumento da atividade solar.","Ficar em casa é válido porque o Sol fica perigoso entre 11 h e 17 h."],"c":2,"exp":"No equinócio, o Sol ilumina os dois hemisférios por igual e dia e noite têm 12 h. É só uma posição da Terra na órbita, não uma onda de calor.","dica":"Equinócio vem de \"noite igual\"."},
+ {"id":"c30","mat":"cie","t":"mc","tema":"Biologia · parasitas","src":"ETEC 1º sem/2026 · Q45","q":"Ao comer carne de porco ou de boi com cisticercos, mal cozida, a pessoa pode pegar uma doença (I) causada por um parasita (II). Quais são?","o":["ascaridíase / lombriga","teníase / solitária","doença de Chagas / barbeiro","amebíase / ameba","toxoplasmose / salmonela"],"c":1,"exp":"Cisticerco é a larva da tênia. Comendo carne crua ou mal passada com ela, a pessoa desenvolve teníase, e a tênia é chamada de solitária.","dica":"Cisticerco é a larva da tênia."},
+/* ===== Português (interpretação e língua; gabarito conferido no PDF) ===== */
+ {"id":"p01","mat":"por","t":"mc","tema":"Interpretação","src":"ETEC 1º sem/2025 · Q02","q":"Um texto fala sobre plantas comestíveis e sobre a monocultura (plantar uma única espécie em grandes áreas). Com base nesse tema, é correto afirmar que:","o":["todas as espécies de plantas comestíveis conhecidas já foram cultivadas comercialmente","dependemos hoje de todas as culturas comerciais para obter as calorias e os nutrientes de que precisamos","arroz, trigo e milho fornecem todas as calorias, vitaminas e minerais necessários à dieta humana","o cultivo de uma mesma espécie em uma área está ligado a impactos ambientais, como o empobrecimento do solo e o surgimento de pragas"],"c":3,"exp":"Plantar sempre a mesma espécie gasta sempre os mesmos nutrientes do solo e facilita a vida das pragas daquela planta. As outras alternativas exageram com \"todas\" e \"todos\".","dica":"Desconfie de alternativas com \"todas\" ou \"totalidade\"."},
+ {"id":"p02","mat":"por","t":"mc","tema":"Interpretação","src":"ETEC 1º sem/2025 · Q04","q":"Um texto fala das PANCs (plantas alimentícias não convencionais, como ora-pro-nóbis e taioba), que são nutritivas, resistentes e fáceis de cultivar. É correto afirmar que:","o":["as PANCs não permitem uma alimentação adequada","o uso das PANCs tem potencial para diminuir o problema da fome","a pouca resistência às pragas atrapalha o cultivo das PANCs","as PANCs não suportam o clima brasileiro","a grande produção de PANCs faz do Brasil um exportador desse alimento"],"c":1,"exp":"Se são nutritivas, resistentes e fáceis de plantar, podem ajudar a alimentar mais gente. Isso ajuda a combater a fome.","dica":"Junte as qualidades das PANCs: o que dá para fazer com elas?"},
+ {"id":"p03","mat":"por","t":"mc","tema":"Interjeição","src":"ETEC 1º sem/2025 · Q09","q":"Numa tirinha, a personagem ouve uma pergunta da amiga e responde começando com \"Uai!\". Essa interjeição mostra que ela sente:","o":["surpresa","alegria","medo","apatia","aversão"],"c":0,"exp":"\"Uai\" é uma interjeição típica de Minas Gerais, usada para mostrar espanto ou surpresa diante de algo inesperado.","dica":"Pense em quando alguém diz \"uai\" ao ouvir algo estranho."},
+ {"id":"p04","mat":"por","t":"mc","tema":"Pontuação · travessões","src":"ETEC 1º sem/2025 · Q49","q":"No trecho \"os mateiros – os guias locais da região amazônica – encontraram...\", os travessões destacam um trecho que apresenta uma:","o":["contradição","explicação","retificação","enumeração","advertência"],"c":1,"exp":"O trecho entre travessões explica quem são os mateiros: são os guias locais. Travessões duplos costumam isolar uma explicação.","dica":"O que está entre os travessões diz quem são os mateiros."},
+ {"id":"p05","mat":"por","t":"mc","tema":"Interpretação · ciências","src":"ETEC 2º sem/2025 · Q03","q":"Um infográfico explica que o cérebro adolescente passa por mielinização (os neurônios ganham uma capa de mielina). Esse processo está ligado a:","o":["aumento da massa cinzenta","aceleração e melhora da comunicação entre os neurônios","diminuição da velocidade dos impulsos nervosos","redução da atividade do cérebro","divisão de tarefas entre as áreas do cérebro"],"c":1,"exp":"A mielina funciona como a capa de um fio elétrico: o impulso nervoso passa mais rápido e com menos perda.","dica":"Pense na capa de borracha de um fio."},
+ {"id":"p06","mat":"por","t":"mc","tema":"Argumentação","src":"ETEC 2º sem/2025 · Q04","q":"O texto diz que o córtex pré-frontal (área ligada a decisões) só amadurece por volta dos 25 anos. Se alguém afirma que adolescentes decidem tão bem quanto adultos, essa afirmação:","o":["é totalmente confirmada pelo texto","ignora a informação sobre o desenvolvimento tardio do córtex pré-frontal","está focada no desenvolvimento do córtex pré-frontal","destaca a experiência de vida, que não aparece no texto","tem a mesma visão do texto, mudando só um detalhe"],"c":1,"exp":"Se a área das decisões só fica pronta aos 25, dizer que o adolescente decide igual ao adulto deixa de lado justamente essa informação.","dica":"A afirmação combina ou briga com o dado dos 25 anos?"},
+ {"id":"p07","mat":"por","t":"mc","tema":"Gêneros · infográfico","src":"ETEC 2º sem/2025 · Q05","q":"Um infográfico junta linguagem verbal (palavras) e não verbal (imagens). O principal objetivo dessa combinação é:","o":["simplificar demais o assunto","mostrar a beleza da anatomia","apresentar estatísticas","confundir o leitor","tornar a explicação mais acessível e didática"],"c":4,"exp":"Infográficos usam imagem e texto juntos para o leitor entender mais rápido e com mais facilidade.","dica":"Para que serve um infográfico?"},
+ {"id":"p08","mat":"por","t":"mc","tema":"Interpretação · história","src":"ETEC 2º sem/2025 · Q06","q":"Na Primeira República, só quem sabia ler e escrever podia votar, e isso excluía grande parte da população. Essa exclusão estava ligada principalmente à:","o":["falta de interesse pela política","dificuldade de chegar aos locais de votação","proibição de votar para quem morava no campo","exclusão da parcela mais pobre da população das decisões políticas","influência da Igreja Católica"],"c":3,"exp":"Naquela época, quem não tinha estudo era, em geral, a população mais pobre. Exigir alfabetização deixava os pobres de fora das decisões.","dica":"Quem não tinha acesso à escola naquele tempo?"},
+ {"id":"p09","mat":"por","t":"mc","tema":"Interpretação · história","src":"ETEC 2º sem/2025 · Q07","q":"O \"voto de cabresto\" (o coronel controlava em quem as pessoas votavam) pode ser comparado a qual prática de hoje?","o":["o debate entre candidatos","a propaganda eleitoral gratuita","a compra de votos ou a pressão de patrões sobre empregados eleitores","a fiscalização da votação por partidos","a divulgação de pesquisas"],"c":2,"exp":"Nos dois casos alguém força ou compra o voto de outra pessoa. É manipulação eleitoral.","dica":"Cabresto controla o cavalo. Quem controla o voto hoje?"},
+ {"id":"p10","mat":"por","t":"mc","tema":"Linguagem e crítica","src":"ETEC 2º sem/2025 · Q08","q":"Um texto diz que a \"Comissão Verificadora\", favorável ao presidente, \"não raro, distorcia resultados\". Essa linguagem denota:","o":["imparcialidade e transparência","confiança nas instituições","uma crítica à manipulação dos resultados eleitorais","uma defesa do presidente","uma descrição neutra"],"c":2,"exp":"\"Distorcia resultados\" mostra que o texto denuncia uma fraude. \"Não raro\" quer dizer \"com frequência\".","dica":"O verbo \"distorcer\" é elogio ou crítica?"},
+ {"id":"p11","mat":"por","t":"mc","tema":"Interpretação · história","src":"ETEC 2º sem/2025 · Q09","q":"O objetivo de um sistema eleitoral é garantir que a população seja representada. O modelo da Primeira República:","o":["atingiu o objetivo, pois a maioria votava","atingiu em parte, pois alguns grupos participaram","não atingiu, pois a elite não se sentia representada","provavelmente atingiu, mas faltam informações","não atingiu, pois a participação era restrita e os resultados eram manipulados"],"c":4,"exp":"Pouca gente podia votar e ainda havia fraude. Assim, a população não era de fato representada.","dica":"Junte as duas coisas que você já viu: quem votava e a fraude."},
+ {"id":"p12","mat":"por","t":"mc","tema":"Charge · história","src":"ETEC 2º sem/2025 · Q10","q":"Uma charge mostra políticos de São Paulo e de Minas Gerais se revezando no poder na Primeira República. Ela:","o":["ironiza um sistema de alianças com troca de favores, a \"política do café com leite\"","mostra a seriedade dos políticos paulistas e mineiros","fala da alternância entre o bem e o mal","mostra a alternância entre direita e esquerda até hoje","mostra a busca por representar todos os grupos sociais"],"c":0,"exp":"São Paulo (café) e Minas (leite) combinavam quem seria o presidente. Charges costumam usar ironia para criticar.","dica":"Café de São Paulo, leite de Minas."},
+ {"id":"p13","mat":"por","t":"mc","tema":"Interpretação","src":"ETEC 1º sem/2026 · Q06","q":"Um texto fala sobre crianças que convivem com animais de estimação. Segundo ele, essa convivência:","o":["dispensa qualquer acompanhamento emocional","faz a criança se isolar do mundo","reduz a necessidade de remédios, exercícios e boa alimentação","atrapalha a capacidade de organização","melhora a convivência social e a comunicação, ajudando no desenvolvimento afetivo e psicológico"],"c":4,"exp":"Cuidar de um bicho ensina responsabilidade, carinho e convivência. As outras alternativas exageram ou dizem o contrário.","dica":"Elimine as alternativas exageradas (\"dispensável\", \"completamente\")."},
+ {"id":"p14","mat":"por","t":"mc","tema":"Locução verbal","src":"ETEC 1º sem/2026 · Q11","q":"No trecho \"quando cresceu, ficou livre e acabou indo com o seu bando\", a expressão \"acabou indo\" indica:","o":["uma ação inacabada que se repete","uma ação que se prolonga para sempre","uma ação finalizada, destacada no seu desfecho","o início de uma ação rápida","uma ação que não se concretiza"],"c":2,"exp":"\"Acabar + gerúndio\" mostra o resultado final de uma história: no fim, o animal foi com o bando. É uma ação concluída.","dica":"O animal foi ou não foi com o bando?"},
+ {"id":"p15","mat":"por","t":"mc","tema":"Imperativo e vocativo","src":"ETEC 1º sem/2026 · Q24","q":"Numa canção, o eu lírico usa verbos no imperativo (dando ordens) e vocativos (chamando os pássaros pelo nome). O objetivo é:","o":["expressar as emoções do eu lírico diante do canto dos pássaros","manter um diálogo com a natureza para preservar a humanidade","convencer os pássaros a agir para se protegerem de uma ameaça","mostrar domínio de estruturas poéticas","ensinar sobre a diversidade da flora"],"c":2,"exp":"Quem chama alguém pelo nome e dá ordens (\"foge!\", \"se esconde!\") quer que essa pessoa aja. Na canção, o eu lírico avisa os pássaros de um perigo.","dica":"Imperativo serve para pedir ou mandar alguém fazer algo."}
+];
+const QB={};QS.forEach(q=>{QB[q.id]=q;});
+
+const MISSOES={
+ mat:{titulo:'Laboratório dos Cálculos',mat:'Matemática',fala:'missao_mat'},
+ his:{titulo:'Arquivo do Tempo',mat:'História',fala:'missao_his'},
+ cie:{titulo:'Laboratório Secreto',mat:'Ciências',fala:'missao_cie'},
+ por:{titulo:'Biblioteca Encantada',mat:'Português',fala:'missao_por'},
+ rapido:{titulo:'Desafio rápido',mat:'Mistura',fala:'missao_rapido'},
+ rev:{titulo:'Revisão dos erros',mat:'Revisão',fala:'missao_rev'}
+};
+
+/* falas do guia: o texto aparece na tela e, se existir o arquivo audio/<id>.mp3, ele toca */
+const FALAS={
+ boas_vindas:'Oi! Eu sou a Senhorita Moedas. Estou com fome de moedas!',
+ intro_2:'Aqui você responde perguntas de Matemática e História, iguais às da prova da ETEC.',
+ intro_3:'Cada acerto abre uma tranca e me dá uma moeda. Eu adoro moedas!',
+ intro_4:'Errou? Tudo bem. Você não perde nada, e a pergunta volta depois para você treinar.',
+ intro_5:'Com as moedas, você muda o seu visual e decora o seu quarto do jeito que quiser.',
+ intro_6:'Agora me conta: qual é o seu nome?',
+ volta_1:'Que bom te ver! Hoje tem moeda nova?',
+ volta_2:'Psiu! A porta trancada está esperando você.',
+ missao_mat:'A porta blindada precisa de uma senha. Resolva as contas para descobrir o código.',
+ missao_his:'O Arquivo do Tempo foi desorganizado. Responda para restaurar o sistema.',
+ missao_cie:'Boas-vindas ao laboratório! Hora de descobrir como a natureza funciona.',
+ missao_cie_2:'Jaleco no lugar? Vamos fazer ciência!',
+ missao_por:'As palavras fugiram dos livros! Bora colocar tudo no lugar?',
+ missao_por_2:'Hora de ler com atenção. Cada detalhe conta!',
+ missao_rapido:'Desafio rápido! Poucas perguntas, sem pressão.',
+ missao_rev:'Essas perguntas voltaram para você mostrar que ficou mais forte.',
+ acerto_1:'Nham! Essa moeda tinha gosto de acerto!',
+ acerto_2:'Cling! A tranca estalou!',
+ acerto_3:'Mais uma moeda no cofre. Que delícia!',
+ acerto_4:'Boa! Meu estômago de moedas agradece.',
+ erro_1:'Quase! Você encontrou uma pista.',
+ erro_2:'Sem problema. Errar faz parte de descobrir.',
+ erro_3:'Essa pergunta volta mais tarde, para você mostrar que ficou mais forte.',
+ dica_1:'Dica no ar! Dei uma ajudinha para você.',
+ sequencia:'Sequência de acertos! Moeda bônus!',
+ fim_ok:'Porta aberta! Você foi demais!',
+ fim_tempo:'Sem pressa! Da próxima você vai mais longe.',
+ nivel:'Nível novo! Olha o que apareceu na sua base!',
+ compra:'Que lindo! Ficou com a sua cara!',
+ vale:'Vale criado! É só mostrar para a família.',
+ bau:'Baú surpresa! O que será que tem aqui dentro?',
+ pausa:'Hora de respirar. Eu espero você.',
+ acerto_5:'Golpe certeiro! Nem eu esperava essa.',
+ acerto_6:'Isso! Seu cérebro está em modo herói.',
+ acerto_7:'Perfeito! Até me arrepiei aqui dentro.',
+ acerto_8:'Mandou bem! Pode vir a próxima.',
+ erro_4:'Ops! Foi por pouco. Leia a explicação com calma.',
+ erro_5:'Tudo bem! Até os heróis tropeçam antes de vencer.',
+ erro_6:'Essa eu guardo para você tentar de novo depois.',
+ volta_3:'Oi de novo! Bora abrir mais uma porta?',
+ volta_4:'Você voltou! Que tal uma missão agora?',
+ missao_mat_2:'Mais uma porta para abrir! Foco nos números.',
+ missao_his_2:'O tempo se embaralhou de novo. Vamos arrumar?',
+ missao_rapido_2:'Rapidinho! Respira e manda ver.',
+ missao_rev_2:'Hora de rever o que ficou difícil. Você consegue.',
+ fim_ok_2:'Missão cumprida! Que desempenho!',
+ fim_ok_3:'Você abriu tudo! Estou orgulhosa de você.',
+ sequencia_2:'Combo de acertos! Ganhou um bônus!',
+ compra_2:'Ficou ótimo! Combina muito com você.'
+};
+const THEMES={
+ mat:[
+  {id:'cofre',nome:'O Cofre Travado',ab:'A Senhorita Moedas encontrou um cofre blindado. Cada acerto abre uma trava.',obj:'A Senhorita Moedas precisa abrir a porta!',ok:'A {n}ª trava abriu!',fim:'Cofre aberto! Quanta moeda!'},
+  {id:'ponte',nome:'A Ponte Quebrada',ab:'A ponte desabou. Cada acerto coloca uma tábua no lugar.',obj:'Vamos consertar a ponte!',ok:'Tábua {n} de {t} no lugar!',fim:'Ponte pronta! A Senhorita Moedas atravessou!'}],
+ his:[
+  {id:'arquivo',nome:'O Arquivo Bagunçado',ab:'O Arquivo do Tempo foi desorganizado. Cada acerto restaura um fragmento.',obj:'Restaure o Arquivo do Tempo!',ok:'Fragmento {n} de {t} restaurado!',fim:'Arquivo em ordem outra vez!'},
+  {id:'mapa',nome:'O Mapa Perdido',ab:'O mapa do tesouro está coberto por névoa. Cada acerto revela uma parte.',obj:'Descubra onde está o X!',ok:'Mais um pedaço do mapa revelado!',fim:'Mapa completo! O X apareceu!'}],
+ cie:[
+  {id:'lab',nome:'O Laboratório Secreto',ab:'A Senhorita Moedas achou um laboratório trancado. Cada acerto liga um tubo de ensaio.',obj:'Ligue o laboratório!',ok:'Tubo {n} de {t} brilhando!',fim:'Laboratório ligado! Que experiência!'},
+  {id:'estufa',nome:'A Estufa Mágica',ab:'As plantas da estufa precisam de ajuda. Cada acerto faz uma flor abrir.',obj:'Faça a estufa florescer!',ok:'Flor {n} de {t} aberta!',fim:'Estufa florida!'}],
+ por:[
+  {id:'arquivo',nome:'A Biblioteca Encantada',ab:'As palavras fugiram dos livros! Cada acerto devolve um livro para a estante.',obj:'Arrume a biblioteca!',ok:'Livro {n} de {t} no lugar!',fim:'Biblioteca arrumada! Que leitura!'},
+  {id:'sala',nome:'O Diário Secreto',ab:'Um diário antigo está trancado com enigmas de português.',obj:'Destranque o diário!',ok:'Cadeado {n} de {t} aberto!',fim:'Diário aberto! Mandou bem!'}],
+ rapido:[{id:'invasao',nome:'A Invasão das Questões Antigas',ab:'Poucas perguntas rápidas para defender o cofre. Sem pressa se quiser.',obj:'Defenda o cofre!',ok:'Defesa {n} de {t} ativada!',fim:'Cofre protegido!'}],
+ rev:[{id:'sala',nome:'A Sala Secreta',ab:'Essas perguntas voltaram para você mostrar que ficou mais forte.',obj:'Abra a sala secreta!',ok:'Trava {n} da sala secreta aberta!',fim:'Sala secreta aberta!'}]
+};
+function themeOf(k){const a=THEMES[k];return a[P.sess%a.length];}
+/* sorteio sem repetição: embaralha todas as variações e só repete quando acabarem; nunca repete a mesma duas vezes seguidas */
+const BAG={};
+function nextN(p,n){
+  let b=BAG[p];
+  if(!b||!b.length){
+    b=shuffle(Array.from({length:n},(_,i)=>i+1));
+    if(BAG['~'+p]!==undefined&&b[b.length-1]===BAG['~'+p]&&n>1){const t=b[0];b[0]=b[b.length-1];b[b.length-1]=t;}
+    BAG[p]=b;
+  }
+  const k=b.pop();BAG['~'+p]=k;return k;
+}
+function rid(p,n){return p+'_'+nextN(p,n);}
+function varId(base,n){const k=nextN(base,n);return k===1?base:base+'_'+k;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ===== catálogos ===== */
+const FI={ /* itens de chão: w,d = tamanho em quadrados */
+ cama:{nome:'Cama',w:2,d:3,preco:0,base:1},
+ tapete:{nome:'Tapete rosa',w:3,d:3,preco:0,base:1,flat:1},
+ tapete2:{nome:'Tapete estrelado',w:3,d:3,preco:6,flat:1},
+ mesa:{nome:'Escrivaninha',w:2,d:1,preco:10},
+ estante:{nome:'Estante de livros',w:2,d:1,preco:8},
+ sofa:{nome:'Sofá roxo',w:2,d:1,preco:14},
+ tv:{nome:'TV com móvel',w:2,d:1,preco:16},
+ planta:{nome:'Planta',w:1,d:1,preco:6},
+ pufe:{nome:'Pufe azul',w:1,d:1,preco:12},
+ lumi:{nome:'Luminária',w:1,d:1,lvl:3},
+ violao:{nome:'Violão',w:1,d:1,preco:10},
+ pelucia:{nome:'Urso de pelúcia',w:1,d:1,preco:8},
+ gato:{nome:'Gatinho',w:1,d:1,preco:16},
+ poltrona:{nome:'Poltrona de couro',w:1,d:1,preco:14},
+ globo:{nome:'Globo antigo',w:1,d:1,preco:10},
+ vitrola:{nome:'Vitrola de discos',w:1,d:1,preco:12},
+ guitarra:{nome:'Guitarra elétrica',w:1,d:1,preco:12},
+ pendulo:{nome:'Relógio de pêndulo',w:1,d:1,preco:16},
+ avatar:{nome:'Minha personagem',w:1,d:1,fixo:1},
+ cofrinho:{nome:'Senhorita Moedas',w:1,d:1,fixo:1}
+};
+const WI={ /* itens de parede: w = largura em quadrados */
+ janela:{nome:'Janela com cortina',w:2,preco:12},
+ poster:{nome:'Pôster de aventura',w:1,lvl:2},
+ poster2:{nome:'Pôster de estrelas',w:1,preco:6},
+ relogio:{nome:'Relógio',w:1,preco:6},
+ quadrorock:{nome:'Quadro do rei do rock',w:1,preco:10},
+ postermetal:{nome:'Pôster metal',w:1,preco:8},
+ quadrooleo:{nome:'Quadro a óleo',w:2,preco:14},
+ espelho:{nome:'Espelho dourado',w:1,preco:12},
+ prat:{nome:'Prateleira',w:2,preco:8},
+ luzes:{nome:'Luzinhas',w:3,preco:10},
+ friso:{nome:'Friso dourado',w:0,lvl:4,global:1}
+};
+const FORDER=['cama','tapete','tapete2','mesa','estante','sofa','tv','planta','pufe','lumi','violao','pelucia','gato','poltrona','globo','vitrola','guitarra','pendulo'];
+const WORDER=['janela','poster','poster2','relogio','quadrorock','postermetal','quadrooleo','espelho','prat','luzes','friso'];
+const WALLS=[
+ {id:'ceu',nome:'Céu',a:'#7cc8f5',b:'#69b8ea',preco:0},
+ {id:'morango',nome:'Morango',a:'#ff9ab8',b:'#f283a6',preco:6},
+ {id:'menta',nome:'Menta',a:'#8fe6c1',b:'#78d8b0',preco:6},
+ {id:'sol',nome:'Sol',a:'#ffd88a',b:'#f7c66b',preco:6},
+ {id:'lavanda',nome:'Lavanda',a:'#c8b0ff',b:'#b59af2',preco:6},
+ {id:'noite',nome:'Noite',a:'#4b5aa6',b:'#3f4d93',preco:8},
+ {id:'vinho',nome:'Vinho',a:'#8a2d4a',b:'#7a2540',preco:8},
+ {id:'preto',nome:'Preto gótico',a:'#3a3446',b:'#2f2a3a',preco:8},
+ {id:'ingles',nome:'Verde inglês',a:'#3f6b55',b:'#365e49',preco:8}
+];
+const PATS=[{id:'listras',nome:'Listras',preco:0},{id:'liso',nome:'Liso',preco:0},{id:'bolinhas',nome:'Bolinhas',preco:4},{id:'estrelas',nome:'Estrelas',preco:6}];
+const FLOORS=[
+ {id:'madeira',nome:'Madeira',a:'#d9a05b',b:'#c78d46',preco:0},
+ {id:'xadrez',nome:'Xadrez',a:'#f5f0e1',b:'#6aa8d8',preco:6},
+ {id:'gramado',nome:'Gramado',a:'#8bdc6f',b:'#74c95a',preco:6},
+ {id:'azulejo',nome:'Azulejo rosa',a:'#ffd1e0',b:'#ffb3cc',preco:6},
+ {id:'carpete',nome:'Carpete roxo',a:'#9a7bff',b:'#8a68f0',preco:8},
+ {id:'tabuado',nome:'Madeira escura',a:'#7a5538',b:'#684829',preco:8},
+ {id:'marmore',nome:'Mármore xadrez',a:'#f3efe6',b:'#2a2433',preco:10}
+];
+
+/* ===== visual da personagem ===== */
+const HAIRC=['#2a1b17','#6b3f24','#e9b949','#ff5d8f','#4cc9f0','#8f6bff','#e8e8f5','#34e0a1','#0d0d14','#7a1230'];
+const EYEC=['#5b3420','#2f7bff','#1fae6b','#9b5bf0','#e0407c','#f0a020'];
+const SKINS=['#ffe0c4','#f6c8a0','#d9a073','#a86d45','#6f4529'];
+const TOPC=['#ff5d8f','#34e0a1','#4cc9f0','#ffd23f','#8f6bff','#fff7e3','#ff8a3d','#2b2f55','#17171f','#8a1530','#e8dcc0','#1f2a55'];
+const BOTC=['#27478a','#2b2f55','#ff5d8f','#8f6bff','#34e0a1','#fff7e3','#ff8a3d','#17171f','#c9b38a','#8a1530'];
+const HSTY=[{n:'Curto',p:0},{n:'Longo',p:0},{n:'Maria-chiquinha',p:0},{n:'Rabo de cavalo',p:6},{n:'Coque',p:6},{n:'Baixinho',p:0},{n:'Topete',p:0},{n:'Cacheado curto',p:0}];
+const TOPS=[{n:'Camiseta',p:0},{n:'Moletom',p:8},{n:'Marinheiro',p:10},{n:'Jaqueta',p:10},{n:'Vestido',p:12},{n:'Jaqueta de couro',p:14},{n:'Camiseta metal',p:10},{n:'Blazer',p:14}];
+const BOTS=[{n:'Saia',p:0},{n:'Shorts',p:0},{n:'Calça',p:6},{n:'Saia plissada',p:8},{n:'Calça social',p:8}];
+const SHOES=[{n:'Tênis',p:0},{n:'Bota',p:6},{n:'Sapatilha',p:4},{n:'Coturno',p:10},{n:'Mocassim',p:8}];
+const ACCS=[{id:'nenhum',n:'Nenhum',p:0},{id:'gato',n:'Orelhas de gato',p:8},{id:'oculos',n:'Óculos',p:6},{id:'laco',n:'Laço',p:6},{id:'fone',n:'Fone',p:8},{id:'estrela',n:'Presilha',p:6},{id:'coroa',n:'Coroa',p:12},{id:'bone',n:'Boné',p:8},{id:'choker',n:'Gargantilha',p:6},{id:'perolas',n:'Colar de pérolas',p:10},{id:'tiara',n:'Tiara de veludo',p:8},{id:'escuros',n:'Óculos escuros',p:8}];
+const TH=[0,5,12,22,1e9];
+
+/* ================= estado ================= */
+function padrao(){return{
+  nome:'',moedas:0,corretas:0,missoes:0,sess:0,intro:0,sons:true,voz:true,vozAparelho:false,leAuto:false,reduz:false,
+  av:{g:'f',hs:1,hair:3,eye:1,skin:0,top:0,topC:1,bot:0,botC:0,shoe:0,acc:'nenhum'},
+  owned:{cama:1,tapete:1,'w:ceu':1,'f:madeira':1,'p:listras':1,'p:liso':1,hs0:1,hs1:1,hs2:1,top0:1,bot0:1,bot1:1,shoe0:1,'a:nenhum':1},
+  pos:{cama:{x:0,y:3},tapete:{x:2,y:2},avatar:{x:3,y:3},cofrinho:{x:5,y:3}},
+  wall:'ceu',pat:'listras',floor:'madeira',q:{},vales:[],
+  rewards:[{id:'r1',nome:'Doce pequeno',custo:30},{id:'r2',nome:'Salgadinho',custo:50},{id:'r3',nome:'Escolher um filme ou anime',custo:70},{id:'r4',nome:'Recompensa especial combinada',custo:100}]
+};}
+function load(){
+  const d=padrao();
+  try{
+    const s=JSON.parse(localStorage.getItem(SAVE)||'null');
+    if(s){for(const k in s){if(k==='av')d.av=Object.assign(d.av,s.av);else d[k]=s[k];}}
+    else{const o=JSON.parse(localStorage.getItem('cofre-moedas-gulosas-v1')||'null');if(o){d.moedas=o.moedas||0;d.corretas=o.corretas||0;d.nome=o.nome||'';d.q=o.q||{};d.vales=o.vales||[];if(o.rewards)d.rewards=o.rewards;d.intro=o.intro?1:0;}}
+  }catch(e){}
+  return d;
+}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(P));}catch(e){}}
+let P=load();
+const V={splash:true,tab:'base',sub:'decorar',vis:'cabelo',m:null,edit:false,sel:null,say:null};
+
+function lvl(){return P.corretas>=TH[3]?4:P.corretas>=TH[2]?3:P.corretas>=TH[1]?2:1;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function stateOf(id){return(P.q[id]&&P.q[id].s)||'nova';}
+function revIds(){return QS.filter(q=>stateOf(q.id)==='revisar').map(q=>q.id);}
+
+/* ================= falas e áudio ================= */
+let AC=null,curAudio=null;
+function snd(kind){
+  if(!P.sons)return;
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    const t=AC.currentTime;
+    const seq={ok:[[660,0],[880,.09],[1100,.18]],bad:[[330,0],[262,.14]],coin:[[1200,0],[1600,.07]],up:[[523,0],[659,.1],[784,.2],[1047,.3]],tap:[[520,0]],chew:[[300,0],[240,.08],[300,.16]],door:[[200,0],[260,.1],[330,.2],[440,.3]]}[kind];
+    seq.forEach(p=>{const o=AC.createOscillator(),g=AC.createGain();o.type=(kind==='bad'||kind==='chew')?'triangle':'square';o.frequency.value=p[0];g.gain.setValueAtTime(.05,t+p[1]);g.gain.exponentialRampToValueAtTime(.001,t+p[1]+.13);o.connect(g);g.connect(AC.destination);o.start(t+p[1]);o.stop(t+p[1]+.14);});
+  }catch(e){}
+}
+const TTS=('speechSynthesis' in window);
+function falar(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+function say(id){
+  const o={id:id,txt:FALAS[id]};
+  if(P.voz){
+    try{
+      if(curAudio){curAudio.pause();}
+      const a=new Audio('audio/'+id+'.mp3');curAudio=a;
+      let fell=false;const fb=()=>{if(fell)return;fell=true;if(P.vozAparelho&&TTS)falar(o.txt);};
+      a.addEventListener('error',fb);
+      const pr=a.play();if(pr&&pr.catch)pr.catch(fb);
+    }catch(e){}
+  }
+  return o;
+}
+
+/* ================= sprites ================= */
+function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+function sprRows(ctx,rows,pal,x0,y0){
+  for(let y=0;y<rows.length;y++)for(let x=0;x<rows[y].length;x++){const ch=rows[y][x];if(ch==='.'||!pal[ch])continue;ctx.fillStyle=pal[ch];ctx.fillRect(x0+x,y0+y,1,1);}
+}
+function spriteURL(rows,pal){const c=mkCanvas(rows[0].length,rows.length);sprRows(c.getContext('2d'),rows,pal,0,0);return c.toDataURL('image/png');}
+function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=n>>16,g=(n>>8)&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(amt>=0?v+(255-v)*amt:v*(1+amt))));return'#'+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1);}
+
+/* moeda detalhada: 16x16 para a interface; 6 quadros de 8x8 giratórios para as cenas */
+const COIN_ROWS=[".....DDDDDD.....", "...DDLLLLLLDD...", "..DLWWLLLLLYYD..", ".DLWLGGYYGGYYYD.", ".DLLGYYYYYYGYYD.", "DLLGYYYKKYYYGGGD", "DLLGYYYKKLYGLGGD", "DLLYYKKKKKKYGGGD", "DLLYYYKKKKLLGGGD", "DLLGYYKKKKLGLGGD", "DLLGYKKLLKKGLGGD", ".DYYGYLLYGLLGGD.", ".DYYYGLGGLLGGGD.", "..DYYGGGGGGGGD..", "...DDGGGGGGDD...", ".....DDDDDD....."];
+const COIN_SPIN=[["..DDDD..", ".DWLYYD.", "DWLYYYGD", "DLYKKYGD", "DYYKKYOD", "DYYYYGOD", ".DGGOOD.", "..DDDD.."], ["..DDDD..", "..WLYD..", ".DLYYGD.", ".DYKKGD.", ".DYKKOD.", ".DYYYOD.", "..GGOD..", "..DDDD.."], ["...DD...", "..DLY...", "..WYYD..", "..LKYD..", "..YKYD..", "..YYGD..", "..DGO...", "...DD..."], ["...DD...", "...DY...", "...LY...", "...LY...", "...YG...", "...YG...", "...GO...", "...DD..."], ["...DD...", "..DLY...", "..WYYD..", "..LKYD..", "..YKYD..", "..YYGD..", "..DGO...", "...DD..."], ["..DDDD..", "..WLYD..", ".DLYYGD.", ".DYKKGD.", ".DYKKOD.", ".DYYYOD.", "..GGOD..", "..DDDD.."]];
+const COIN_PAL={D:'#07101f',O:'#b8620a',G:'#e8960c',Y:'#ffc82e',L:'#ffe27a',W:'#fff8d0',K:'#9a5200'};
+function coinSpr(x,y,ph){const f=COIN_SPIN[((Math.floor(Date.now()/110)+(ph||0))%6+6)%6];sprRows(X,f,COIN_PAL,Math.round(x)-4,Math.round(y)-4);}
+/* Senhorita Moedas: moeda dourada de 16x15 com aro em relevo, laço rosa, cílios, bochechas e boca fechada sorrindo (abre só para mastigar moedas) */
+const CHP={'D': '#07101f', 'O': '#b8620a', 'G': '#e8960c', 'Y': '#ffc82e', 'L': '#ffe27a', 'W': '#fff8d0', 'K': '#9a5200', 'N': '#2a1430', 'E': '#ffffff', 'R': '#ff7fa0', 'M': '#7a1d3c', 'T': '#ff9db4', 'P': '#ff5d8f', 'p': '#c23a6c'};
+const CH_FRAMES={
+ idle:['.........DDD.DDD', '.....DDDDDPPDPPD', '...DDLLLLDPpPpPD', '..DLLGGYYDDDGDDD', '..DLGWWYYYYLGD..', '.DLGNYYYYYYNLGD.', '.DLGYENYYENYLGD.', '.DLYYNNYYNNYYOD.', '.DLYRYYYYYYRGOD.', '.DGGYYMYYMYYGOD.', '.DGGYYYMMYYGGOD.', '..DGLYYYYYGGOD..', '..DGGGLYGGGOOD..', '...DDOOOOOODD...', '.....DDDDDD.....'],
+ blink:['.........DDD.DDD', '.....DDDDDPPDPPD', '...DDLLLLDPpPpPD', '..DLLGGYYDDDGDDD', '..DLGWWYYYYLGD..', '.DLGNYYYYYYNLGD.', '.DLGYYYYYYYYLGD.', '.DLYYNNYYNNYYOD.', '.DLYRYYYYYYRGOD.', '.DGGYYMYYMYYGOD.', '.DGGYYYMMYYGGOD.', '..DGLYYYYYGGOD..', '..DGGGLYGGGOOD..', '...DDOOOOOODD...', '.....DDDDDD.....'],
+ open:['.........DDD.DDD', '.....DDDDDPPDPPD', '...DDLLLLDPpPpPD', '..DLLGGYYDDDGDDD', '..DLGWWYYYYLGD..', '.DLGNYYYYYYNLGD.', '.DLGYENYYENYLGD.', '.DLYYNNYYNNYYOD.', '.DLYRYYYYYYRGOD.', '.DGGYYYMMYYYGOD.', '.DGGYYMTTMYGGOD.', '..DGLYYMMYGGOD..', '..DGGGLYGGGOOD..', '...DDOOOOOODD...', '.....DDDDDD.....']
+};
+const CHEST_URL=spriteURL(CH_FRAMES.idle,CHP);
+const CHEST_TALK_URL=spriteURL(CH_FRAMES.open,CHP);
+const COIN_URL=spriteURL(COIN_ROWS,COIN_PAL);
+const LOCK_CLOSED=['..LLLL..','.L....L.','.L....L.','BBBBBBBB','BYYYYYYB','BYYKKYYB','BYYKKYYB','BYYYYYYB','BBBBBBBB'];
+const LOCK_OPEN=['..LLLL..','.L......','.L......','BBBBBBBB','BYYYYYYB','BYYKKYYB','BYYKKYYB','BYYYYYYB','BBBBBBBB'];
+const LOCK_URL={
+  pend:spriteURL(LOCK_CLOSED,{L:'#8fa0c4',B:'#07101f',Y:'#5d6f96',K:'#07101f'}),
+  cur:spriteURL(LOCK_CLOSED,{L:'#ffd23f',B:'#07101f',Y:'#ffd23f',K:'#7a4a00'}),
+  open:spriteURL(LOCK_OPEN,{L:'#36e2a3',B:'#07101f',Y:'#36e2a3',K:'#04281c'})
+};
+const CAT_ROWS=['.D......D.','.DO....OD.','.DOOOOOOD.','.DOKOOKOD.','.DOOOPOOD.','..DOOOOD..','.DOOOOOOD.','.DOOOOOOD.','.DDDDDDDD.'];
+const CAT_PAL={D:'#07101f',O:'#ffa94d',K:'#1b1430',P:'#ff8fa8'};
+const BEAR_ROWS=['.DD...DD.','DBBDDDBBD','DBBBBBBBD','DBKBBBKBD','DBBBNBBBD','.DBBBBBD.','.DBBBBBD.','..DDDDD..'];
+const BEAR_PAL={D:'#07101f',B:'#d9a066',K:'#1b1430',N:'#6b3f24'};
+const GTR_ROWS=['...DD...','...DW...','...DW...','...DW...','...DW...','...DW...','..DDDD..','.DOOOOD.','DOOOOOOD','DOODDOOD','DOODDOOD','DOOOOOOD','.DOOOOD.','..DDDD..'];
+const GTR_PAL={D:'#07101f',W:'#8a5a2a',O:'#e8873a'};
+const ELEC_ROWS=['...DD...','...DR...','...DW...','...DW...','...DW...','...DW...','..DDDD..','.DKKKKD.','DKKRRKKD','DKKDDKKD','DKKRRKKD','DKKKKKKD','.DKKKKD.','..DDDD..'];
+const ELEC_PAL={D:'#07101f',W:'#8a5a2a',K:'#2b2838',R:'#ff3b5c'};
+
+
+/* ----- personagem ----- */
+function avMap(A,pose){
+  const m={};
+  const s=(x,y,c)=>{m[x+','+y]=c;};
+  const r=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)s(x+i,y+j,c);};
+  const skin=SKINS[A.skin],skinD=shade(skin,-.14);
+  const hair=HAIRC[A.hair],hH=shade(hair,.3),hD=shade(hair,-.3);
+  const eye=EYEC[A.eye],eyeD=shade(eye,-.3);
+  const topC=TOPC[A.topC],topD=shade(topC,-.2),topH=shade(topC,.2);
+  const botC=BOTC[A.botC],botD=shade(botC,-.22);
+  const hs=A.hs,tp=A.top,bt=A.bot,sh=A.shoe,happy=pose==='happy',oops=pose==='oops';
+  /* cabelo de trás */
+  if(hs===0)r(2,5,12,8,hair);
+  if(hs===1){r(2,5,12,17,hair);r(3,22,10,1,hD);}
+  if(hs===2){r(1,6,2,10,hair);r(13,6,2,10,hair);s(1,16,hair);s(14,16,hair);s(1,17,hD);s(14,17,hD);}
+  if(hs===3){r(13,4,2,11,hair);s(14,15,hD);}
+  if(hs===4){r(2,5,12,6,hair);}
+  if(hs===7){r(2,5,12,3,hair);s(2,7,hD);s(13,7,hD);}
+  /* pernas */
+  const dress=tp===4;
+  const legTop=(dress||bt===0||bt===3)?24:(bt===1?22:20);
+  if((bt===2||bt===4)&&!dress){r(5,20,3,6,botC);r(8,20,3,6,botC);r(7,22,1,4,botD);if(bt===4){r(5,20,6,1,'#5a3b1f');s(8,20,'#ffd23f');s(6,23,botD);s(9,23,botD);s(6,24,botD);s(9,24,botD);}}
+  else{r(6,legTop,2,3,skin);r(8,legTop,2,3,skin);if(legTop<24){r(6,legTop,2,24-legTop,skin);r(8,legTop,2,24-legTop,skin);}s(7,legTop+1,skinD);}
+  /* sapatos */
+  if(sh===0){r(5,25,3,2,'#f4f4ff');r(8,25,3,2,'#f4f4ff');r(5,26,3,1,'#b7c3ff');r(8,26,3,1,'#b7c3ff');}
+  if(sh===1){r(5,23,3,4,'#8a5a2a');r(8,23,3,4,'#8a5a2a');r(5,26,3,1,'#5a3b1f');r(8,26,3,1,'#5a3b1f');}
+  if(sh===2){r(5,26,3,1,'#ff8fb1');r(8,26,3,1,'#ff8fb1');}
+  if(sh===3){r(5,22,3,5,'#17171f');r(8,22,3,5,'#17171f');r(5,26,3,1,'#3a3a4c');r(8,26,3,1,'#3a3a4c');s(6,23,'#c9c9d6');s(6,25,'#c9c9d6');s(9,23,'#c9c9d6');s(9,25,'#c9c9d6');}
+  if(sh===4){r(5,25,3,2,'#6b3f24');r(8,25,3,2,'#6b3f24');s(6,25,'#d9a05b');s(9,25,'#d9a05b');}
+  /* saia ou shorts */
+  if(!dress){
+    if(bt===0){r(5,20,6,1,botC);r(4,21,8,1,botC);r(3,22,10,2,botC);r(3,23,10,1,botD);}
+    if(bt===1){r(5,20,6,2,botC);r(5,21,6,1,botD);}
+    if(bt===3){r(5,20,6,1,botC);r(4,21,8,1,botC);r(3,22,10,2,botC);for(let x=4;x<=11;x+=2){s(x,22,botD);s(x,23,botD);}r(3,23,10,1,'#8a1530');}
+  }
+  /* tronco e mangas */
+  let armL=skin,armHand=skin;
+  if(tp===0){r(5,14,6,6,topC);r(5,14,6,1,topH);r(5,19,6,1,topD);}
+  if(tp===1){r(4,14,8,7,topC);r(5,13,6,1,topD);r(6,18,4,2,topD);r(4,20,8,1,topD);}
+  if(tp===2){r(5,14,6,6,'#f4f4ff');r(5,14,6,2,'#27478a');r(6,16,4,1,'#27478a');r(7,16,2,2,'#ff4b6e');r(5,19,6,1,'#d9def5');}
+  if(tp===3){r(5,14,6,6,topC);r(7,14,2,6,'#f4f4ff');r(5,19,6,1,topD);}
+  if(tp===4){r(5,14,6,5,topC);r(5,14,6,1,topH);r(4,19,8,1,topC);r(3,20,10,3,topC);r(3,23,10,1,topD);}
+  if(tp===5){r(5,14,6,6,'#1d1d26');r(7,14,2,6,topC);s(6,14,'#4a4a5e');s(9,14,'#4a4a5e');s(5,15,'#4a4a5e');s(10,15,'#4a4a5e');s(5,17,'#34344a');s(10,17,'#34344a');s(6,18,'#c9c9d6');s(9,18,'#c9c9d6');r(5,19,6,1,'#0f0f16');}
+  if(tp===6){const e=shade(topC,.25);r(5,14,6,6,'#17171f');r(5,14,6,1,'#2b2b3a');r(6,15,4,1,e);r(6,16,1,1,e);r(9,16,1,1,e);r(6,17,4,1,e);s(7,18,e);s(9,18,e);s(7,16,'#07101f');s(8,16,'#07101f');r(5,19,6,1,'#0f0f16');}
+  if(tp===7){r(5,14,6,6,topC);r(7,14,2,3,'#f4f4ff');s(7,17,'#f4f4ff');s(6,14,topD);s(9,14,topD);s(6,15,topD);s(9,15,topD);s(8,18,'#ffd23f');s(8,16,'#c4476b');r(5,19,6,1,topD);}
+  /* braços */
+  const LS={1:topC,3:topC,5:'#1d1d26',7:topC}[tp],SC=tp===6?'#17171f':topC;
+  const sleeve=(x,y,len)=>{for(let i=0;i<len;i++)s(x,y+i,LS?LS:(tp===2?'#f4f4ff':(i<2?SC:skin)));};
+  if(happy){
+    [[4,14],[3,13],[2,12],[2,11],[2,10]].forEach((p,i)=>{s(p[0],p[1],i<1?(LS||skin):skin);s(15-p[0],p[1],i<1?(LS||skin):skin);});
+    if(LS){s(3,13,LS);s(12,13,LS);}
+  }else{
+    const ax=tp===1?3:4,bx=tp===1?12:11;
+    sleeve(ax,14,5);sleeve(bx,14,5);
+    s(ax,tp===1?19:19,tp===1?topD:skin);s(bx,tp===1?19:19,tp===1?topD:skin);
+    if(tp===1){s(ax,20,skin);s(bx,20,skin);}
+    if(tp===2){s(4,15,'#27478a');s(11,15,'#27478a');}
+  }
+  /* cabeça */
+  r(3,4,10,8,skin);r(4,12,8,1,skin);s(7,13,skinD);s(8,13,skinD);
+  r(4,12,1,1,skinD);r(11,12,1,1,skinD);
+  /* rosto */
+  [5,9].forEach(x0=>{
+    s(x0,8,'#1b1430');s(x0+1,8,'#1b1430');
+    s(x0,9,eye);s(x0+1,9,eye);s(x0,10,eyeD);s(x0+1,10,eyeD);
+    s(x0,9,'#ffffff');
+  });
+  if(A.g==='m'){s(5,7,hD);s(6,7,hD);s(9,7,hD);s(10,7,hD);}else{s(4,11,'#ff9db3');s(11,11,'#ff9db3');}
+  if(happy){s(7,11,'#8a1f45');s(8,11,'#8a1f45');s(7,12,'#ff8fa8');s(8,12,'#ff8fa8');}
+  else if(oops){s(7,11,'#8a1f45');s(8,11,'#8a1f45');s(6,12,'#8a1f45');s(9,12,'#8a1f45');s(14,5,'#7fd8ff');s(14,6,'#7fd8ff');}
+  else{s(7,11,'#c4476b');s(8,11,'#c4476b');}
+  /* cabelo da frente */
+  r(4,1,8,1,hair);r(3,2,10,2,hair);r(3,4,10,1,hair);
+  r(3,5,4,1,hD);r(9,5,4,1,hD);r(5,2,3,1,hH);
+  const L={0:4,1:8,2:4,3:3,4:3,5:1,6:1,7:2}[hs];
+  for(let i=0;i<L;i++){s(3,6+i,hair);s(12,6+i,hair);}
+  if(hs===1){s(3,6+L,hD);s(12,6+L,hD);}
+  if(hs===4){r(6,-2,4,3,hair);s(7,-2,hH);s(8,-1,hD);}
+  if(hs===2){s(2,6,'#ff5d8f');s(13,6,'#ff5d8f');}
+  if(hs===3){r(12,4,2,1,'#ff5d8f');}
+  if(hs===5){r(3,4,10,1,hair);r(3,5,10,1,skin);s(3,5,hD);s(12,5,hD);}
+  if(hs===6){r(5,0,6,1,hair);r(6,-1,4,1,hair);s(7,-1,hH);s(6,0,hH);r(3,5,10,1,skin);s(3,5,hD);s(12,5,hD);}
+  if(hs===7){[4,6,8,10].forEach(x=>s(x,0,hair));[3,5,7,9,11].forEach(x=>s(x,3,hD));s(4,1,hH);s(8,1,hH);r(3,5,10,1,hair);[4,6,9,11].forEach(x=>s(x,5,hD));}
+  /* acessórios */
+  const a=A.acc;
+  if(a==='gato'){[[3,-1],[3,0],[4,0],[3,1],[4,1],[5,1]].forEach(p=>{s(p[0],p[1],hair);s(15-p[0],p[1],hair);});s(4,0,'#ff9db3');s(11,0,'#ff9db3');}
+  if(a==='oculos'){
+    [4,8].forEach(x0=>{for(let i=0;i<4;i++){s(x0+i,7,'#2b2347');s(x0+i,11,'#2b2347');}for(let j=8;j<=10;j++){s(x0,j,'#2b2347');s(x0+3,j,'#2b2347');}});
+    s(5,8,'#1b1430');s(6,8,'#1b1430');
+  }
+  if(a==='laco'){[[2,1],[3,1],[2,2],[3,2],[5,1],[6,1],[5,2],[6,2]].forEach(p=>s(p[0],p[1],'#ff5d8f'));s(4,1,'#ffd23f');s(4,2,'#ffd23f');}
+  if(a==='fone'){r(5,0,6,1,'#2b2347');s(4,1,'#2b2347');s(11,1,'#2b2347');s(3,2,'#2b2347');s(12,2,'#2b2347');r(2,6,2,4,'#ff5d8f');r(12,6,2,4,'#ff5d8f');s(2,6,'#ff9db3');s(13,6,'#ff9db3');}
+  if(a==='estrela'){[[10,2],[9,3],[10,3],[11,3],[10,4]].forEach(p=>s(p[0],p[1],'#ffd23f'));}
+  if(a==='coroa'){[[5,0],[7,0],[9,0]].forEach(p=>s(p[0],p[1],'#ffd23f'));r(5,1,6,1,'#ffd23f');s(7,1,'#ff5d8f');}
+  if(a==='bone'){r(3,1,10,3,'#4cc9f0');r(2,4,12,1,'#2a8fb0');s(7,2,'#ffffff');}
+  if(a==='choker'){r(6,13,4,1,'#17171f');s(7,13,'#c9c9d6');}
+  if(a==='perolas'){[[5,13],[6,14],[7,15],[8,15],[9,14],[10,13]].forEach(q=>s(q[0],q[1],'#fdf6e3'));s(7,15,'#e8dcc0');}
+  if(a==='tiara'){r(3,2,10,1,'#1f2a55');s(7,2,'#ffd23f');s(3,3,'#1f2a55');s(12,3,'#1f2a55');}
+  if(a==='escuros'){r(4,8,8,2,'#0d0d14');s(5,8,'#4a4a6a');s(9,8,'#4a4a6a');s(3,8,'#0d0d14');s(12,8,'#0d0d14');}
+  return m;
+}
+function drawAvatar(ctx,x0,y0,A,pose){
+  const m=avMap(A,pose),keys=Object.keys(m);
+  ctx.fillStyle='#07101f';
+  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+  keys.forEach(k=>{const p=k.split(',').map(Number);dirs.forEach(d=>{const nk=(p[0]+d[0])+','+(p[1]+d[1]);if(!m[nk])ctx.fillRect(x0+p[0]+d[0],y0+p[1]+d[1],1,1);});});
+  keys.forEach(k=>{const p=k.split(',').map(Number);ctx.fillStyle=m[k];ctx.fillRect(x0+p[0],y0+p[1],1,1);});
+}
+const thumbCache={};
+function thumb(A,crop){
+  const key=JSON.stringify([A,crop]);if(thumbCache[key])return thumbCache[key];
+  const c=mkCanvas(16,32);drawAvatar(c.getContext('2d'),0,3,A,'idle');
+  const sy=crop==='head'?0:crop==='body'?16:0,sh=crop==='head'?17:crop==='body'?16:32;
+  const c2=mkCanvas(16,sh);c2.getContext('2d').drawImage(c,0,sy,16,sh,0,0,16,sh);
+  return thumbCache[key]=c2.toDataURL();
+}
+function chestFrame(n){return CH_FRAMES[n]||CH_FRAMES.idle;}
+
+/* ================= sala isométrica ================= */
+let X,OX=60,OY=46,WH=44,sparkUntil=0,frame=0;
+const LINE='#07101f';
+function P3(x,y,z){return[OX+(x-y)*8,OY+(x+y)*4-z];}
+function poly(pts,col){
+  X.fillStyle=col;let y0=1e9,y1=-1e9;
+  for(const p of pts){y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
+  for(let y=Math.floor(y0);y<Math.ceil(y1);y++){
+    const yc=y+.5,xs=[];
+    for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];if((a[1]<=yc&&b[1]>yc)||(b[1]<=yc&&a[1]>yc))xs.push(a[0]+(yc-a[1])*(b[0]-a[0])/(b[1]-a[1]));}
+    if(xs.length>=2){const mn=Math.round(Math.min(...xs)),mx=Math.round(Math.max(...xs));if(mx>mn)X.fillRect(mn,y,mx-mn,1);}
+  }
+}
+function line(a,b,col){
+  X.fillStyle=col;let x0=Math.round(a[0]),y0=Math.round(a[1]);const x1=Math.round(b[0]),y1=Math.round(b[1]);
+  const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let err=dx+dy;
+  for(;;){X.fillRect(x0,y0,1,1);if(x0===x1&&y0===y1)break;const e2=2*err;if(e2>=dy){err+=dy;x0+=sx;}if(e2<=dx){err+=dx;y0+=sy;}}
+}
+function rect(x,y,w,h,col){X.fillStyle=col;X.fillRect(Math.round(x),Math.round(y),w,h);}
+function planeY(y,x0,x1,z0,z1,col){poly([P3(x0,y,z0),P3(x1,y,z0),P3(x1,y,z1),P3(x0,y,z1)],col);}
+function planeX(x,y0,y1,z0,z1,col){poly([P3(x,y0,z0),P3(x,y1,z0),P3(x,y1,z1),P3(x,y0,z1)],col);}
+function flat(x0,y0,x1,y1,col){poly([P3(x0,y0,0),P3(x1,y0,0),P3(x1,y1,0),P3(x0,y1,0)],col);}
+function box(x,y,z,w,d,h,top,left,right){
+  planeY(y+d,x,x+w,z,z+h,left);planeX(x+w,y,y+d,z,z+h,right);
+  poly([P3(x,y,z+h),P3(x+w,y,z+h),P3(x+w,y+d,z+h),P3(x,y+d,z+h)],top);
+  const a=P3(x,y,z+h),b=P3(x+w,y,z+h),c=P3(x+w,y+d,z+h),dd=P3(x,y+d,z+h);
+  line(a,b,LINE);line(b,c,LINE);line(c,dd,LINE);line(dd,a,LINE);
+  line(P3(x+w,y,z),P3(x+w,y,z+h),LINE);line(P3(x+w,y+d,z),P3(x+w,y+d,z+h),LINE);line(P3(x,y+d,z),P3(x,y+d,z+h),LINE);
+  line(P3(x,y+d,z),P3(x+w,y+d,z),LINE);line(P3(x+w,y+d,z),P3(x+w,y,z),LINE);
+}
+function wallRect(side,a0,a1,z0,z1,col){if(side==='R')planeY(0,a0,a1,z0,z1,col);else planeX(0,a0,a1,z0,z1,col);}
+function wp(side,a,z){return side==='R'?P3(a,0,z):P3(0,a,z);}
+function wallDot(side,a,z,col){const p=wp(side,a,z);rect(p[0],p[1],1,1,col);}
+function wallBox(side,a0,w,z,h,col1,col2,col3){if(side==='R')box(a0,0,z,w,0.5,h,col1,col2,col3);else box(0,a0,z,0.5,w,h,col1,col2,col3);}
+
+/* ----- itens de chão (coordenadas relativas ao canto do bloco) ----- */
+const FDRAW={
+  cama(tx,ty){
+    const b=(x,y,z,w,d,h,c1,c2,c3)=>box(tx+x,ty+y,z,w,d,h,c1,c2,c3);
+    b(.1,.1,0,1.8,2.8,4,'#c58a46','#a8743a','#8a5a2a');
+    b(.2,.2,4,1.6,2.6,1.6,'#fff7e3','#e9dcc0','#d8c9aa');
+    b(.2,1.1,4,1.6,1.7,2.1,'#ff7aa2','#e8648c','#d44f78');
+    b(.3,.3,5.6,1.4,.7,1.1,'#ffffff','#ece6d6','#ddd5c0');
+    b(.1,2.7,0,1.8,.2,7,'#c58a46','#a8743a','#8a5a2a');
+  },
+  mesa(tx,ty){
+    const b=(x,y,z,w,d,h,c1,c2,c3)=>box(tx+x,ty+y,z,w,d,h,c1,c2,c3);
+    b(.1,.1,0,1.8,.8,8,'#e0aa66','#b9803f','#9d6a30');
+    planeY(ty+.9,tx+.3,tx+1.7,1.4,2.6,'#8a5a2a');planeY(ty+.9,tx+.3,tx+1.7,4.4,5.6,'#8a5a2a');
+    b(.5,.3,8,.8,.5,.5,'#c9d3e6','#a7b3cc','#8f9bb5');
+    b(.5,.25,8.5,.8,.1,3.6,'#2b3a5a','#6fe8c8','#2b3a5a');
+    b(1.4,.3,8,.3,.3,.9,'#ff5d8f','#e0407c','#c4306a');
+  },
+  estante(tx,ty){
+    const b=(x,y,z,w,d,h,c1,c2,c3)=>box(tx+x,ty+y,z,w,d,h,c1,c2,c3);
+    b(.1,.1,0,1.8,.8,24,'#e0aa66','#b9803f','#9d6a30');
+    const BK=['#ff5d8f','#4cc9f0','#ffd23f','#34e0a1','#8f6bff'];
+    for(let k=0;k<4;k++){const z0=1.6+k*5.7;planeY(ty+.9,tx+.22,tx+1.78,z0,z0+4.6,'#5a3b1f');
+      for(let i=0;i<6;i++){const x0=.3+i*.24;planeY(ty+.9,tx+x0,tx+x0+.18,z0,z0+2.8+((i*7+k)%3)*.6,BK[(i+k)%5]);}}
+  },
+  sofa(tx,ty){
+    const b=(x,y,z,w,d,h,c1,c2,c3)=>box(tx+x,ty+y,z,w,d,h,c1,c2,c3);
+    b(.05,.05,0,1.9,.9,3,'#9a7bff','#7d5be8','#6a47d0');
+    b(.05,.05,3,1.9,.3,5.5,'#b6a0ff','#9a7bff','#7d5be8');
+    b(.05,.35,3,.35,.6,2.5,'#b6a0ff','#9a7bff','#7d5be8');b(1.6,.35,3,.35,.6,2.5,'#b6a0ff','#9a7bff','#7d5be8');
+    b(.4,.4,3,1.2,.55,1.3,'#c9b8ff','#aa92ff','#8a70ee');
+  },
+  tv(tx,ty,t){
+    const b=(x,y,z,w,d,h,c1,c2,c3)=>box(tx+x,ty+y,z,w,d,h,c1,c2,c3);
+    b(.1,.2,0,1.8,.7,3.5,'#e0aa66','#b9803f','#9d6a30');
+    b(.3,.4,3.5,1.4,.15,7,'#1b1430','#27243f','#1b1430');
+    const cols=['#6fe8c8','#ffd23f','#ff7aa2','#8fd8ff'];const c=cols[Math.floor(t/6)%4];
+    planeY(ty+.55,tx+.4,tx+1.6,4.2,9.6,'#0d2a3a');
+    planeY(ty+.55,tx+.4,tx+1.6,4.2+((Math.floor(t/3)%3)*1.2),6.2+((Math.floor(t/3)%3)*1.2),c);
+  },
+  planta(tx,ty){
+    box(tx+.25,ty+.25,0,.5,.5,3,'#ff8a63','#e0613f','#c44f31');
+    const q=P3(tx+.5,ty+.5,3);
+    rect(q[0]-1,q[1]-10,3,10,'#2e9e5b');rect(q[0]-6,q[1]-9,6,3,'#3fcf7a');rect(q[0]+1,q[1]-12,6,3,'#3fcf7a');rect(q[0]-4,q[1]-14,5,3,'#6af0a2');rect(q[0]+2,q[1]-7,5,2,'#2e9e5b');
+  },
+  pufe(tx,ty){box(tx+.05,ty+.05,0,.9,.9,3.5,'#9fe3ff','#4cc9f0','#35a9d0');},
+  lumi(tx,ty,t){
+    box(tx+.35,ty+.35,0,.3,.3,18,'#6a6a88','#55556f','#44445a');
+    box(tx+.15,ty+.15,18,.7,.7,5,'#fff1a8','#ffe37a','#f2c94c');
+    const p=P3(tx+.5,ty+.5,23);if(frame%6<3)rect(p[0]-1,p[1]-3,3,1,'#fff7c0');
+  },
+  violao(tx,ty){const p=P3(tx+.5,ty+.5,0);rect(p[0]-4,p[1]-1,9,2,'rgba(0,0,0,.25)');sprRows(X,GTR_ROWS,GTR_PAL,Math.round(p[0])-4,Math.round(p[1])-14);},
+  pelucia(tx,ty){const p=P3(tx+.5,ty+.5,0);rect(p[0]-5,p[1]-1,10,2,'rgba(0,0,0,.25)');sprRows(X,BEAR_ROWS,BEAR_PAL,Math.round(p[0])-4,Math.round(p[1])-8);},
+  poltrona(tx,ty){
+    const b=(x,y,z,w,d,h,c1,c2,c3)=>box(tx+x,ty+y,z,w,d,h,c1,c2,c3);
+    b(.1,.1,0,.8,.8,3,'#8a4b24','#6e3a1b','#552c14');
+    b(.1,.1,3,.8,.2,6.5,'#a8602f','#8a4b24','#6e3a1b');
+    b(.1,.3,3,.18,.6,2.6,'#a8602f','#8a4b24','#6e3a1b');b(.72,.3,3,.18,.6,2.6,'#a8602f','#8a4b24','#6e3a1b');
+    b(.28,.3,3,.44,.6,1.2,'#b9703a','#9a5528','#7a431f');
+    [-1,0,1].forEach(i=>{const q=P3(tx+.5+i*.2,ty+.3,8);rect(q[0],q[1],1,1,'#ffd23f');});
+  },
+  globo(tx,ty){
+    const b=(x,y,z,w,d,h,c1,c2,c3)=>box(tx+x,ty+y,z,w,d,h,c1,c2,c3);
+    b(.25,.25,0,.5,.5,1.2,'#8a4b24','#6e3a1b','#552c14');b(.45,.45,1.2,.1,.1,8,'#d9a05b','#b9803f','#9d6a30');
+    const q=P3(tx+.5,ty+.5,14),pts=(r)=>{const a=[];for(let i=0;i<14;i++){const an=i/14*Math.PI*2;a.push([q[0]+Math.cos(an)*r,q[1]+Math.sin(an)*r]);}return a;};
+    poly(pts(6),'#07101f');poly(pts(5),'#4cc9f0');
+    rect(q[0]-3,q[1]-3,3,2,'#34e0a1');rect(q[0]+1,q[1]-1,3,3,'#34e0a1');rect(q[0]-2,q[1]+1,2,2,'#34e0a1');rect(q[0]-4,q[1]-1,1,1,'#fff7e3');
+    line([q[0]-5,q[1]+3],[q[0]+5,q[1]-3],'#d9a05b');
+  },
+  vitrola(tx,ty,t){
+    const b=(x,y,z,w,d,h,c1,c2,c3)=>box(tx+x,ty+y,z,w,d,h,c1,c2,c3);
+    b(.1,.1,0,.8,.8,6,'#8a4b24','#6e3a1b','#552c14');
+    const q=P3(tx+.5,ty+.5,6.2),pts=[];for(let i=0;i<12;i++){const an=i/12*Math.PI*2;pts.push([q[0]+Math.cos(an)*5,q[1]+Math.sin(an)*2.6]);}
+    poly(pts,'#0d0d14');rect(q[0]-1,q[1],3,1,'#ff5d8f');
+    const an=t*.5;rect(q[0]+Math.cos(an)*3.4,q[1]+Math.sin(an)*1.8,1,1,'#8a8aa0');
+    line(P3(tx+.85,ty+.2,7),[q[0]+1,q[1]],'#c9c9d6');
+  },
+  guitarra(tx,ty){const p=P3(tx+.5,ty+.5,0);rect(p[0]-4,p[1]-1,9,2,'rgba(0,0,0,.25)');sprRows(X,ELEC_ROWS,ELEC_PAL,Math.round(p[0])-4,Math.round(p[1])-14);},
+  pendulo(tx,ty,t){
+    const b=(x,y,z,w,d,h,c1,c2,c3)=>box(tx+x,ty+y,z,w,d,h,c1,c2,c3);
+    b(.2,.2,0,.6,.6,30,'#8a4b24','#6e3a1b','#552c14');b(.15,.15,30,.7,.7,2.5,'#a8602f','#8a4b24','#6e3a1b');
+    const f=P3(tx+.5,ty+.8,24);rect(f[0]-2,f[1]-2,5,5,'#fff7e3');
+    const now=new Date(),mi=now.getMinutes()/60*Math.PI*2,hr=((now.getHours()%12)+now.getMinutes()/60)/12*Math.PI*2;
+    line([f[0],f[1]],[f[0]+Math.sin(mi)*2,f[1]-Math.cos(mi)*2],'#07101f');line([f[0],f[1]],[f[0]+Math.sin(hr),f[1]-Math.cos(hr)],'#8a1530');
+    const w=P3(tx+.5,ty+.8,12);rect(w[0]-2,w[1]-5,5,10,'#1b1430');
+    const sw=Math.round(Math.sin(t*.45)*1.5);rect(w[0]+sw,w[1]+1,1,3,'#d9a05b');rect(w[0]+sw-1,w[1]+3,3,2,'#ffd23f');
+  },
+  gato(tx,ty,t){
+    const p=P3(tx+.5,ty+.5,0);rect(p[0]-5,p[1]-1,10,2,'rgba(0,0,0,.25)');
+    const rows=CAT_ROWS.slice();if(Math.floor(t/9)%4===0)rows[3]='.DODOODOD.'.replace(/D(?=O)/g,'D');
+    sprRows(X,CAT_ROWS,CAT_PAL,Math.round(p[0])-5,Math.round(p[1])-9);
+    if(Math.floor(t/9)%4===0)rect(Math.round(p[0])-2,Math.round(p[1])-6,1,1,'#ffa94d'),rect(Math.round(p[0])+1,Math.round(p[1])-6,1,1,'#ffa94d');
+    const tw=Math.floor(t/3)%2;rect(p[0]+5,p[1]-5-tw,1,4,'#07101f');rect(p[0]+4,p[1]-5-tw,1,4,'#ffa94d');
+  }
+};
+function drawFlat(id,tx,ty){
+  if(id==='tapete'){flat(tx+.1,ty+.1,tx+2.9,ty+2.9,'#ff5d8f');flat(tx+.3,ty+.3,tx+2.7,ty+2.7,'#ffb3cc');flat(tx+.8,ty+.8,tx+2.2,ty+2.2,'#fff7e3');flat(tx+1.2,ty+1.2,tx+1.8,ty+1.8,'#ff5d8f');}
+  if(id==='tapete2'){flat(tx+.1,ty+.1,tx+2.9,ty+2.9,'#27478a');flat(tx+.3,ty+.3,tx+2.7,ty+2.7,'#4a6fd0');
+    [[.9,.9],[2.1,.9],[.9,2.1],[2.1,2.1],[1.5,1.5]].forEach(c=>{const p=P3(tx+c[0],ty+c[1],0);rect(p[0]-1,p[1]-2,3,1,'#ffd23f');rect(p[0],p[1]-3,1,3,'#ffd23f');});}
+}
+
+/* ----- itens de parede ----- */
+function drawWallItem(id,w,p,t){
+  const a0=p,a1=p+WI[id].w;
+  if(id==='janela'){
+    wallRect(w,a0+.1,a1-.1,18,40,'#f5f0e1');wallRect(w,a0+.25,a1-.25,19.5,38.5,'#8fd8ff');
+    wallRect(w,a0+1-.04,a0+1.04,19.5,38.5,'#f5f0e1');wallRect(w,a0+.25,a1-.25,28.5,29.5,'#f5f0e1');
+    wallRect(w,a0+.35,a0+.75,31,33,'#ffffff');wallRect(w,a0+1.3,a0+1.65,23,24.6,'#ffffff');wallRect(w,a0+1.35,a0+1.6,33,35,'#ffe27a');
+    wallRect(w,a0+.1,a0+.32,17,41,'#ff7aa2');wallRect(w,a1-.32,a1-.1,17,41,'#ff7aa2');
+  }else if(id==='poster'){
+    wallRect(w,a0+.1,a1-.1,16,34,'#fff7e3');wallRect(w,a0+.2,a1-.2,17.5,32.5,'#4cc9f0');
+    wallRect(w,a0+.55,a0+.85,26,29,'#ffd23f');
+    const tri=(x0,x1,xm,zb,zt,c)=>poly([wp(w,x0,zb),wp(w,x1,zb),wp(w,xm,zt)],c);
+    tri(a0+.2,a0+.8,a0+.5,17.5,25,'#34e0a1');tri(a0+.5,a1-.2,a0+.75,17.5,23,'#2ab383');
+  }else if(id==='poster2'){
+    wallRect(w,a0+.1,a1-.1,16,34,'#ffd23f');wallRect(w,a0+.2,a1-.2,17.5,32.5,'#1b2a5e');
+    [[.4,29],[.7,25],[.35,21],[.65,31],[.55,19]].forEach(s=>{wallDot(w,a0+s[0],s[1],'#ffffff');wallDot(w,a0+s[0]+.04,s[1]+1,'#ffd23f');});
+    wallRect(w,a0+.45,a0+.62,24,27,'#fff1a8');wallRect(w,a0+.52,a0+.66,24.5,26.5,'#1b2a5e');
+  }else if(id==='relogio'){
+    const pts=[];for(let i=0;i<10;i++){const an=i/10*Math.PI*2;pts.push(wp(w,a0+.5+Math.cos(an)*.36,32+Math.sin(an)*5));}
+    poly(pts,'#07101f');
+    const pts2=[];for(let i=0;i<10;i++){const an=i/10*Math.PI*2;pts2.push(wp(w,a0+.5+Math.cos(an)*.28,32+Math.sin(an)*3.8));}
+    poly(pts2,'#fff7e3');
+    const now=new Date(),mi=now.getMinutes()/60*Math.PI*2,hr=((now.getHours()%12)+now.getMinutes()/60)/12*Math.PI*2;
+    const c=wp(w,a0+.5,32);
+    line(c,[c[0]+Math.sin(mi)*5,c[1]-Math.cos(mi)*3],'#07101f');line(c,[c[0]+Math.sin(hr)*3,c[1]-Math.cos(hr)*2],'#ff5d8f');
+  }else if(id==='prat'){
+    wallBox(w,a0+.1,1.8,24,1,'#e0aa66','#b9803f','#9d6a30');
+    const q=wp(w,a0+.5,25),q2=wp(w,a0+1.3,25);
+    rect(q[0]-1,q[1]-5,5,5,'#ff5d8f');rect(q[0],q[1]-6,3,1,'#ffd23f');
+    rect(q2[0],q2[1]-4,4,4,'#ff8a63');rect(q2[0]+1,q2[1]-9,2,5,'#3fcf7a');rect(q2[0]-1,q2[1]-8,2,3,'#6af0a2');rect(q2[0]+3,q2[1]-7,2,3,'#6af0a2');
+  }else if(id==='quadrorock'){
+    wallRect(w,a0+.1,a1-.1,15,37,'#e8b92c');wallRect(w,a0+.2,a1-.2,16.5,35.5,'#1b1430');
+    wallRect(w,a0+.3,a1-.3,29,34,'#17171f');wallRect(w,a0+.38,a1-.36,32,35.2,'#17171f');
+    wallRect(w,a0+.32,a1-.32,22,29,'#f0c8a0');wallRect(w,a0+.3,a0+.4,24,29,'#17171f');wallRect(w,a1-.4,a1-.3,24,29,'#17171f');
+    wallRect(w,a0+.3,a1-.3,26,27.8,'#0d0d14');wallRect(w,a0+.45,a1-.45,23,24,'#8a1f45');
+    wallRect(w,a0+.25,a1-.25,17.5,22,'#f4f4ff');wallRect(w,a0+.45,a1-.45,20,22,'#d9def5');
+  }else if(id==='postermetal'){
+    wallRect(w,a0+.1,a1-.1,15,35,'#c4306a');wallRect(w,a0+.18,a1-.18,16.2,33.8,'#0d0d14');
+    wallRect(w,a0+.3,a1-.3,23,30,'#e8e8f5');wallRect(w,a0+.36,a1-.36,19,23,'#e8e8f5');
+    wallRect(w,a0+.36,a0+.5,25,28,'#0d0d14');wallRect(w,a1-.5,a1-.36,25,28,'#0d0d14');wallDot(w,a0+.5,23.5,'#0d0d14');
+    wallRect(w,a0+.46,a0+.54,19,21,'#0d0d14');wallRect(w,a1-.54,a1-.46,19,21,'#0d0d14');
+    wallRect(w,a0+.42,a0+.62,31,34,'#ff3b5c');wallRect(w,a0+.5,a0+.7,29,32,'#ff3b5c');
+  }else if(id==='quadrooleo'){
+    wallRect(w,a0+.1,a1-.1,15,39,'#d9a05b');wallRect(w,a0+.2,a1-.2,16.5,37.5,'#8a5a2a');wallRect(w,a0+.3,a1-.3,18,36,'#a8b8c8');
+    wallRect(w,a0+.3,a1-.3,18,25,'#d9c9a0');
+    const tri=(x0,x1,xm,zb,zt,c)=>poly([wp(w,x0,zb),wp(w,x1,zb),wp(w,xm,zt)],c);
+    tri(a0+.3,a0+1.4,a0+.85,18,27,'#3d5a35');tri(a0+.9,a1-.3,a0+1.45,18,25,'#2b4228');
+    wallRect(w,a0+1.1,a0+1.4,18,21,'#d8c9aa');tri(a0+1.05,a0+1.45,a0+1.25,21,23.5,'#8a1530');
+    wallRect(w,a0+.55,a0+.85,31,32.5,'#ffffff');wallRect(w,a0+1.3,a0+1.7,33,34,'#ffffff');
+  }else if(id==='espelho'){
+    const el=(rx,rz,c)=>{const pts=[];for(let i=0;i<14;i++){const an=i/14*Math.PI*2;pts.push(wp(w,a0+.5+Math.cos(an)*rx,29+Math.sin(an)*rz));}poly(pts,c);};
+    el(.42,11.5,'#07101f');el(.38,10.5,'#d9a05b');el(.3,9,'#bfe8f5');
+    wallRect(w,a0+.3,a0+.4,31,36,'#ffffff');wallRect(w,a0+.42,a0+.48,28,30,'#ffffff');
+  }else if(id==='luzes'){
+    const cols=['#ff5d8f','#ffd23f','#36e2a3','#4cc9f0'];
+    let prev=null;
+    for(let i=0;i<=12;i++){const a=a0+i/12*3,z=40-Math.sin(i/12*Math.PI)*0-((i%4)===0?0:1.5)-Math.sin(i/12*Math.PI)*0;const p=wp(w,a,z);if(prev)line(prev,p,'#2b2347');prev=p;
+      if(i%2===0){const on=(Math.floor(t/4)+i/2)%4;rect(p[0],p[1]+1,2,2,cols[on]);}}
+  }
+}
+function drawFriso(){wallRect('R',0,6,12,14,'#ffd23f');wallRect('R',0,6,12,12.8,'#e8b92c');planeX(0,0,6,12,14,'#e8b92c');}
+
+/* ----- sala ----- */
+function foot(id){const f=FI[id];return f?{w:f.w,d:f.d}:{w:1,d:1};}
+function drawRoom(cv,opt){
+  X=cv.getContext('2d');X.clearRect(0,0,cv.width,cv.height);
+  const W=WALLS.find(w=>w.id===P.wall)||WALLS[0],F=FLOORS.find(w=>w.id===P.floor)||FLOORS[0],pat=P.pat;
+  for(let i=0;i<6;i++){
+    const ca=(pat==='listras')?(i%2?W.a:W.b):W.a;
+    planeY(0,i,i+1,0,WH,ca);planeY(0,i,i+1,0,10,shade(W.b,-.18));
+    planeX(0,i,i+1,0,WH,shade(ca,-.12));planeX(0,i,i+1,0,10,shade(W.b,-.3));
+  }
+  if(pat==='bolinhas'||pat==='estrelas'){
+    ['R','L'].forEach(sd=>{for(let a=0.5;a<6;a+=1)for(let z=16;z<WH-2;z+=8){const zz=z+((Math.floor(a)%2)?4:0);
+      if(pat==='bolinhas'){const p=wp(sd,a,zz);rect(p[0],p[1],2,2,shade(W.a,.35));}
+      else{const p=wp(sd,a,zz);rect(p[0],p[1]-1,1,3,'#fff1a8');rect(p[0]-1,p[1],3,1,'#fff1a8');}}});
+  }
+  for(let i=0;i<6;i++)for(let j=0;j<6;j++)poly([P3(i,j,0),P3(i+1,j,0),P3(i+1,j+1,0),P3(i,j+1,0)],(i+j)%2?F.a:F.b);
+  planeY(6,0,6,-3,0,shade(F.b,-.4));planeX(6,0,6,-3,0,shade(F.b,-.55));
+  line(P3(0,0,WH),P3(6,0,WH),LINE);line(P3(0,0,WH),P3(0,6,WH),LINE);line(P3(0,0,0),P3(0,0,WH),LINE);
+  line(P3(0,6,0),P3(0,6,WH),LINE);line(P3(6,0,0),P3(6,0,WH),LINE);
+  line(P3(0,6,0),P3(6,6,0),LINE);line(P3(6,6,0),P3(6,0,0),LINE);line(P3(0,6,-3),P3(6,6,-3),LINE);line(P3(6,6,-3),P3(6,0,-3),LINE);
+  line(P3(0,6,0),P3(0,6,-3),LINE);line(P3(6,6,0),P3(6,6,-3),LINE);line(P3(6,0,0),P3(6,0,-3),LINE);
+  /* parede */
+  if(P.pos.friso)drawFriso();
+  WORDER.forEach(id=>{if(id==='friso')return;const q=P.pos[id];if(q&&q.w)drawWallItem(id,q.w,q.p,frame);});
+  /* tapetes */
+  ['tapete','tapete2'].forEach(id=>{const q=P.pos[id];if(q)drawFlat(id,q.x,q.y);});
+  /* objetos */
+  const list=[];
+  FORDER.forEach(id=>{const q=P.pos[id];if(!q||FI[id].flat)return;const f=foot(id);list.push({d:q.x+q.y+(f.w+f.d)/2,f:()=>FDRAW[id](q.x,q.y,frame)});});
+  const bob=(!P.reduz&&frame%4>=2)?1:0;
+  const av=P.pos.avatar,ch=P.pos.cofrinho;
+  list.push({d:av.x+av.y+1,f:()=>{const p=P3(av.x+.5,av.y+.5,0);rect(p[0]-5,p[1]-1,11,2,'rgba(0,0,0,.28)');drawAvatar(X,Math.round(p[0])-8,Math.round(p[1])-27-bob+0,P.av,'idle');}});
+  list.push({d:ch.x+ch.y+1,f:()=>{const p=P3(ch.x+.5,ch.y+.5,0);rect(p[0]-7,p[1]-1,15,2,'rgba(0,0,0,.28)');
+    const fr=(frame%22===0)?'blink':'idle';sprRows(X,chestFrame(fr),CHP,Math.round(p[0])-8,Math.round(p[1])-14-((!P.reduz&&frame%6>=4)?1:0));}});
+  list.sort((a,b)=>a.d-b.d);list.forEach(o=>o.f());
+  /* seleção */
+  const sel=opt&&opt.sel;
+  if(sel&&frame%4<3){
+    const q=P.pos[sel];
+    if(q&&WI[sel]&&q.w){const w=WI[sel].w,a0=q.p,a1=q.p+w;[[a0,14],[a1,14],[a1,42],[a0,42]].forEach((c,i,arr)=>{const n=arr[(i+1)%4];line(wp(q.w,c[0],c[1]),wp(q.w,n[0],n[1]),'#ffcf3a');});}
+    else if(q&&FI[sel]){const f=foot(sel);const pts=[P3(q.x,q.y,.5),P3(q.x+f.w,q.y,.5),P3(q.x+f.w,q.y+f.d,.5),P3(q.x,q.y+f.d,.5)];for(let i=0;i<4;i++)line(pts[i],pts[(i+1)%4],'#ffcf3a');}
+  }
+  if(Date.now()<sparkUntil&&!P.reduz){
+    const cols=['#ffd23f','#ffffff','#36e2a3','#ff5d8f'];
+    for(let s=0;s<10;s++){const sx=8+((s*37+frame*13)%104),sy=6+((s*53+frame*7)%80);X.fillStyle=cols[s%4];X.fillRect(sx,sy,1,3);X.fillRect(sx-1,sy+1,3,1);}
+  }
+}
+
+/* ----- colisão e posições ----- */
+function blocked(id,x,y){
+  const f=foot(id);
+  if(x<0||y<0||x+f.w>6||y+f.d>6)return'a borda';
+  if(FI[id]&&FI[id].flat)return null;
+  for(const k in P.pos){
+    if(k===id||!FI[k]||FI[k].flat)continue;
+    const q=P.pos[k],g=foot(k);
+    if(x<q.x+g.w&&x+f.w>q.x&&y<q.y+g.d&&y+f.d>q.y)return FI[k].nome;
+  }
+  return null;
+}
+function findFree(id){
+  const f=foot(id);
+  for(let y=0;y+f.d<=6;y++)for(let x=0;x+f.w<=6;x++)if(!blocked(id,x,y))return{x:x,y:y};
+  return null;
+}
+function ownsItem(id){return !!P.owned[id];}
+function placeItem(id){
+  if(WI[id]){
+    if(id==='friso'){P.pos.friso=1;return true;}
+    const w=WI[id].w;for(const sd of['R','L'])for(let p=0;p+w<=6;p++){const used=WORDER.some(k=>k!==id&&P.pos[k]&&P.pos[k].w===sd&&p<P.pos[k].p+WI[k].w&&p+w>P.pos[k].p);if(!used){P.pos[id]={w:sd,p:p};return true;}}
+    return false;
+  }
+  const spot=findFree(id);if(!spot)return false;P.pos[id]=spot;return true;
+}
+function syncLevel(){
+  const L=lvl(),novos=[];
+  [...Object.keys(FI),...Object.keys(WI)].forEach(id=>{const it=FI[id]||WI[id];if(it.lvl&&it.lvl<=L&&!P.owned[id]){P.owned[id]=1;placeItem(id);novos.push(it);}});
+  return novos;
+}
+
+/* ================= palco da missão ================= */
+const ST={anim:'idle',t0:0,open:0,target:0,coins:[],chew:0,oops:0,scene:'cofre',n:5};
+const R={phase:'idle',t0:0};
+function stageEvent(kind,okCount,total){
+  const n=Date.now();
+  if(kind==='ok'){ST.anim='happy';ST.t0=n;ST.coins.push({t:n});ST.target=okCount/total;}
+  else if(kind==='bad'){ST.anim='oops';ST.t0=n;ST.oops=n;}
+  else if(kind==='reset'){ST.anim='idle';ST.open=0;ST.target=0;ST.coins=[];}
+}
+function drawDoor(prog,col,col2){
+  const dx=48,dy=8,dw=24,dh=48;
+  rect(dx-2,dy-2,dw+4,dh+2,'#07101f');rect(dx,dy,dw,dh,'#fff2a8');
+  if(prog>.02){for(let i=0;i<10;i++)rect(dx+2+i*2,dy+4+((i*13)%30),1,1,'#ffd23f');rect(dx+6,dy+dh-6,12,6,'#ffd23f');rect(dx+8,dy+dh-9,4,3,'#ffd23f');rect(dx+14,dy+dh-8,4,2,'#ffe27a');}
+  const half=Math.round((dw/2)*(1-Math.min(1,prog)));
+  rect(dx,dy,half,dh,col);rect(dx+dw-half,dy,half,dh,col);
+  if(half>0){rect(dx+half-1,dy,1,dh,col2);rect(dx+dw-half,dy,1,dh,col2);for(let y=dy+4;y<dy+dh;y+=8){rect(dx,y,half,1,col2);rect(dx+dw-half,y,half,1,col2);}
+    if(prog<.6){rect(dx+dw/2-3,dy+dh/2-2,6,6,'#07101f');rect(dx+dw/2-2,dy+dh/2-1,4,4,'#ffd23f');}}
+}
+function drawScene(sc,now){
+  const p=ST.open;
+  if(sc==='arquivo'){
+    rect(0,0,120,64,'#c9a566');rect(0,0,120,3,'#a88445');
+    for(let i=0;i<5;i++){rect(6+i*26,6,6,46,'#e8d3a0');rect(4+i*26,4,10,3,'#f3e3b8');rect(4+i*26,52,10,3,'#f3e3b8');}
+    rect(0,56,120,8,'#8a6a35');drawDoor(p,'#7a5a2d','#5a4020');
+  }else if(sc==='mapa'){
+    rect(0,0,120,64,'#e8d3a0');rect(0,56,120,8,'#8a6a35');
+    for(let i=0;i<12;i++)rect(10+i*9,40-((i*7)%5)*3,3,2,'#c9a566');
+    rect(54,22,12,3,'#c0392b');rect(58,18,4,11,'#c0392b');
+    const cnt=Math.round(p*40);
+    for(let i=0;i<40;i++){const rank=(i*17)%40;if(rank>=cnt){const cx=i%10,cy=Math.floor(i/10);rect(cx*12,cy*14,12,14,(cx+cy)%2?'#3b2f4a':'#46395a');}}
+  }else if(sc==='ponte'){
+    rect(0,0,120,64,'#7cc8f5');rect(14,8,16,4,'#fff');rect(18,5,10,4,'#fff');rect(80,14,18,4,'#fff');rect(84,11,10,4,'#fff');
+    rect(30,58,60,6,'#2e7bd1');for(let x=0;x<60;x+=8)rect(30+((x+Math.floor(now/180))%56),60,4,1,'#8fd8ff');
+    rect(0,56,30,8,'#6b8f3a');rect(0,60,30,4,'#8a5a2a');rect(90,56,30,8,'#6b8f3a');rect(90,60,30,4,'#8a5a2a');
+    const n=ST.n,w=60/n,k=Math.max(0,Math.ceil(p*n-0.05));
+    for(let i=0;i<k&&i<n;i++){rect(30+i*w,56,Math.ceil(w)-1,3,'#c58a46');rect(30+i*w,59,Math.ceil(w)-1,1,'#8a5a2a');}
+  }else if(sc==='invasao'){
+    rect(0,0,120,64,'#1b1040');for(let i=0;i<14;i++){if((i+Math.floor(now/300))%3)rect((i*37)%118,(i*23)%50,1,1,'#fff7e3');}
+    rect(0,56,120,8,'#0f0a2a');drawDoor(p,'#b0305d','#7a2043');
+  }else if(sc==='lab'){
+    rect(0,0,120,64,'#12333a');for(let y=0;y<56;y+=8)for(let x=((y/8)%2)*6;x<120;x+=12)rect(x,y,11,7,'#174249');
+    rect(0,40,120,4,'#6b7d86');rect(0,44,120,12,'#3c4a52');rect(0,56,120,8,'#0b2328');
+    const n=ST.n,k=Math.max(0,Math.ceil(p*n-0.05)),cols=['#36e2a3','#4cc9f0','#ff5d8f','#ffd23f','#8f6bff'];
+    for(let i=0;i<n;i++){const x=34+i*12,on=i<k,c=on?cols[i%5]:'#2b4a52';
+      rect(x+1,22,2,6,'#cfe8ee');rect(x,28,4,1,'#cfe8ee');rect(x-1,29,6,11,'#cfe8ee');rect(x,31,4,8,c);
+      if(on&&!P.reduz&&Math.floor(now/250+i)%3===0)rect(x+1,18-(Math.floor(now/120)%4),2,2,c);}
+  }else if(sc==='estufa'){
+    rect(0,0,120,64,'#bfe7f2');for(let x=0;x<120;x+=15)rect(x,0,1,56,'#ffffff');rect(0,14,120,1,'#ffffff');
+    rect(0,48,120,8,'#7a5538');rect(0,56,120,8,'#5a3b1f');
+    const n=ST.n,k=Math.max(0,Math.ceil(p*n-0.05)),fl=['#ff5d8f','#ffd23f','#8f6bff','#ff8a3d','#4cc9f0'];
+    for(let i=0;i<n;i++){const x=22+i*18;rect(x+2,30,1,18,'#3f8f3a');rect(x,38,2,2,'#4cae4a');rect(x+3,34,2,2,'#4cae4a');
+      if(i<k){const c=fl[i%5];rect(x,26,5,1,c);rect(x+1,25,3,3,c);rect(x+2,26,1,1,'#fff3b0');}else rect(x+1,27,3,3,'#4cae4a');}
+  }else if(sc==='sala'){
+    rect(0,0,120,64,'#2a1b4d');for(let y=0;y<56;y+=8)for(let x=((y/8)%2)*8-8;x<120;x+=16)rect(x,y,15,7,'#352362');
+    rect(0,56,120,8,'#160d2b');drawDoor(p,'#6a4fb3','#4b3590');
+  }else{
+    rect(0,0,120,64,'#16385a');for(let x=0;x<120;x+=12)rect(x,0,1,56,'#1c4670');for(let y=0;y<56;y+=12)rect(0,y,120,1,'#1c4670');
+    rect(0,56,120,8,'#0c2540');rect(8,6,3,3,'#36e2a3');rect(104,10,3,3,'#ffd23f');rect(100,20,2,2,'#ff5d8f');drawDoor(p,'#8fa0c4','#6d7ea5');
+  }
+  rect(0,56,120,1,'#07101f');
+}
+function drawStage(cv){
+  X=cv.getContext('2d');X.clearRect(0,0,120,64);
+  const now=Date.now();
+  ST.open+=(ST.target-ST.open)*.18;
+  drawScene(ST.scene,now);
+  const ph=ST.anim==='happy'&&now-ST.t0<900?'happy':(ST.anim==='oops'&&now-ST.t0<1400?'oops':'idle');
+  let jy=0;if(ph==='happy')jy=-Math.round(Math.abs(Math.sin((now-ST.t0)/900*Math.PI*2))*7);
+  rect(14,55,17,2,'rgba(0,0,0,.3)');
+  drawAvatar(X,15,56-27+jy-3,P.av,ph);
+  if(ph==='oops'&&Math.floor(now/200)%2===0){rect(27,10,5,5,'#ffe27a');rect(28,15,3,2,'#b9803f');}
+  const chewing=now-ST.chew<700;
+  const fr=chewing?'open':(Math.floor(now/2500)%7===0&&Math.floor(now/120)%3===0?'blink':'idle');
+  const ty=(ph==='oops'&&Math.floor(now/220)%2===0)?1:0;
+  rect(92,55,17,2,'rgba(0,0,0,.3)');
+  sprRows(X,chestFrame(fr),CHP,93,56-15+ty-(chewing?(Math.floor(now/100)%2):0));
+  ST.coins=ST.coins.filter(c=>{
+    const p=(now-c.t)/750;if(p>=1){ST.chew=now;snd('chew');return false;}
+    const x=32+(98-32)*p,y=34+(46-34)*p-Math.sin(p*Math.PI)*22;
+    coinSpr(x,y,0);return true;
+  });
+}
+function sprBig(rows,pal,x0,y0,k){for(let y=0;y<rows.length;y++)for(let x=0;x<rows[y].length;x++){const ch=rows[y][x];if(ch==='.'||!pal[ch])continue;X.fillStyle=pal[ch];X.fillRect(x0+x*k,y0+y*k,k,k);}}
+function drawReward(cv){
+  X=cv.getContext('2d');X.clearRect(0,0,120,64);
+  const now=Date.now(),t=R.phase==='play'?now-R.t0:(R.phase==='done'?99999:0);
+  rect(0,0,120,64,'#2a1b4d');for(let i=0;i<16;i++){if((i+Math.floor(now/350))%3)rect((i*29)%118,(i*17)%48,1,1,'#fff7e3');}
+  rect(0,56,120,8,'#160d2b');
+  let ox=0,oy=0;
+  if(R.phase==='idle')oy=(Math.floor(now/380)%2)?-1:0;
+  if(R.phase==='play'&&t<800)ox=(Math.floor(t/60)%2)?2:-2;
+  const open=t>800;
+  rect(36,54,48,3,'rgba(0,0,0,.35)');
+  sprBig(open?CH_FRAMES.open:CH_FRAMES.idle,CHP,36+ox,13+oy,3);
+  if(open&&t<2300){
+    const dt=(t-800)/1000;
+    for(let i=0;i<12;i++){const a=Math.PI*(0.15+0.7*(i/11)),v=34+(i%3)*8;
+      const x=60+Math.cos(a)*v*dt,y=30-Math.sin(a)*v*dt+55*dt*dt;
+      coinSpr(x,y,i);}
+  }
+  if(R.phase==='done'){for(let i=0;i<7;i++)sprRows(X,COIN_SPIN[0],COIN_PAL,14+i*13,50-((i*5)%3));}
+  if(R.phase==='play'&&t>=2300)endBau();
+}
+function endBau(){const M=V.m;if(!M||M.bau)return;M.bau=true;R.phase='done';ganhar(M.bauN||3);save();render(true);}
+setInterval(()=>{const cv=document.querySelector('canvas.stage');if(cv)drawStage(cv);const rv=document.querySelector('canvas.rwd');if(rv)drawReward(rv);},80);
+
+/* ================= efeitos de tela ================= */
+function pop(txt){
+  const d=document.createElement('div');d.className='pop';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<img class="px" src="'+COIN_URL+'" alt=""><span>'+txt+'</span>';
+  const c=document.querySelector('.coins'),r=c?c.getBoundingClientRect():null;
+  d.style.left=(r?r.left+r.width/2:window.innerWidth-50)+'px';d.style.top=(r?r.top+4:12)+'px';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),1000);
+}
+function paintFlash(){const f=document.getElementById('flash');if(!f)return;const on=!!V.flash&&Date.now()<V.flash.until;f.textContent=on?V.flash.txt:'';f.classList.toggle('on',on);}
+function toast(msg){
+  V.flash={txt:msg,until:Date.now()+2400};
+  setTimeout(paintFlash,2450);
+  if(document.getElementById('flash')){paintFlash();return;}
+  if(V.tab==='loja'&&!V.m&&!V.splash)return;
+  const old=document.querySelector('.toast');if(old)old.remove();
+  const t=document.createElement('div');t.className='toast pb-flat';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
+}
+function spark(ms){sparkUntil=Date.now()+(ms||2200);}
+function ganhar(n){P.moedas+=n;if(V.m)V.m.coins+=n;pop('+'+n);snd('coin');}
+function vibra(ms){try{if(navigator.vibrate&&!P.reduz)navigator.vibrate(ms);}catch(e){}}
+
+/* ================= telas ================= */
+const app=document.getElementById('app'),modalEl=document.getElementById('modal');
+function mascotCanvas(){return '<canvas class="mascot-cv" width="16" height="15" aria-hidden="true"></canvas>';}
+function topo(){
+  return '<header class="top"><div class="mini-logo"><img class="px" src="'+CHEST_URL+'" alt=""><span>COFRE DAS<br>MOEDAS GULOSAS</span></div>'+
+   '<div class="coins pb-flat" aria-label="'+P.moedas+' moedas gulosas"><img class="px" src="'+COIN_URL+'" alt=""><span>'+P.moedas+'</span></div>'+
+   '<button class="icon-btn pb-flat" data-act="settings" aria-label="Opções">Menu</button></header>';
+}
+function tabs(){
+  const T=[['base','Base'],['missoes','Missões'],['loja','Loja'],['cofre','Cofre']];
+  return '<nav class="tabs" aria-label="Seções"><div>'+T.map(t=>'<button class="tab pb-flat" data-act="go" data-tab="'+t[0]+'"'+(V.tab===t[0]?' aria-current="page"':'')+'>'+t[1]+'</button>').join('')+'</div></nav>';
+}
+function guide(txt){
+  return '<div class="bubble pb-flat"><canvas class="mascot-cv" width="16" height="15" aria-label="Senhorita Moedas, a mascote"></canvas><p>'+esc(txt)+'</p></div>';
+}
+function logoHTML(){
+  return '<div class="logo"><img class="px coinfly cf1" src="'+COIN_URL+'" alt=""><img class="px coinfly cf2" src="'+COIN_URL+'" alt=""><img class="px coinfly cf3" src="'+COIN_URL+'" alt="">'+
+   '<img class="px mascot" src="'+CHEST_URL+'" alt="Senhorita Moedas, a mascote">'+
+   '<span class="t2">COFRE DAS</span><span class="t3">MOEDAS<br>GULOSAS</span></div>';
+}
+
+function viewSplash(){
+  return '<div class="splash">'+logoHTML()+
+   '<div class="roomwrap pb-flat"><canvas class="room" width="120" height="100" role="img" aria-label="Sua base em pixel art"></canvas></div>'+
+   '<div><button class="btn gold" data-act="jogar">'+(P.intro?'Continuar aventura':'Começar aventura')+'</button></div></div>';
+}
+
+function viewBase(){
+  const L=lvl(),prox=[...Object.keys(FI),...Object.keys(WI)].map(i=>FI[i]||WI[i]).find(i=>i.lvl===L+1);
+  const pct=L>=4?100:Math.round((P.corretas-TH[L-1])/(TH[L]-TH[L-1])*100);
+  const falta=L>=4?0:TH[L]-P.corretas,rev=revIds().length;
+  return '<div class="stack" style="gap:14px;padding-top:14px">'+
+   '<div class="roomwrap pb-flat"><canvas class="room" width="120" height="100" role="img" aria-label="Sua base em pixel art"></canvas></div>'+
+   '<button class="btn gold pb" data-act="go" data-tab="missoes">Começar uma missão</button>'+
+   guide(V.say.txt)+
+   '<div class="card pb-flat"><div class="lvl"><b>Base nível '+L+'</b><span class="small muted">'+(L>=4?'Nível máximo da demo':'Faltam '+falta+' acertos')+'</span></div>'+
+     '<div class="bar pb-flat" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'+
+     (prox?'<p class="small muted" style="margin-top:10px">Próximo prêmio: '+prox.nome+'</p>':'')+'</div>'+
+   '<div class="row"><button class="btn pb" data-act="go" data-tab="loja">Decorar</button>'+
+   '<button class="btn pb" data-act="visual">Meu visual</button></div>'+
+   (rev?'<button class="btn coral pb" data-act="start" data-k="rev">Revisão dos erros ('+rev+')</button>':'')+
+   '</div>';
+}
+
+function domTotals(mat){
+  const r={dom:0,pra:0,rev:0,nova:0};
+  QS.filter(q=>!mat||q.mat===mat).forEach(q=>{const s=stateOf(q.id);if(s==='dominada')r.dom++;else if(s==='praticando')r.pra++;else if(s==='revisar')r.rev++;else r.nova++;});
+  return r;
+}
+function viewMissoes(){
+  const card=(k,tag,tempo,botao)=>{
+    const th=themeOf(k),d=(k==='mat'||k==='his'||k==='cie'||k==='por')?domTotals(k):null;
+    return '<article class="card pb mission"><span class="tag">'+tag+'</span><h3>'+th.nome+'</h3><p>'+esc(th.ab)+'</p>'+
+      (d?'<div class="dom"><span class="chip ok">'+d.dom+' dominadas</span><span class="chip pra">'+d.pra+' praticando</span><span class="chip rev">'+d.rev+' para revisar</span></div>':'')+
+      '<p class="small muted">'+tempo+'</p>'+botao+'</article>';
+  };
+  const rev=revIds().length;
+  return '<div class="stack" style="gap:14px"><h2>Escolha sua missão</h2>'+
+   card('mat','MATEMÁTICA','5 perguntas · cerca de 4 minutos','<button class="btn gold pb" data-act="start" data-k="mat">Começar</button>')+
+   card('his','HISTÓRIA','5 perguntas · cerca de 4 minutos','<button class="btn gold pb" data-act="start" data-k="his">Começar</button>')+
+   card('por','PORTUGUÊS','5 perguntas · cerca de 4 minutos','<button class="btn gold pb" data-act="start" data-k="por">Começar</button>')+
+   card('cie','CIÊNCIAS','5 perguntas · cerca de 4 minutos','<button class="btn gold pb" data-act="start" data-k="cie">Começar</button>')+
+   card('rapido','OPCIONAL · MISTURA','3 perguntas · 60 a 90 segundos se ligar o tempo','<button class="btn mint pb" data-act="start" data-k="rapido">Escolher desafio rápido</button>')+
+   card('rev','REVISÃO',rev?rev+' pergunta'+(rev>1?'s':'')+' esperando':'Nada para revisar agora. Bom sinal!',rev?'<button class="btn coral pb" data-act="start" data-k="rev">Revisar agora</button>':'<button class="btn pb" disabled>Sem erros por enquanto</button>')+
+   '<p class="small muted">'+QS.length+' perguntas, quase todas de provas reais do vestibulinho da ETEC. As questões que dependem de ler um texto, tirinha ou figura do caderno ficaram de fora, porque esses textos não vieram nos arquivos.</p></div>';
+}
+
+/* ----- loja: decorar ----- */
+function ownedAny(id){return !!P.owned[id];}
+function furnRow(id){
+  const it=FI[id]||WI[id],own=ownedAny(id),pl=!!P.pos[id],sel=V.sel===id;
+  let acts;
+  if(own){
+    acts=(pl?'<button class="btn sm pb-flat" data-act="select" data-id="'+id+'">'+(sel?'Movendo':'Mover')+'</button>':'')+
+      '<button class="btn sm '+(pl?'':'mint')+' pb-flat" data-act="place" data-id="'+id+'">'+(pl?'Guardar':'Colocar')+'</button>';
+  }else if(it.lvl)acts='<span class="chip">Nível '+it.lvl+'</span>';
+  else acts='<button class="btn sm gold pb-flat" data-act="buy" data-kind="item" data-id="'+id+'"'+(P.moedas<it.preco?' disabled':'')+'>'+it.preco+' moedas</button>';
+  const st=own?(pl?'Na base':'Guardado'):it.lvl?'Prêmio do nível '+it.lvl:(P.moedas<it.preco?'Faltam '+(it.preco-P.moedas)+' moedas':'À venda');
+  return '<div class="item pb-flat'+(sel?' sel':'')+'"><div class="n">'+it.nome+'<small>'+st+'</small></div><div class="acts">'+acts+'</div></div>';
+}
+function styleRow(kind,s,sel){
+  const own=!!P.owned[(kind==='wall'?'w:':kind==='floor'?'f:':'p:')+s.id];
+  const btn=own?'<button class="btn sm '+(sel?'':'mint')+' pb-flat" data-act="style" data-kind="'+kind+'" data-id="'+s.id+'"'+(sel?' disabled':'')+'>'+(sel?'Em uso':'Usar')+'</button>':
+    '<button class="btn sm gold pb-flat" data-act="buy" data-kind="'+kind+'" data-id="'+s.id+'"'+(P.moedas<s.preco?' disabled':'')+'>'+s.preco+' moedas</button>';
+  const sw=s.a?'<span class="sw" style="background:linear-gradient(135deg,'+s.a+' 50%,'+s.b+' 50%)"></span>':'';
+  return '<div class="item pb-flat">'+sw+'<div class="n">'+s.nome+'</div>'+btn+'</div>';
+}
+function dpadHTML(){
+  const id=V.sel;
+  if(!id||!P.pos[id])return '<div class="dpad"><p>Escolha um item na lista e toque em <b>Mover</b>.</p></div>';
+  if(WI[id]&&P.pos[id].w){
+    return '<div class="dpad"><div class="g"><button class="btn pb-flat" data-act="wmv" data-d="-1" aria-label="Mover para a esquerda">◀</button><button class="btn pb-flat" data-act="wmv" data-d="1" aria-label="Mover para a direita">▶</button></div>'+
+     '<button class="btn t pb-flat" data-act="wside">Outra parede</button><button class="btn t mint pb-flat" data-act="selclear">Pronto</button></div>';
+  }
+  return '<div class="dpad"><div class="g"><button class="btn pb-flat" data-act="mv" data-dir="nw" aria-label="Mover para cima e esquerda">↖</button><button class="btn pb-flat" data-act="mv" data-dir="ne" aria-label="Mover para cima e direita">↗</button>'+
+   '<button class="btn pb-flat" data-act="mv" data-dir="sw" aria-label="Mover para baixo e esquerda">↙</button><button class="btn pb-flat" data-act="mv" data-dir="se" aria-label="Mover para baixo e direita">↘</button></div>'+
+   '<button class="btn t mint pb-flat" data-act="selclear">Pronto</button></div>';
+}
+function viewLoja(){
+  const fl=(V.flash&&Date.now()<V.flash.until)?V.flash.txt:'';
+  const roomHTML='<div class="roomwrap pb-flat"><canvas class="room" width="120" height="100" role="img" aria-label="Prévia da base"></canvas></div>';
+  const avHTML='<div class="avbox pb-flat"><canvas class="avprev" width="16" height="32" role="img" aria-label="Sua personagem"></canvas></div>';
+  let h='<div class="stack" style="padding-top:0"><div class="sticky-room"><div class="deco">'+(V.sub==='decorar'?roomHTML+dpadHTML():avHTML+roomHTML)+'</div>'+
+   '<div id="flash" class="flash'+(fl?' on':'')+'" role="status">'+esc(fl)+'</div></div>'+
+   '<div class="seg"><button class="btn pb" data-act="sub" data-s="decorar" aria-pressed="'+(V.sub==='decorar')+'">Decorar</button><button class="btn pb" data-act="sub" data-s="visual" aria-pressed="'+(V.sub==='visual')+'">Meu visual</button></div>';
+  if(V.sub==='decorar'){
+    h+='<h2>Personagem e mascote</h2>'+furnRow('avatar')+furnRow('cofrinho');
+    h+='<h2>Móveis e objetos</h2>'+FORDER.map(furnRow).join('');
+    h+='<h2>Na parede</h2>'+WORDER.map(furnRow).join('');
+    h+='<h2>Cor da parede</h2>'+WALLS.map(w=>styleRow('wall',w,P.wall===w.id)).join('');
+    h+='<h2>Estampa da parede</h2>'+PATS.map(w=>styleRow('pat',w,P.pat===w.id)).join('');
+    h+='<h2>Piso</h2>'+FLOORS.map(w=>styleRow('floor',w,P.floor===w.id)).join('');
+  }else h+=viewVisual();
+  return h+'</div>';
+}
+function swatchRow(arr,cur,kind){
+  return '<div class="swatches">'+arr.map((c,i)=>'<button data-act="look" data-kind="'+kind+'" data-i="'+i+'" style="background:'+c+'" aria-label="Cor '+(i+1)+'" aria-pressed="'+(cur===i)+'"></button>').join('')+'</div>';
+}
+function optGrid(list,key,cur,crop,own,kind){
+  return '<div class="grid">'+list.map((o,i)=>{
+    const id=o.id||i,A=Object.assign({},P.av);
+    if(kind==='hs')A.hs=i;else if(kind==='top')A.top=i;else if(kind==='bot')A.bot=i;else if(kind==='shoe')A.shoe=i;else A.acc=o.id;
+    const owned=!!P.owned[key+id],sel=cur===(o.id||i);
+    return '<button class="opt pb-flat" data-act="wear" data-kind="'+kind+'" data-i="'+i+'" aria-pressed="'+sel+'"><img class="px" src="'+thumb(A,crop)+'" alt=""><span>'+o.n+'</span><span class="pr">'+(owned?(sel?'Em uso':'Seu'):(o.p?o.p+' moedas':'Grátis'))+'</span></button>';
+  }).join('')+'</div>';
+}
+function viewVisual(){
+  const cats=[['cabelo','Cabelo'],['rosto','Rosto'],['roupa','Roupa'],['extras','Extras']];
+  const g=P.av.g==='m'?'m':'f';
+  let h='<h3>Personagem</h3><div class="subseg"><button class="btn sm pb-flat" data-act="gen" data-g="f" aria-pressed="'+(g==='f')+'">Menina</button><button class="btn sm pb-flat" data-act="gen" data-g="m" aria-pressed="'+(g==='m')+'">Menino</button></div>'+
+   '<label for="nome" class="small muted" style="margin-left:4px">Seu nome</label><input id="nome" type="text" maxlength="14" value="'+esc(P.nome)+'" data-input="nome" autocomplete="off">'+
+   '<div class="subseg">'+cats.map(c=>'<button class="btn sm pb-flat" data-act="vis" data-c="'+c[0]+'" aria-pressed="'+(V.vis===c[0])+'">'+c[1]+'</button>').join('')+'</div>';
+  if(V.vis==='cabelo')h+='<h3>Estilo</h3>'+optGrid(HSTY,'hs',P.av.hs,'head',0,'hs')+'<h3>Cor do cabelo</h3>'+swatchRow(HAIRC,P.av.hair,'hair');
+  if(V.vis==='rosto')h+='<h3>Pele</h3>'+swatchRow(SKINS,P.av.skin,'skin')+'<h3>Cor dos olhos</h3>'+swatchRow(EYEC,P.av.eye,'eye');
+  if(V.vis==='roupa')h+='<h3>Blusa</h3>'+optGrid(TOPS,'top',P.av.top,'body',0,'top')+'<h3>Cor da blusa</h3>'+swatchRow(TOPC,P.av.topC,'topC')+'<h3>Parte de baixo</h3>'+optGrid(BOTS,'bot',P.av.bot,'body',0,'bot')+'<h3>Cor da parte de baixo</h3>'+swatchRow(BOTC,P.av.botC,'botC')+'<h3>Calçado</h3>'+optGrid(SHOES,'shoe',P.av.shoe,'body',0,'shoe');
+  if(V.vis==='extras')h+='<h3>Acessórios</h3>'+optGrid(ACCS,'a:',P.av.acc,'head',0,'acc');
+  return h;
+}
+
+function viewCofre(){
+  let h='<div class="stack"><div class="card pb" style="text-align:center"><img class="px" src="'+COIN_URL+'" width="64" height="64" alt="" style="margin:0 auto 8px;display:block"><div class="big">'+P.moedas+'</div><p class="muted">moedas gulosas no cofre</p></div>'+
+   '<h2>Trocar por prêmios reais</h2><p class="small muted">Combinados com a família. Moedas nunca se perdem por errar.</p>';
+  P.rewards.forEach(r=>{
+    if(V.edit)h+='<div class="item pb-flat"><input type="text" data-input="rname" data-id="'+r.id+'" value="'+esc(r.nome)+'" aria-label="Nome do prêmio"><input type="number" min="1" max="999" data-input="rcost" data-id="'+r.id+'" value="'+r.custo+'" aria-label="Custo em moedas"><button class="btn sm coral pb-flat" data-act="rdel" data-id="'+r.id+'">Remover</button></div>';
+    else h+='<div class="item pb-flat"><div class="n">'+esc(r.nome)+'<small>'+(P.moedas>=r.custo?'Você já pode trocar':'Faltam '+(r.custo-P.moedas)+' moedas')+'</small></div><button class="btn sm gold pb-flat" data-act="trade" data-id="'+r.id+'"'+(P.moedas<r.custo?' disabled':'')+'>'+r.custo+'</button></div>';
+  });
+  if(V.edit)h+='<button class="btn pb" data-act="radd">Adicionar prêmio</button>';
+  h+='<button class="btn ghost" data-act="edit">'+(V.edit?'Pronto, salvar combinados':'Editar combinados')+'</button>';
+  const vs=P.vales.filter(v=>!v.usado);
+  if(vs.length){h+='<h2>Meus vales</h2>';vs.forEach(v=>{h+='<div class="item pb-flat"><div class="n">'+esc(v.nome)+'<small>Mostre para a família</small></div><button class="btn sm mint pb-flat" data-act="usar" data-id="'+v.id+'">Recebi</button></div>';});}
+  return h+'</div>';
+}
+
+/* ===== missão ===== */
+function startMission(k,timed){
+  let ids;
+  if(k==='mat'||k==='his'||k==='cie'||k==='por'){
+    const pool=QS.filter(q=>q.mat===k).map(q=>q.id);
+    const rank=id=>({revisar:0,nova:1,praticando:2,dominada:3})[stateOf(id)]+Math.random()*1.2;
+    ids=pool.sort((a,b)=>rank(a)-rank(b)).slice(0,5);ids=shuffle(ids);
+  }else if(k==='rev')ids=shuffle(revIds()).slice(0,5);
+  else{const nd=QS.filter(q=>stateOf(q.id)!=='dominada').map(q=>q.id);ids=shuffle(nd.length>=3?nd:QS.map(q=>q.id)).slice(0,3);}
+  if(!ids.length){toast('Nada para jogar agora.');return;}
+  const th=themeOf(k);
+  P.sess++;
+  stageEvent('reset');ST.scene=th.id;ST.n=ids.length;R.phase='idle';
+  V.m={k:k,th:th,ids:ids,i:0,res:[],coins:0,stage:'q',timed:!!timed,tleft:75,paused:false,cur:null,streak:0,say:say(varId(MISSOES[k].fala,2)),bau:false,msg:''};
+  newQ();
+}
+function newQ(){
+  const M=V.m,q=QB[M.ids[M.i]];
+  const C={order:shuffle((q.o||[0,1,2,3]).map(function(_,i){return i;})),hint:false,gone:[],done:false,ok:null,pick:-1,typed:'',pre:0,seq:[],lock:0};
+  if(q.t==='ord'){C.order=shuffle(q.itens.map((_,i)=>i));}
+  M.cur=C;M.stage='q';
+  if(M.i===0&&M.timed)startTimer();
+}
+let TM=null;
+function startTimer(){
+  clearInterval(TM);
+  TM=setInterval(()=>{
+    const M=V.m;if(!M||M.paused||M.stage==='fim')return;
+    M.tleft--;const el=document.getElementById('tbar');if(el)el.style.width=Math.max(0,M.tleft/75*100)+'%';
+    if(M.tleft<=0){clearInterval(TM);finishMission(true);render();}
+  },1000);
+}
+function locksHTML(M){
+  const ok=M.res.filter(r=>r.ok).length;
+  return '<div class="locks" aria-label="Cadeados abertos: '+ok+' de '+M.ids.length+'">'+M.ids.map((id,i)=>{
+    const st=i<M.res.length?(M.res[i].ok?'open':'pend'):(i===M.i?'cur':'pend');return '<img class="px" src="'+LOCK_URL[st]+'" alt="">';}).join('')+'</div>';
+}
+function qBody(q,C){
+  let h='';
+  if(q.t==='mc'){
+    h+='<div class="alts">';
+    C.order.forEach((orig,k)=>{
+      let cls='alt pb-flat',dis='';
+      if(C.gone.indexOf(k)>=0){cls+=' gone';dis=' disabled';}
+      if(C.done){dis=' disabled';if(orig===q.c)cls+=' good';else if(k===C.pick)cls+=' miss';}
+      h+='<button class="'+cls+'" data-act="ans" data-k="'+k+'"'+dis+'><span class="l">'+'ABCDE'[k]+'</span><span>'+esc(q.o[orig])+'</span></button>';
+    });
+    h+='</div>';
+  }else if(q.t==='num'){
+    const n=q.ans.length;
+    h+='<div class="safe" aria-label="Código com '+n+' dígito'+(n>1?'s':'')+'">';
+    for(let i=0;i<n;i++)h+='<div class="d'+(i<C.pre?' pre':'')+'">'+(C.typed[i]||'')+'</div>';
+    h+='</div>'+(q.unit?'<p class="unit small">resposta em '+esc(q.unit)+'</p>':'');
+    if(!C.done){
+      h+='<div class="keys">';
+      '123456789'.split('').forEach(d=>{h+='<button class="key pb-flat" data-act="key" data-d="'+d+'">'+d+'</button>';});
+      h+='<button class="key del pb-flat" data-act="kdel">Apagar</button><button class="key pb-flat" data-act="key" data-d="0">0</button><button class="key ok pb-flat" data-act="kok"'+(C.typed.length===n?'':' disabled')+'>Abrir</button></div>';
+    }
+  }else if(q.t==='ord'){
+    h+='<div class="slots">';
+    for(let i=0;i<q.itens.length;i++){
+      const idx=C.seq[i];
+      const good=C.done&&idx===i;
+      h+=idx===undefined?'<div class="slot pb-flat"><span class="n">'+(i+1)+'</span><span class="muted">toque em um acontecimento</span></div>':
+        '<button class="slot fill pb-flat" data-act="unord" data-i="'+i+'"'+(C.done||i<C.lock?' disabled':'')+' style="'+(C.done?(good?'background:var(--mint);color:#04281c':'background:#74335a'):'')+'"><span class="n">'+(i+1)+'</span><span>'+esc(q.itens[idx])+'</span></button>';
+    }
+    h+='</div>';
+    if(!C.done){
+      h+='<div class="chips">'+C.order.map(idx=>'<button class="chipbtn pb-flat" data-act="ord" data-i="'+idx+'"'+(C.seq.indexOf(idx)>=0?' disabled':'')+'>'+esc(q.itens[idx])+'</button>').join('')+'</div>';
+      h+='<button class="btn gold pb" data-act="ordok" style="margin-top:12px"'+(C.seq.length===q.itens.length?'':' disabled')+'>Conferir</button>';
+    }
+  }
+  return h;
+}
+function viewMission(){
+  const M=V.m;
+  if(M.stage==='choose')return '<div class="stack"><button class="btn ghost sm" data-act="exit">Voltar</button>'+guide(FALAS.missao_rapido)+
+     '<button class="btn mint pb" data-act="timed" data-v="1">Com tempo (75 segundos)</button><button class="btn pb" data-act="timed" data-v="0">Sem tempo</button></div>';
+  if(M.stage==='fim')return viewFim();
+  const q=QB[M.ids[M.i]],C=M.cur,th=M.th,okN=M.res.filter(r=>r.ok).length;
+  let h='<div class="mtop"><div class="mbar"><button class="btn ghost sm" data-act="exit">Sair</button>'+
+   '<div class="coins pb-flat" aria-label="'+P.moedas+' moedas"><img class="px" src="'+COIN_URL+'" alt=""><span>'+P.moedas+'</span></div>'+
+   '<button class="btn sm pb-flat" data-act="pause">Pausar</button></div>'+
+   (M.timed?'<div class="bar timer pb-flat"><i id="tbar" style="width:'+Math.max(0,M.tleft/75*100)+'%"></i></div>':'')+
+   '<div class="roomwrap pb-flat"><canvas class="stage" width="120" height="64" role="img" aria-label="'+esc(th.nome)+'"></canvas></div>'+
+   '<p class="obj">'+esc(th.obj)+'</p>'+
+   '<div class="lrow">'+locksHTML(M)+'<div class="streak" aria-label="Sequência de acertos"><span>Sequência</span> '+[0,1,2].map(i=>'<i class="'+(i<(M.streak%3)?'on':'')+'"></i>').join('')+'</div></div></div>'+
+   '<div class="stack" style="gap:14px;padding-top:14px">'+
+   '<div class="card qcard pb"><p class="small muted" style="margin-bottom:8px">Pergunta '+(M.i+1)+' de '+M.ids.length+' · '+q.tema+(q.src?' · '+q.src:'')+'</p><p class="qtxt">'+esc(q.q)+'</p>'+qBody(q,C);
+  if(!C.done){
+    h+='<div class="tools"><button class="btn sm pb-flat" data-act="listen"'+(TTS?'':' disabled')+'>Ouvir</button><button class="btn sm pb-flat" data-act="hint"'+(C.hint?' disabled':'')+'>'+(C.hint?'Dica usada':'Dica')+'</button></div>';
+    if(C.hint)h+='<p class="small" style="margin-top:12px;color:var(--gold)">Dica: '+esc(q.dica)+'</p>';
+  }
+  h+='</div>';
+  if(C.done){
+    const head=C.ok?esc(M.msg):'Veja a explicação:';
+    h+='<div class="after"><div id="fb" class="fb pb-flat '+(C.ok?'ok':'no')+'"><b>'+head+'</b>'+esc(q.exp)+'</div>'+guide(M.say.txt)+
+       '<button class="btn gold pb" data-act="next">'+(M.i+1>=M.ids.length?'Ver resultado':'Continuar')+'</button></div>';
+  }
+  return h+'</div>';
+}
+function viewFim(){
+  const M=V.m,ok=M.res.filter(r=>r.ok).length,th=M.th;
+  const playing=R.phase==='play'&&!M.bau;
+  let h='<div class="stack" style="gap:14px"><div class="card hot" style="text-align:center"><h2 style="margin-bottom:6px">'+(M.timeout?'O tempo acabou':esc(th.nome))+'</h2>'+
+   (M.timeout?'':'<p class="small muted" style="margin-bottom:8px">'+esc(th.fim)+'</p>')+
+   '<div class="locks">'+M.ids.map((id,i)=>'<img class="px" src="'+LOCK_URL[(M.res[i]&&M.res[i].ok)?'open':'pend']+'" alt="">').join('')+'</div>'+
+   '<p style="margin-top:10px">Você acertou <b>'+ok+'</b> de <b>'+M.ids.length+'</b>.</p>'+
+   '<p class="big" style="margin:12px 0">+'+(M.coins-(M.bau?M.bauN:0))+' moedas</p>'+(M.timeout?'<p class="small muted">Sem problema. O que você fez já valeu moedas.</p>':'')+'</div>'+
+   '<div class="roomwrap pb-flat"><canvas class="rwd" width="120" height="64" role="img" aria-label="Baú surpresa"></canvas></div>';
+  if(M.bau)h+='<p class="big" style="text-align:center">+'+M.bauN+' do baú!</p>';
+  else if(playing)h+='<button class="btn ghost" data-act="skipbau">Pular animação</button>';
+  else h+='<button class="btn mint pb" data-act="bau">Abrir baú surpresa</button>';
+  h+=guide(M.say.txt);
+  if(M.novos&&M.novos.length)h+='<div class="card hot"><h3 style="margin-bottom:6px;color:var(--gold)">Novo na base!</h3><p>'+M.novos.map(i=>i.nome).join(', ')+' foi colocado no seu quarto.</p></div>';
+  const rev=revIds().length;
+  h+='<button class="btn gold pb" data-act="go" data-tab="base">Ver minha base</button>'+
+     (rev&&M.k!=='rev'?'<button class="btn coral pb" data-act="start" data-k="rev">Revisar erros ('+rev+')</button>':'')+
+     '<button class="btn pb" data-act="go" data-tab="missoes">Outra missão</button></div>';
+  return h;
+}
+
+function updMastery(q,ok,hint){
+  const r=P.q[q.id]||(P.q[q.id]={c:0,e:0,s:'nova',ls:-1});
+  if(ok){if(!hint&&r.ls!==P.sess){r.c++;r.ls=P.sess;}r.s=r.c>=2?'dominada':'praticando';}
+  else{r.e++;r.c=0;r.s='revisar';}
+}
+function resolve(ok){
+  const M=V.m,C=M.cur,q=QB[M.ids[M.i]];
+  if(C.done)return;
+  C.done=true;C.ok=ok;
+  const wasRev=stateOf(q.id)==='revisar';
+  M.res[M.i]={ok:ok,hint:C.hint};
+  ganhar(1);
+  if(ok){
+    P.corretas++;M.streak++;
+    setTimeout(()=>ganhar(1),350);
+    if(M.k==='rev'&&wasRev)setTimeout(()=>ganhar(1),800);
+    if(M.streak%3===0)setTimeout(()=>{ganhar(1);},1200);
+    if(Math.random()<0.15)setTimeout(()=>{ganhar(2);toast('Surpresa! A Senhorita Moedas achou 2 moedas extras!');},1500);
+    const okN=M.res.filter(r=>r.ok).length;M.msg=M.th.ok.replace('{n}',okN).replace('{t}',M.ids.length);
+    snd('ok');vibra(30);M.say=say(M.streak%3===0?varId('sequencia',2):rid('acerto',8));
+    stageEvent('ok',M.res.filter(r=>r.ok).length,M.ids.length);
+  }else{
+    M.streak=0;snd('bad');M.say=say(rid('erro',6));stageEvent('bad');
+  }
+  updMastery(q,ok,C.hint);save();
+}
+function answerMC(k){
+  const M=V.m,C=M.cur,q=QB[M.ids[M.i]];
+  if(C.done||C.gone.indexOf(k)>=0)return;
+  C.pick=k;resolve(C.order[k]===q.c);
+}
+function finishMission(timeout){
+  const M=V.m;clearInterval(TM);M.timeout=!!timeout;
+  if(!timeout){ganhar(3);P.missoes++;ST.target=1;snd('door');}
+  M.novos=syncLevel();
+  if(M.novos.length){snd('up');spark(4000);}
+  M.stage='fim';M.say=say(timeout?'fim_tempo':(M.novos.length?'nivel':varId('fim_ok',3)));
+  V.say={id:M.say.id,txt:M.say.txt};save();
+}
+
+/* ===== modal ===== */
+function modal(html){modalEl.innerHTML=html?'<div class="modal" role="dialog" aria-modal="true"><div class="box pb">'+html+'</div></div>':'';}
+
+/* ===== instalar como app ===== */
+let DEFERRED=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEFERRED=e;});
+window.addEventListener('appinstalled',function(){DEFERRED=null;});
+function isStandalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function installBox(){
+  if(isStandalone())return '<p class="small muted">App instalado. Funciona sem internet.</p>';
+  if(DEFERRED)return '<button class="btn mint pb" data-act="install">Instalar no celular</button>';
+  if(isIOS())return '<p class="small"><b>Instalar no iPhone:</b> abra este endereço no <b>Safari</b>, toque no botão Compartilhar (quadrado com uma seta para cima) e escolha <b>Adicionar à Tela de Início</b>.</p>';
+  return '<p class="small"><b>Instalar no Android:</b> no Chrome, toque nos três pontinhos e escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).</p>';
+}
+function modalSettings(){
+  const tg=(id,rot,on)=>'<div class="toggle"><span>'+rot+'</span><button class="btn sm '+(on?'mint':'')+' pb-flat" data-act="tgl" data-id="'+id+'" aria-pressed="'+on+'">'+(on?'Ligado':'Desligado')+'</button></div>';
+  modal('<h2>Opções</h2>'+tg('sons','Sons',P.sons)+tg('voz','Falas gravadas do guia',P.voz)+(TTS?tg('vozAparelho','Voz do aparelho quando não houver gravação',P.vozAparelho)+tg('leAuto','Ler perguntas em voz alta sozinho',P.leAuto):'')+tg('reduz','Menos animações',P.reduz)+
+   installBox()+'<p class="small muted">Seu progresso fica salvo neste aparelho.</p><button class="btn coral pb" data-act="reset">Recomeçar do zero</button><button class="btn gold pb" data-act="close">Fechar</button>');
+}
+const INTRO=['boas_vindas','intro_2','intro_3','intro_4','intro_5','intro_6'];
+let INTRO_I=0;
+function modalIntro(i,quiet){
+  if(i!==undefined)INTRO_I=i;
+  const k=INTRO_I,last=k===INTRO.length-1,id=INTRO[k];
+  if(!quiet)V.say=say(id);
+  let h='<div class="intro-hero"><img id="introimg" src="'+CHEST_URL+'" alt="Senhorita Moedas, a mascote"></div>'+
+   '<div class="intro-cap pb-flat" aria-live="polite"><span class="who">SENHORITA MOEDAS</span><p>'+esc(FALAS[id])+'</p></div>'+
+   '<div class="dots" aria-label="Parte '+(k+1)+' de '+INTRO.length+'">'+INTRO.map((_,j)=>'<i class="'+(j<=k?'on':'')+'"></i>').join('')+'</div>';
+  if(last){
+    const g=P.av.g==='m'?'m':'f';
+    h+='<label for="nome0" class="small muted">Seu nome (pode pular)</label><input id="nome0" type="text" maxlength="14" autocomplete="off" data-input="nome0" value="'+esc(P.nome)+'">'+
+     '<p class="small muted">Sua personagem é:</p><div class="intro-row"><button class="btn sm pb-flat" data-act="gen" data-g="f" aria-pressed="'+(g==='f')+'">Menina</button><button class="btn sm pb-flat" data-act="gen" data-g="m" aria-pressed="'+(g==='m')+'">Menino</button></div>'+
+     '<button class="btn gold pb" data-act="introok">'+(g==='m'?'Criar meu personagem':'Criar minha personagem')+'</button>';
+  }else{
+    h+='<div class="intro-row"><button class="btn pb-flat" data-act="introagain">Ouvir de novo</button><button class="btn gold pb" data-act="introgo">Próximo</button></div>'+
+     '<button class="btn sm pb-flat" data-act="introskip" style="align-self:center">Pular explicação</button>';
+  }
+  modal(h);
+}
+/* boca mexendo enquanto a Senhorita Moedas fala */
+setInterval(function(){const im=document.getElementById('introimg');if(!im)return;const t=curAudio&&!curAudio.paused&&!curAudio.ended&&(Math.floor(Date.now()/160)%2===0);const src=t?CHEST_TALK_URL:CHEST_URL;if(im.getAttribute('src')!==src)im.setAttribute('src',src);},80);
+
+/* ================= render ================= */
+function mascotFill(){
+  document.querySelectorAll('canvas.mascot-cv').forEach(c=>{const x=c.getContext('2d');x.clearRect(0,0,16,15);sprRows(x,chestFrame((frame%14===0)?'blink':'idle'),CHP,0,0);});
+}
+function drawAll(){
+  document.querySelectorAll('canvas.room').forEach(c=>drawRoom(c,{sel:V.tab==='loja'&&V.sub==='decorar'?V.sel:null}));
+  mascotFill();
+}
+function drawAvPreview(){
+  document.querySelectorAll('canvas.avprev').forEach(c=>{const x=c.getContext('2d');x.clearRect(0,0,16,32);drawAvatar(x,0,3,P.av,'idle');});
+}
+setInterval(()=>{frame++;if(!P.reduz||Date.now()<sparkUntil||V.sel)drawAll();},230);
+
+function render(keepScroll){
+  const inM=!!V.m&&V.m.stage!=='fim';
+  document.body.classList.toggle('reduz',!!P.reduz);
+  let body,bar=true;
+  if(V.splash){body=viewSplash();bar=false;}
+  else if(V.m){body=viewMission();bar=!inM;}
+  else body=V.tab==='base'?viewBase():V.tab==='missoes'?viewMissoes():V.tab==='loja'?viewLoja():viewCofre();
+  app.className=bar?'':'nobar';
+  const showTop=!V.splash&&!inM;
+  app.innerHTML=(showTop?topo():'')+body+(bar&&!V.splash?tabs():'');
+  const hd=document.querySelector('.top');document.documentElement.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px');
+  if(!keepScroll)window.scrollTo(0,0);
+  drawAll();drawAvPreview();
+  const M=V.m;
+  if(M&&M.stage==='q'&&P.leAuto&&TTS&&!M.cur.done&&!M.paused&&QB[M.ids[M.i]].t!=='num')setTimeout(lerPergunta,250);
+}
+function showFb(){setTimeout(()=>{const f=document.getElementById('fb');if(f)f.scrollIntoView({block:'center',behavior:P.reduz?'auto':'smooth'});},60);}
+function lerPergunta(){
+  const M=V.m;if(!M||!M.cur)return;const q=QB[M.ids[M.i]];let txt=q.q+' ';
+  if(q.t==='mc')M.cur.order.forEach((orig,k)=>{txt+='Alternativa '+'ABCDE'[k]+': '+q.o[orig]+'. ';});
+  if(q.t==='ord')M.cur.order.forEach(i=>{txt+=q.itens[i]+'. ';});
+  falar(txt);
+}
+
+/* ================= ações ================= */
+function equip(kind,i){
+  const A=P.av;
+  const defs={hs:[HSTY,'hs'],top:[TOPS,'top'],bot:[BOTS,'bot'],shoe:[SHOES,'shoe']};
+  if(kind==='acc'){
+    const a=ACCS[i],key='a:'+a.id;
+    if(!P.owned[key]){if(P.moedas<a.p){toast('Faltam '+(a.p-P.moedas)+' moedas.');return;}P.moedas-=a.p;P.owned[key]=1;snd('up');toast(a.n+' é seu!');}
+    A.acc=a.id;save();return;
+  }
+  const d=defs[kind],it=d[0][i],key=d[1]+i;
+  if(!P.owned[key]){if(P.moedas<it.p){toast('Faltam '+(it.p-P.moedas)+' moedas.');return;}P.moedas-=it.p;P.owned[key]=1;snd('up');toast(it.n+' é seu!');}
+  A[kind]=i;save();
+}
+const ACT={
+  jogar:function(){V.splash=false;if(P.intro){V.say=say(rid('volta',4));render();}else{render();modalIntro(0);}},
+  introgo:function(){modalIntro(INTRO_I+1);},
+  introagain:function(){modalIntro(INTRO_I);},
+  introskip:function(){modalIntro(INTRO.length-1);},
+  go:function(d){V.m=null;clearInterval(TM);V.tab=d.tab;V.edit=false;V.sel=null;if(d.tab==='base'&&!V.say)V.say=say(rid('volta',4));render();},
+  start:function(d){
+    if(d.k==='rapido'){V.m={k:'rapido',stage:'choose',ids:[0],i:0,res:[],coins:0,cur:null,streak:0};render();return;}
+    startMission(d.k,false);render();
+  },
+  timed:function(d){startMission('rapido',d.v==='1');render();},
+  ans:function(d){answerMC(+d.k);render(true);showFb();},
+  key:function(d){const M=V.m,C=M.cur,q=QB[M.ids[M.i]];if(C.done||C.typed.length>=q.ans.length)return;C.typed+=d.d;snd('tap');render(true);},
+  kdel:function(){const M=V.m,C=M.cur;if(C.done||C.typed.length<=C.pre)return;C.typed=C.typed.slice(0,-1);render(true);},
+  kok:function(){const M=V.m,C=M.cur,q=QB[M.ids[M.i]];if(C.done||C.typed.length!==q.ans.length)return;resolve(C.typed===q.ans);render(true);showFb();},
+  ord:function(d){const C=V.m.cur;if(C.done)return;const i=+d.i;if(C.seq.indexOf(i)<0)C.seq.push(i);snd('tap');render(true);},
+  unord:function(d){const C=V.m.cur;if(C.done)return;C.seq.splice(+d.i,1);render(true);},
+  ordok:function(){const M=V.m,C=M.cur,q=QB[M.ids[M.i]];if(C.done)return;resolve(C.seq.every((v,i)=>v===i));render(true);showFb();},
+  next:function(){const M=V.m;M.i++;if(M.i>=M.ids.length)finishMission(false);else newQ();render();},
+  hint:function(){
+    const M=V.m,C=M.cur,q=QB[M.ids[M.i]];if(C.hint||C.done)return;
+    C.hint=true;
+    if(q.t==='mc'){const wrong=[];C.order.forEach((orig,k)=>{if(orig!==q.c)wrong.push(k);});C.gone.push(shuffle(wrong)[0]);}
+    else if(q.t==='num'){C.typed=q.ans[0];C.pre=1;}
+    else if(q.t==='ord'){C.seq=[0];C.lock=1;}
+    M.say=say('dica_1');snd('tap');render(true);
+  },
+  listen:function(){lerPergunta();},
+  pause:function(){V.m.paused=true;say('pausa');modal('<h2>Pausa</h2><p>Respire fundo. Seu progresso está salvo e a missão espera por você.</p><button class="btn gold pb" data-act="resume">Voltar para a missão</button><button class="btn pb" data-act="exit2">Sair da missão</button>');},
+  resume:function(){V.m.paused=false;modal('');},
+  exit:function(){clearInterval(TM);V.m=null;V.tab='missoes';render();},
+  exit2:function(){modal('');ACT.exit();},
+  bau:function(){
+    const M=V.m;if(M.bau||R.phase==='play')return;
+    M.say=say('bau');M.bauN=2+Math.floor(Math.random()*5);
+    if(P.reduz){endBau();return;}
+    R.phase='play';R.t0=Date.now();snd('tap');render(true);
+  },
+  skipbau:function(){endBau();},
+  sub:function(d){V.sub=d.s;V.sel=null;render(true);},
+  vis:function(d){V.vis=d.c;render(true);},
+  visual:function(){V.tab='loja';V.sub='visual';render();},
+  select:function(d){V.sel=V.sel===d.id?null:d.id;render(true);},
+  selclear:function(){V.sel=null;render(true);},
+  mv:function(d){
+    const id=V.sel,q=P.pos[id];if(!q)return;
+    const dx={nw:-1,ne:0,sw:0,se:1}[d.dir],dy={nw:0,ne:-1,sw:1,se:0}[d.dir];
+    const b=blocked(id,q.x+dx,q.y+dy);
+    if(b){toast(b==='a borda'?'Chegou na borda do quarto.':'Já tem '+b+' ali.');return;}
+    q.x+=dx;q.y+=dy;snd('tap');save();render(true);
+  },
+  wmv:function(d){
+    const id=V.sel,q=P.pos[id];if(!q||!q.w)return;
+    const np=q.p+(+d.d);if(np<0||np+WI[id].w>6){toast('Chegou no canto da parede.');return;}
+    q.p=np;snd('tap');save();render(true);
+  },
+  wside:function(){const q=P.pos[V.sel];if(!q||!q.w)return;q.w=q.w==='R'?'L':'R';snd('tap');save();render(true);},
+  place:function(d){
+    const id=d.id;
+    if(P.pos[id]){if(FI[id]&&FI[id].fixo){toast('Esse fica sempre na base. Use Mover.');return;}delete P.pos[id];if(V.sel===id)V.sel=null;}
+    else{if(!placeItem(id)){toast('Não tem espaço. Guarde ou mova outro item.');return;}spark(900);}
+    save();render(true);
+  },
+  style:function(d){if(d.kind==='wall')P.wall=d.id;else if(d.kind==='floor')P.floor=d.id;else P.pat=d.id;spark(900);save();render(true);},
+  look:function(d){P.av[d.kind]=+d.i;save();render(true);},
+  wear:function(d){equip(d.kind,+d.i);render(true);},
+  gen:function(d){const A=P.av;A.g=d.g;
+    if(d.g==='m'){if([1,2,3,4].indexOf(A.hs)>=0){A.hs=5;P.owned.hs5=1;}if(A.hair===3)A.hair=1;if(A.top===4)A.top=0;if(A.bot===0||A.bot===3){A.bot=1;}if(['laco','choker','perolas','tiara'].indexOf(A.acc)>=0)A.acc='nenhum';}
+    else{if([5,6,7].indexOf(A.hs)>=0){A.hs=1;}if(A.bot===1)A.bot=0;}
+    save();snd('tap');
+    if(document.getElementById('introimg')){document.querySelectorAll('.modal [data-act=gen]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.g===d.g));});const ok=document.querySelector('.modal [data-act=introok]');if(ok)ok.textContent=d.g==='m'?'Criar meu personagem':'Criar minha personagem';}
+    else render(true);},
+  buy:function(d){
+    let it,key;
+    if(d.kind==='item'){it=FI[d.id]||WI[d.id];key=d.id;}
+    else if(d.kind==='wall'){it=WALLS.find(x=>x.id===d.id);key='w:'+d.id;}
+    else if(d.kind==='floor'){it=FLOORS.find(x=>x.id===d.id);key='f:'+d.id;}
+    else{it=PATS.find(x=>x.id===d.id);key='p:'+d.id;}
+    if(!it||P.owned[key])return;
+    if(P.moedas<it.preco){toast('Faltam '+(it.preco-P.moedas)+' moedas.');return;}
+    P.moedas-=it.preco;P.owned[key]=1;
+    if(d.kind==='item'){if(!placeItem(d.id))toast('Comprado, mas não tem espaço. Guarde algo e toque em Colocar.');}
+    else if(d.kind==='wall')P.wall=d.id;else if(d.kind==='floor')P.floor=d.id;else P.pat=d.id;
+    snd('up');spark(2200);V.say=say(varId('compra',2));toast((it.nome)+' é seu!');save();render(true);
+  },
+  trade:function(d){
+    const r=P.rewards.find(x=>x.id===d.id);if(!r||P.moedas<r.custo)return;
+    modal('<h2>Trocar moedas?</h2><p>Trocar <b>'+r.custo+' moedas</b> por <b>'+esc(r.nome)+'</b>?</p><button class="btn gold pb" data-act="trade2" data-id="'+r.id+'">Trocar</button><button class="btn pb" data-act="close">Agora não</button>');
+  },
+  trade2:function(d){
+    const r=P.rewards.find(x=>x.id===d.id);if(!r||P.moedas<r.custo){modal('');return;}
+    P.moedas-=r.custo;P.vales.push({id:'v'+Date.now(),nome:r.nome,custo:r.custo,usado:false});
+    snd('up');say('vale');save();
+    modal('<h2>Vale criado!</h2><p>Mostre este vale para a família: <b>'+esc(r.nome)+'</b>.</p><button class="btn gold pb" data-act="close">Fechar</button>');
+    render(true);
+  },
+  usar:function(d){P.vales.forEach(v=>{if(v.id===d.id)v.usado=true;});save();render(true);},
+  edit:function(){V.edit=!V.edit;save();render(true);},
+  radd:function(){P.rewards.push({id:'r'+Date.now(),nome:'Novo prêmio',custo:40});save();render(true);},
+  rdel:function(d){P.rewards=P.rewards.filter(r=>r.id!==d.id);save();render(true);},
+  settings:function(){modalSettings();},
+  tgl:function(d){P[d.id]=!P[d.id];save();modalSettings();render(true);},
+  close:function(){modal('');},
+  install:function(){if(!DEFERRED)return;DEFERRED.prompt();DEFERRED.userChoice.then(function(){DEFERRED=null;modalSettings();});},
+  reset:function(){modal('<h2>Recomeçar do zero?</h2><p>Isso apaga moedas, itens e progresso deste aparelho.</p><button class="btn coral pb" data-act="reset2">Sim, apagar tudo</button><button class="btn gold pb" data-act="close">Não, voltar</button>');},
+  reset2:function(){P=padrao();save();V.splash=true;V.tab='base';V.m=null;V.sel=null;modal('');render();},
+  introok:function(){P.intro=1;save();modal('');V.tab='loja';V.sub='visual';V.vis='cabelo';toast(P.av.g==='m'?'Monte o visual do seu personagem!':'Monte o visual da sua personagem!');render();}
+};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t||t.disabled)return;
+  const f=ACT[t.dataset.act];if(f)f(t.dataset,t,e);
+});
+document.addEventListener('input',e=>{
+  const t=e.target,k=t.dataset&&t.dataset.input;if(!k)return;
+  if(k==='nome'||k==='nome0'){P.nome=t.value.slice(0,14);save();}
+  else if(k==='rname'){P.rewards.forEach(r=>{if(r.id===t.dataset.id)r.nome=t.value.slice(0,40);});save();}
+  else if(k==='rcost'){P.rewards.forEach(r=>{if(r.id===t.dataset.id)r.custo=Math.max(1,Math.min(999,parseInt(t.value,10)||1));});save();}
+});
+
+V.say={id:'volta_1',txt:FALAS.volta_1};
+syncLevel();
+render();
+
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+})();
+</script>
+</body>
+</html>
