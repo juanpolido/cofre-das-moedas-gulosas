@@ -179,6 +179,46 @@ a.btn{text-decoration:none}
 .chip.pra{background:var(--gold);color:#2a1d00}
 
 /* jogo */
+/* trilha do tesouro */
+.tmap{background:#f4e3b8;color:#3b2a14;padding:16px 16px 10px;margin:4px 0 2px}
+.tmh{display:flex;flex-direction:column;gap:2px;margin-bottom:12px;border-bottom:3px dashed #b88a4a;padding-bottom:10px}
+.tmh span{font:400 10px var(--font-p);color:#8a5a1f;letter-spacing:.5px}
+.tmh b{font-size:19px}
+.tl{list-style:none;margin:0;padding:0}
+.st{display:flex;align-items:center;gap:14px;min-height:62px;position:relative}
+.st:not(:last-child)::after{content:"";position:absolute;left:21px;top:48px;bottom:-4px;border-left:4px dotted #b88a4a;z-index:0}
+.st>div{flex:1;min-width:0}.st.sub{padding:8px 0;align-items:flex-start}.st .pbar{height:10px;background:#e7d3a0;border:2px solid #7a5a2a;margin:6px 0 8px;position:relative}.st .pbar i{display:block;height:100%;background:#1f9d63}
+.st .btn{width:100%}.st .pgl{font-size:14px;color:#6e5632}
+.st b{display:block;font-size:17px}
+.st small{display:block;color:#6e5632;font-size:14px;line-height:1.25}
+.nd{width:44px;height:44px;flex:none;display:grid;place-items:center;background:#fff3d6;border:3px solid #7a5a2a;box-shadow:0 3px 0 #5d431c;position:relative;z-index:1}
+.nd b{font:400 12px var(--font-p);color:#7a5a2a;display:block}
+.nd img,.nd svg{width:26px;height:26px;image-rendering:pixelated;display:block}
+.nd.cur{background:#ffe58a;border-color:#c98a00;animation:ndp 1.2s ease-in-out infinite}
+.nd.ok{background:#d6f5df;border-color:#1f9d63}
+.nd.no{background:#ffe0e8;border-color:#d44f78}
+.nd.fut{opacity:.8}
+.nd.chest{width:44px;height:44px;background:#ffefb0;border-color:#8a5a1f}
+.nd.chest svg{width:34px;height:28px}
+.nd.chest.got{background:#fff0a0;box-shadow:0 0 0 3px #ffcf3a,0 3px 0 #5d431c}
+@keyframes ndp{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.nd.cur{animation:none}}
+.tstrip{display:flex;align-items:center;justify-content:center;gap:0;padding:6px 4px}
+.tstrip .nd{width:34px;height:34px;border-width:2px}
+.tstrip .nd img,.tstrip .nd svg{width:20px;height:20px}
+.tstrip .nd b{font-size:9px}
+.tstrip .nd.chest{width:42px;height:36px}
+.tstrip .nd.chest svg{width:28px;height:22px}
+.tc{flex:1 1 10px;max-width:28px;min-width:8px;border-top:4px dotted #6f7fa8;margin:0 2px}
+.tc.on{border-top-color:var(--gold)}
+.tstrip .nd{background:#27478a;border-color:#07101f;box-shadow:0 3px 0 #07101f}
+.tstrip .nd b{color:var(--muted)}
+.tstrip .nd.ok{background:#1f6f52;border-color:#36e2a3}
+.tstrip .nd.no{background:#6b1f3a;border-color:#ff5d8f}
+.tstrip .nd.cur{background:#7a5b00;border-color:var(--gold)}
+.tstrip .nd.chest{background:#3a2c14;border-color:#c98a2b}
+.tstrip .nd.chest.got{background:#6b4a10;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 3px 0 #07101f}
+.tnote{font-size:14px;color:var(--muted);text-align:center;margin:-2px 8px 0}
 .locks{display:flex;gap:8px;align-items:center;justify-content:center}
 .locks img{width:30px;height:34px}
 .qcard{padding:16px}
@@ -1252,7 +1292,7 @@ function logoHTML(){
    '<span class="t2">COFRE DAS</span><span class="t3">MOEDAS<br>GULOSAS</span></div>';
 }
 
-const APP_VER='1.4.3',IG_URL='https://www.instagram.com/jp.digitaal/';
+const APP_VER='1.5.0',IG_URL='https://www.instagram.com/jp.digitaal/';
 function sp(){return P.av.g==='m'?'Seu personagem':'Sua personagem';}
 function fixAvName(){if(FI.avatar)FI.avatar.nome=P.av.g==='m'?'Meu personagem':'Minha personagem';if(FI.tapete)FI.tapete.nome=P.av.g==='m'?'Tapete azul':'Tapete rosa';}
 function hasSave(){return !!(P.intro||P.corretas>0||P.moedas>0);}
@@ -1290,21 +1330,26 @@ function domTotals(mat){
   return r;
 }
 function viewMissoes(){
-  const card=(k,tag,tempo,botao)=>{
-    const th=themeOf(k),d=(k==='mat'||k==='his'||k==='cie'||k==='por')?domTotals(k):null;
-    return '<article class="card pb mission"><span class="tag">'+tag+'</span><h3>'+th.nome+'</h3><p>'+esc(th.ab)+'</p>'+
-      (d?'<div class="dom"><span class="chip ok">'+d.dom+' dominadas</span><span class="chip pra">'+d.pra+' praticando</span><span class="chip rev">'+d.rev+' para revisar</span></div>':'')+
-      '<p class="small muted">'+tempo+'</p>'+botao+'</article>';
-  };
   const rev=revIds().length;
-  return '<div class="stack" style="gap:14px"><h2>Escolha sua missão</h2><p class="small muted" style="margin-top:-8px">Moedas de hoje: '+diaObj().c+' de '+CFG.capDia+'</p>'+
-   card('mat','MATEMÁTICA','5 perguntas · cerca de 4 minutos','<button class="btn gold pb" data-act="start" data-k="mat">Começar</button>')+
-   card('his','HISTÓRIA','5 perguntas · cerca de 4 minutos','<button class="btn gold pb" data-act="start" data-k="his">Começar</button>')+
-   card('por','PORTUGUÊS','5 perguntas · cerca de 4 minutos','<button class="btn gold pb" data-act="start" data-k="por">Começar</button>')+
-   card('cie','CIÊNCIAS','5 perguntas · cerca de 4 minutos','<button class="btn gold pb" data-act="start" data-k="cie">Começar</button>')+
-   card('rapido','OPCIONAL · MISTURA','3 perguntas · 60 a 90 segundos se ligar o tempo','<button class="btn mint pb" data-act="start" data-k="rapido">Escolher desafio rápido</button>')+
-   card('rev','REVISÃO',rev?rev+' pergunta'+(rev>1?'s':'')+' esperando':'Nada para revisar agora. Bom sinal!',rev?'<button class="btn coral pb" data-act="start" data-k="rev">Revisar agora</button>':'<button class="btn pb" disabled>Sem erros por enquanto</button>')+
-   '<p class="small muted">'+QS.length+' perguntas, quase todas de provas reais do vestibulinho da ETEC. Nas de Português, um resumo mostra do que trata o texto, e o link abre o caderno oficial para ler o original. Questões que dependem de uma imagem exata ficaram de fora.</p></div>';
+  const tot=k=>QS.filter(q=>q.mat===k).length;
+  let domAll=0;['mat','his','por','cie'].forEach(k=>{domAll+=domTotals(k).dom;});
+  const stop=(k,letra,nome)=>{
+    const th=themeOf(k),d=domTotals(k),t=tot(k),pct=t?Math.round(d.dom/t*100):0;
+    return '<li class="st sub"><span class="nd '+(pct>=80?'ok':'fut')+'"><b>'+letra+'</b></span><div><b>'+nome+'</b><small>'+esc(th.nome)+'</small>'+
+      '<div class="pbar" role="img" aria-label="'+d.dom+' de '+t+' dominadas"><i style="width:'+pct+'%"></i></div>'+
+      '<span class="pgl">'+d.dom+' de '+t+' dominadas'+(d.rev?' · '+d.rev+' para revisar':'')+'</span>'+
+      '<button class="btn gold pb sm" data-act="start" data-k="'+k+'" style="margin-top:8px">Explorar · 5 perguntas</button></div></li>';
+  };
+  let h='<div class="stack" style="gap:14px"><div><h2>Trilha do conhecimento</h2><p class="small muted">'+domAll+' de '+QS.length+' perguntas dominadas · Moedas de hoje: '+diaObj().c+' de '+CFG.capDia+'</p></div>'+
+   '<section class="tmap pb" aria-label="Trilha do conhecimento"><ol class="tl">'+
+   '<li class="st"><span class="nd cur"><img class="px" src="'+thumb(P.av,'head')+'" alt=""></span><div><b>Você está aqui</b><small>Escolha uma parada e siga a trilha</small></div></li>'+
+   stop('mat','M','Matemática')+stop('his','H','História e Geografia')+stop('por','P','Português')+stop('cie','C','Ciências')+
+   '<li class="st sub"><span class="nd '+(rev?'no':'fut')+'">'+(rev?SVG_X:'<b>R</b>')+'</span><div><b>Revisão dos erros</b><small>'+(rev?rev+' pergunta'+(rev>1?'s':'')+' esperando':'Nada para revisar. Bom sinal!')+'</small>'+
+   (rev?'<button class="btn coral pb sm" data-act="start" data-k="revi" style="margin-top:8px">Revisar agora</button>':'')+'</div></li>'+
+   '<li class="st end sub"><span class="nd chest">'+SVG_CHEST.closed+'</span><div><b>Baú final: desafio rápido</b><small>3 perguntas misturadas, com ou sem tempo</small><button class="btn mint pb sm" data-act="start" data-k="rapido" style="margin-top:8px">Abrir desafio rápido</button></div></li>'+
+   '</ol></section>'+
+   '<p class="small muted">'+QS.length+' perguntas: parte vem de provas reais do vestibulinho da ETEC e parte foi escrita para este jogo no mesmo estilo. Nas de Português das provas, um resumo mostra do que trata o texto, e o link abre o caderno oficial.</p></div>';
+  return h.replace('data-k="revi"','data-k="rev"');
 }
 
 /* ----- loja: decorar ----- */
@@ -1401,7 +1446,7 @@ function viewAnime(){
 }
 
 /* ===== missão ===== */
-function startMission(k,timed){
+function pickIds(k){
   let ids;
   if(k==='mat'||k==='his'||k==='cie'||k==='por'){
     const pool=QS.filter(q=>q.mat===k).map(q=>q.id);
@@ -1409,6 +1454,10 @@ function startMission(k,timed){
     ids=pool.sort((a,b)=>rank(a)-rank(b)).slice(0,5);ids=shuffle(ids);
   }else if(k==='rev')ids=shuffle(revIds()).slice(0,5);
   else{const nd=QS.filter(q=>stateOf(q.id)!=='dominada').map(q=>q.id);ids=shuffle(nd.length>=3?nd:QS.map(q=>q.id)).slice(0,3);}
+  return ids;
+}
+function startMission(k,timed,pre){
+  const ids=pre||pickIds(k);
   if(!ids.length){toast('Nada para jogar agora.');return;}
   const th=themeOf(k);
   P.sess++;
@@ -1431,6 +1480,47 @@ function startTimer(){
     M.tleft--;const el=document.getElementById('tbar');if(el)el.style.width=Math.max(0,M.tleft/75*100)+'%';
     if(M.tleft<=0){clearInterval(TM);finishMission(true);render();}
   },1000);
+}
+
+/* ===== trilha do tesouro ===== */
+function stopTema(id){const q=QB[id];return q?q.tema.split(' · ')[0]:'';}
+function stopSub(id){const q=QB[id];const p=q?q.tema.split(' · '):[];return p.length>1?p.slice(1).join(' · '):'';}
+const SVG_CHEST={
+ closed:'<svg viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="10" height="1" fill="#2b1a08"/><rect x="0" y="1" width="1" height="8" fill="#2b1a08"/><rect x="11" y="1" width="1" height="8" fill="#2b1a08"/><rect x="1" y="9" width="10" height="1" fill="#2b1a08"/><rect x="1" y="1" width="10" height="4" fill="#c98a2b"/><rect x="1" y="1" width="10" height="1" fill="#e6a845"/><rect x="1" y="5" width="10" height="4" fill="#a35f14"/><rect x="1" y="8" width="10" height="1" fill="#7a4410"/><rect x="5" y="1" width="2" height="8" fill="#ffd43b"/><rect x="5" y="4" width="2" height="2" fill="#fff3a8"/></svg>',
+ open:'<svg viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="10" height="1" fill="#2b1a08"/><rect x="0" y="1" width="1" height="2" fill="#2b1a08"/><rect x="11" y="1" width="1" height="2" fill="#2b1a08"/><rect x="1" y="1" width="10" height="2" fill="#c98a2b"/><rect x="0" y="3" width="1" height="6" fill="#2b1a08"/><rect x="11" y="3" width="1" height="6" fill="#2b1a08"/><rect x="1" y="9" width="10" height="1" fill="#2b1a08"/><rect x="1" y="3" width="10" height="2" fill="#ffd43b"/><rect x="2" y="3" width="2" height="1" fill="#fff3a8"/><rect x="7" y="3" width="3" height="1" fill="#fff3a8"/><rect x="1" y="5" width="10" height="4" fill="#a35f14"/><rect x="1" y="8" width="10" height="1" fill="#7a4410"/></svg>'
+};
+const SVG_X='<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h1v1h1v-1h1v-1h2v1h-1v1h-1v1h1v1h1v1h-2v-1h-1v-1h-1v1h-1v1h-2v-1h1v-1h1v-1h-1v-1h-1z" fill="#ff5d8f"/></svg>';
+function trailState(M,i){
+  if(i<M.res.length)return M.res[i].ok?'ok':'no';
+  if(M.stage==='q'&&i===M.i)return 'cur';
+  return 'fut';
+}
+function trailNode(M,i,big){
+  const st=trailState(M,i);
+  let inner;
+  if(st==='ok')inner='<img class="px" src="'+COIN_URL+'" alt="">';
+  else if(st==='no')inner=SVG_X;
+  else if(st==='cur')inner='<img class="px" src="'+thumb(P.av,'head')+'" alt="">';
+  else inner='<b>'+(i+1)+'</b>';
+  return '<span class="nd '+st+'">'+inner+'</span>';
+}
+function trailMax(n){return Math.min(restaHoje(),n*CFG.acerto+(n>=3?CFG.sequencia:0)+CFG.missao+CFG.bauMax);}
+/* mapa grande (tela de preparar) */
+function trailMap(M,titulo){
+  const n=M.ids.length;
+  let h='<section class="tmap pb" aria-label="Mapa do tesouro"><div class="tmh"><span>Mapa do tesouro</span><b>'+esc(titulo)+'</b></div><ol class="tl">'+
+   '<li class="st"><span class="nd cur"><img class="px" src="'+thumb(P.av,'head')+'" alt=""></span><div><b>Início da trilha</b><small>Você está aqui</small></div></li>';
+  M.ids.forEach((id,i)=>{h+='<li class="st"><span class="nd fut"><b>'+(i+1)+'</b></span><div><b>'+esc(stopTema(id))+'</b><small>'+(stopSub(id)?esc(stopSub(id))+' · ':'')+'Parada '+(i+1)+' de '+n+'</small></div></li>';});
+  h+='<li class="st end"><span class="nd chest">'+SVG_CHEST.closed+'</span><div><b>Baú do tesouro</b><small>Até '+trailMax(n)+' moedas no fim da trilha</small></div></li></ol></section>';
+  return h;
+}
+/* trilha compacta (durante a missão e no resultado) */
+function trailStrip(M,final){
+  const n=M.ids.length,bom=final&&M.bom!==false&&!M.timeout;
+  let h='<div class="tstrip" role="img" aria-label="Trilha: parada '+Math.min(M.i+1,n)+' de '+n+'">';
+  M.ids.forEach((id,i)=>{h+=trailNode(M,i)+'<i class="tc'+(i<M.res.length?' on':'')+'"></i>';});
+  h+='<span class="nd chest'+(bom?' got':'')+'">'+(bom?SVG_CHEST.open:SVG_CHEST.closed)+'</span></div>';
+  return h;
 }
 function locksHTML(M){
   const ok=M.res.filter(r=>r.ok).length;
@@ -1476,8 +1566,8 @@ function qBody(q,C){
 }
 function viewMission(){
   const M=V.m;
-  if(M.stage==='choose')return '<div class="stack"><button class="btn ghost sm" data-act="exit">Voltar</button>'+guide(FALAS.missao_rapido)+
-     '<button class="btn mint pb" data-act="timed" data-v="1">Com tempo (75 segundos)</button><button class="btn pb" data-act="timed" data-v="0">Sem tempo</button></div>';
+  if(M.stage==='choose')return '<div class="stack" style="gap:14px"><button class="btn ghost sm" data-act="exit">Voltar</button>'+guide(FALAS.missao_rapido)+trailMap(M,'Desafio rápido')+
+     '<button class="btn mint pb" data-act="timed" data-v="1">Explorar com tempo (75 s)</button><button class="btn pb" data-act="timed" data-v="0">Explorar sem pressa</button><p class="tnote">Com tempo, você tem 75 segundos para chegar ao baú.</p></div>';
   if(M.stage==='fim')return viewFim();
   const q=QB[M.ids[M.i]],C=M.cur,th=M.th,okN=M.res.filter(r=>r.ok).length;
   let h='<div class="mtop"><div class="mbar"><button class="btn ghost sm" data-act="exit">Sair</button>'+
@@ -1486,7 +1576,7 @@ function viewMission(){
    (M.timed?'<div class="bar timer pb-flat"><i id="tbar" style="width:'+Math.max(0,M.tleft/75*100)+'%"></i></div>':'')+
    '<div class="roomwrap pb-flat"><canvas class="stage" width="120" height="64" role="img" aria-label="'+esc(th.nome)+'"></canvas></div>'+
    '<p class="obj">'+esc(th.obj)+'</p>'+
-   '<div class="lrow">'+locksHTML(M)+'<div class="streak" aria-label="Sequência de acertos"><span>Sequência</span> '+[0,1,2].map(i=>'<i class="'+(i<(M.streak%3)?'on':'')+'"></i>').join('')+'</div></div></div>'+
+   trailStrip(M,false)+'<div class="lrow" style="justify-content:center"><div class="streak" aria-label="Sequência de acertos"><span>Sequência</span> '+[0,1,2].map(i=>'<i class="'+(i<(M.streak%3)?'on':'')+'"></i>').join('')+'</div></div></div>'+
    '<div class="stack" style="gap:14px;padding-top:14px">'+
    '<div class="card qcard pb"><p class="small muted" style="margin-bottom:8px">Pergunta '+(M.i+1)+' de '+M.ids.length+' · '+q.tema+(q.src?' · '+q.src:'')+'</p>'+(q.ctx?'<details class="ctx" open><summary>Sobre o texto</summary><p>'+esc(q.ctx)+'</p><a href="'+q.url+'" target="_blank" rel="noopener">Abrir o caderno oficial ('+q.qn+')</a></details>':'')+'<p class="qtxt">'+esc(q.q)+'</p>'+qBody(q,C);
   if(!C.done){
@@ -1506,7 +1596,7 @@ function viewFim(){
   const playing=R.phase==='play'&&!M.bau;
   let h='<div class="stack" style="gap:14px"><div class="card hot" style="text-align:center"><h2 style="margin-bottom:6px">'+(M.timeout?'O tempo acabou':esc(th.nome))+'</h2>'+
    (M.timeout?'':(M.bom===false?'<p class="small muted" style="margin-bottom:8px">Missão não concluída. Tente de novo!</p>':'<p class="small muted" style="margin-bottom:8px">'+esc(th.fim)+'</p>'))+
-   '<div class="locks">'+M.ids.map((id,i)=>'<img class="px" src="'+LOCK_URL[(M.res[i]&&M.res[i].ok)?'open':'pend']+'" alt="">').join('')+'</div>'+
+   trailStrip(M,true)+
    '<p style="margin-top:10px">Você acertou <b>'+ok+'</b> de <b>'+M.ids.length+'</b>.</p>'+
    '<p class="big" style="margin:12px 0">+'+(M.coins-(M.bau?M.bauN:0))+' moedas</p>'+(M.timeout?'<p class="small muted">Sem problema. O tempo acabou, mas o que você acertou valeu moedas.</p>':'')+(M.bom===false?'<p class="small muted">Para ganhar o bônus da missão, acerte pelo menos '+Math.ceil(M.ids.length*CFG.minAcerto)+'. Tente de novo!</p>':'')+'<p class="small muted">Moedas de hoje: '+diaObj().c+' de '+CFG.capDia+'</p></div>'+
    '<div class="roomwrap pb-flat"><canvas class="rwd" width="120" height="64" role="img" aria-label="Baú surpresa"></canvas></div>';
@@ -1704,10 +1794,10 @@ const ACT={
   convidada:function(){P.intro=1;V.say=null;save();modal('');V.tab='missoes';toast('Pode jogar! Nome e visual você muda depois.');render();},
   go:function(d){V.m=null;clearInterval(TM);V.tab=d.tab;V.edit=false;V.sel=null;if(d.tab==='base'&&!V.say)V.say=say(rid('volta',4));render();},
   start:function(d){
-    if(d.k==='rapido'){V.m={k:'rapido',stage:'choose',ids:[0],i:0,res:[],coins:0,cur:null,streak:0};render();return;}
+    if(d.k==='rapido'){V.m={k:'rapido',stage:'choose',ids:pickIds('rapido'),i:0,res:[],coins:0,cur:null,streak:0};render();return;}
     startMission(d.k,false);render();
   },
-  timed:function(d){startMission('rapido',d.v==='1');render();},
+  timed:function(d){startMission('rapido',d.v==='1',V.m&&V.m.ids);render();},
   ans:function(d){answerMC(+d.k);render(true);showFb();},
   key:function(d){const M=V.m,C=M.cur,q=QB[M.ids[M.i]];if(C.done||C.typed.length>=q.ans.length)return;C.typed+=d.d;snd('tap');render(true);},
   kdel:function(){const M=V.m,C=M.cur;if(C.done||C.typed.length<=C.pre)return;C.typed=C.typed.slice(0,-1);render(true);},
