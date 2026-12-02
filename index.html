@@ -464,6 +464,8 @@ const FALAS={
  sequencia:'Sequência de acertos! Moeda bônus!',
  fim_ok:'Porta aberta! Você foi demais!',
  fim_tempo:'Sem pressa! Da próxima você vai mais longe.',
+ fim_zero:'A porta não abriu desta vez. Vamos olhar os erros juntas e tentar de novo?',
+ fim_pouco:'A porta abriu só um pouquinho. Revise os erros e tente outra vez, você consegue!',
  nivel:'Nível novo! Olha o que apareceu na sua base!',
  compra:'Que lindo! Ficou com a sua cara!',
  vale:'Vale criado! É só mostrar para a família.',
@@ -1500,7 +1502,7 @@ function viewFim(){
   const M=V.m,ok=M.res.filter(r=>r.ok).length,th=M.th;
   const playing=R.phase==='play'&&!M.bau;
   let h='<div class="stack" style="gap:14px"><div class="card hot" style="text-align:center"><h2 style="margin-bottom:6px">'+(M.timeout?'O tempo acabou':esc(th.nome))+'</h2>'+
-   (M.timeout?'':'<p class="small muted" style="margin-bottom:8px">'+esc(th.fim)+'</p>')+
+   (M.timeout?'':(M.bom===false?'<p class="small muted" style="margin-bottom:8px">Missão não concluída. Tente de novo!</p>':'<p class="small muted" style="margin-bottom:8px">'+esc(th.fim)+'</p>'))+
    '<div class="locks">'+M.ids.map((id,i)=>'<img class="px" src="'+LOCK_URL[(M.res[i]&&M.res[i].ok)?'open':'pend']+'" alt="">').join('')+'</div>'+
    '<p style="margin-top:10px">Você acertou <b>'+ok+'</b> de <b>'+M.ids.length+'</b>.</p>'+
    '<p class="big" style="margin:12px 0">+'+(M.coins-(M.bau?M.bauN:0))+' moedas</p>'+(M.timeout?'<p class="small muted">Sem problema. O tempo acabou, mas o que você acertou valeu moedas.</p>':'')+(M.bom===false?'<p class="small muted">Para ganhar o bônus da missão, acerte pelo menos '+Math.ceil(M.ids.length*CFG.minAcerto)+'. Tente de novo!</p>':'')+'<p class="small muted">Moedas de hoje: '+diaObj().c+' de '+CFG.capDia+'</p></div>'+
@@ -1549,10 +1551,10 @@ function answerMC(k){
 }
 function finishMission(timeout){
   const M=V.m;clearInterval(TM);M.timeout=!!timeout;
-  if(!timeout){const okN=M.res.filter(r=>r&&r.ok).length;M.bom=okN>=Math.ceil(M.ids.length*CFG.minAcerto);if(M.bom)ganhar(CFG.missao);P.missoes++;ST.target=1;snd('door');}
+  if(!timeout){const okN=M.res.filter(r=>r&&r.ok).length;M.bom=okN>=Math.ceil(M.ids.length*CFG.minAcerto);if(M.bom){ganhar(CFG.missao);P.missoes++;ST.target=1;snd('door');}else{ST.target=okN/M.ids.length;snd('bad');}M.nOk=okN;}
   M.novos=syncLevel();
   if(M.novos.length){snd('up');spark(4000);}
-  M.stage='fim';M.say=say(timeout?'fim_tempo':(M.novos.length?'nivel':varId('fim_ok',3)));
+  M.stage='fim';M.say=say(timeout?'fim_tempo':(M.bom===false?(M.nOk===0?'fim_zero':'fim_pouco'):(M.novos.length?'nivel':varId('fim_ok',3))));
   V.say={id:M.say.id,txt:M.say.txt};save();
 }
 
