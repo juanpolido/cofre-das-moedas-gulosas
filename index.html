@@ -587,11 +587,11 @@ const EYEC=['#5b3420','#2f7bff','#1fae6b','#9b5bf0','#e0407c','#f0a020'];
 const SKINS=['#ffe0c4','#f6c8a0','#d9a073','#a86d45','#6f4529'];
 const TOPC=['#ff5d8f','#34e0a1','#4cc9f0','#ffd23f','#8f6bff','#fff7e3','#ff8a3d','#2b2f55','#17171f','#8a1530','#e8dcc0','#1f2a55'];
 const BOTC=['#27478a','#2b2f55','#ff5d8f','#8f6bff','#34e0a1','#fff7e3','#ff8a3d','#17171f','#c9b38a','#8a1530'];
-const HSTY=[{n:'Curto',p:0},{n:'Longo',p:0},{n:'Maria-chiquinha',p:0},{n:'Rabo de cavalo',p:6},{n:'Coque',p:6},{n:'Baixinho',p:0},{n:'Topete',p:0},{n:'Cacheado curto',p:0},{n:'Cabelo espetado',p:30,an:1}];
-const TOPS=[{n:'Camiseta',p:0},{n:'Moletom',p:8},{n:'Marinheiro',p:10},{n:'Jaqueta',p:10},{n:'Vestido',p:12},{n:'Jaqueta de couro',p:14},{n:'Camiseta metal',p:10},{n:'Blazer',p:14},{n:'Kimono de treino',p:60,an:1},{n:'Haori de caçador',p:70,an:1},{n:'Uniforme ninja',p:60,an:1}];
-const BOTS=[{n:'Saia',p:0},{n:'Shorts',p:0},{n:'Calça',p:6},{n:'Saia plissada',p:8},{n:'Calça social',p:8},{n:'Hakama',p:40,an:1},{n:'Calça ninja',p:35,an:1}];
-const SHOES=[{n:'Tênis',p:0},{n:'Bota',p:6},{n:'Sapatilha',p:4},{n:'Coturno',p:10},{n:'Mocassim',p:8}];
-const ACCS=[{id:'nenhum',n:'Nenhum',p:0},{id:'gato',n:'Orelhas de gato',p:8},{id:'oculos',n:'Óculos',p:6},{id:'laco',n:'Laço',p:6},{id:'fone',n:'Fone',p:8},{id:'estrela',n:'Presilha',p:6},{id:'coroa',n:'Coroa',p:12},{id:'bone',n:'Boné',p:8},{id:'choker',n:'Gargantilha',p:6},{id:'perolas',n:'Colar de pérolas',p:10},{id:'tiara',n:'Tiara de veludo',p:8},{id:'escuros',n:'Óculos escuros',p:8},{id:'bandana',n:'Bandana ninja',p:40,an:1},{id:'mascara',n:'Máscara de raposa',p:50,an:1},{id:'faixa',n:'Faixa de lutador',p:30,an:1},{id:'aura',n:'Aura de energia',p:80,an:1}];
+const HSTY=[{n:'Curto',p:0},{n:'Longo',p:0},{n:'Maria-chiquinha',p:0,g:'f'},{n:'Rabo de cavalo',p:6,g:'f'},{n:'Coque',p:6,g:'f'},{n:'Baixinho',p:0,g:'m'},{n:'Topete',p:0,g:'m'},{n:'Cacheado curto',p:0,g:'m'},{n:'Cabelo espetado',p:30,an:1}];
+const TOPS=[{n:'Camiseta',p:0},{n:'Moletom',p:8},{n:'Marinheiro',p:10},{n:'Jaqueta',p:10},{n:'Vestido',p:12,g:'f'},{n:'Jaqueta de couro',p:14},{n:'Camiseta metal',p:10},{n:'Blazer',p:14},{n:'Kimono de treino',p:60,an:1},{n:'Haori de caçador',p:70,an:1},{n:'Uniforme ninja',p:60,an:1}];
+const BOTS=[{n:'Saia',p:0,g:'f'},{n:'Shorts',p:0},{n:'Calça',p:6},{n:'Saia plissada',p:8,g:'f'},{n:'Calça social',p:8},{n:'Hakama',p:40,an:1},{n:'Calça ninja',p:35,an:1}];
+const SHOES=[{n:'Tênis',p:0},{n:'Bota',p:6},{n:'Sapatilha',p:4,g:'f'},{n:'Coturno',p:10},{n:'Mocassim',p:8}];
+const ACCS=[{id:'nenhum',n:'Nenhum',p:0},{id:'gato',n:'Orelhas de gato',p:8},{id:'oculos',n:'Óculos',p:6},{id:'laco',n:'Laço',p:6,g:'f'},{id:'fone',n:'Fone',p:8},{id:'estrela',n:'Presilha',p:6,g:'f'},{id:'coroa',n:'Coroa',p:12},{id:'bone',n:'Boné',p:8},{id:'choker',n:'Gargantilha',p:6,g:'f'},{id:'perolas',n:'Colar de pérolas',p:10,g:'f'},{id:'tiara',n:'Tiara de veludo',p:8,g:'f'},{id:'escuros',n:'Óculos escuros',p:8},{id:'bandana',n:'Bandana ninja',p:40,an:1},{id:'mascara',n:'Máscara de raposa',p:50,an:1},{id:'faixa',n:'Faixa de lutador',p:30,an:1},{id:'aura',n:'Aura de energia',p:80,an:1}];
 const TH=[0,5,12,22,1e9];
 
 /* ================= estado ================= */
@@ -858,7 +858,7 @@ const FDRAW={
     const b=(x,y,z,w,d,h,c1,c2,c3)=>box(tx+x,ty+y,z,w,d,h,c1,c2,c3);
     b(.1,.1,0,1.8,2.8,4,'#c58a46','#a8743a','#8a5a2a');
     b(.2,.2,4,1.6,2.6,1.6,'#fff7e3','#e9dcc0','#d8c9aa');
-    b(.2,1.1,4,1.6,1.7,2.1,'#ff7aa2','#e8648c','#d44f78');
+    (P.av.g==='m'?b(.2,1.1,4,1.6,1.7,2.1,'#5b86e0','#476ec4','#3658a3'):b(.2,1.1,4,1.6,1.7,2.1,'#ff7aa2','#e8648c','#d44f78'));
     b(.3,.3,5.6,1.4,.7,1.1,'#ffffff','#ece6d6','#ddd5c0');
     b(.1,2.7,0,1.8,.2,7,'#c58a46','#a8743a','#8a5a2a');
   },
@@ -948,7 +948,7 @@ const FDRAW={
   }
 };
 function drawFlat(id,tx,ty){
-  if(id==='tapete'){flat(tx+.1,ty+.1,tx+2.9,ty+2.9,'#ff5d8f');flat(tx+.3,ty+.3,tx+2.7,ty+2.7,'#ffb3cc');flat(tx+.8,ty+.8,tx+2.2,ty+2.2,'#fff7e3');flat(tx+1.2,ty+1.2,tx+1.8,ty+1.8,'#ff5d8f');}
+  if(id==='tapete'){const m=P.av.g==='m',c1=m?'#2f6fd6':'#ff5d8f',c2=m?'#9cc3f5':'#ffb3cc';flat(tx+.1,ty+.1,tx+2.9,ty+2.9,c1);flat(tx+.3,ty+.3,tx+2.7,ty+2.7,c2);flat(tx+.8,ty+.8,tx+2.2,ty+2.2,'#fff7e3');flat(tx+1.2,ty+1.2,tx+1.8,ty+1.8,c1);}
   if(id==='tapete2'){flat(tx+.1,ty+.1,tx+2.9,ty+2.9,'#27478a');flat(tx+.3,ty+.3,tx+2.7,ty+2.7,'#4a6fd0');
     [[.9,.9],[2.1,.9],[.9,2.1],[2.1,2.1],[1.5,1.5]].forEach(c=>{const p=P3(tx+c[0],ty+c[1],0);rect(p[0]-1,p[1]-2,3,1,'#ffd23f');rect(p[0],p[1]-3,1,3,'#ffd23f');});}
 }
@@ -1252,7 +1252,9 @@ function logoHTML(){
    '<span class="t2">COFRE DAS</span><span class="t3">MOEDAS<br>GULOSAS</span></div>';
 }
 
-const APP_VER='1.4.0',IG_URL='https://www.instagram.com/jp.digitaal/';
+const APP_VER='1.4.2',IG_URL='https://www.instagram.com/jp.digitaal/';
+function sp(){return P.av.g==='m'?'Seu personagem':'Sua personagem';}
+function fixAvName(){if(FI.avatar)FI.avatar.nome=P.av.g==='m'?'Meu personagem':'Minha personagem';if(FI.tapete)FI.tapete.nome=P.av.g==='m'?'Tapete azul':'Tapete rosa';}
 function hasSave(){return !!(P.intro||P.corretas>0||P.moedas>0);}
 function viewSplash(){
   const sv=hasSave();
@@ -1340,7 +1342,7 @@ function viewLoja(){
   if(V.sub==='anime')return viewAnime();
   const fl=(V.flash&&Date.now()<V.flash.until)?V.flash.txt:'';
   const roomHTML='<div class="roomwrap pb-flat"><canvas class="room" width="120" height="100" role="img" aria-label="Prévia da base"></canvas></div>';
-  const avHTML='<div class="avbox pb-flat"><canvas class="avprev" width="16" height="32" role="img" aria-label="Sua personagem"></canvas></div>';
+  const avHTML='<div class="avbox pb-flat"><canvas class="avprev" width="16" height="32" role="img" aria-label="'+sp()+'"></canvas></div>';
   let h='<div class="stack" style="padding-top:0"><div class="sticky-room"><div class="deco">'+(V.sub==='decorar'?roomHTML+dpadHTML():avHTML+roomHTML)+'</div>'+
    '<div id="flash" class="flash'+(fl?' on':'')+'" role="status">'+esc(fl)+'</div></div>'+
    '<div class="seg"><button class="btn pb" data-act="sub" data-s="decorar" aria-pressed="'+(V.sub==='decorar')+'">Decorar</button><button class="btn pb" data-act="sub" data-s="visual" aria-pressed="'+(V.sub==='visual')+'">Meu visual</button><button class="btn pb" data-act="sub" data-s="anime" aria-pressed="'+(V.sub==='anime')+'">Anime</button></div>';
@@ -1360,6 +1362,7 @@ function swatchRow(arr,cur,kind){
 let ANIME_MODE=false;
 function optGrid(list,key,cur,crop,own,kind){
   return '<div class="grid">'+list.map((o,i)=>{
+    if(o.g&&o.g!==(P.av.g==='m'?'m':'f'))return '';
     if(ANIME_MODE&&!o.an)return '';
     if(!ANIME_MODE&&o.an)return '';
     const id=o.id||i,A=Object.assign({},P.av);
@@ -1386,7 +1389,7 @@ function viewAnime(){
   ANIME_MODE=true;
   const fl=(V.flash&&Date.now()<V.flash.until)?V.flash.txt:'';
   const g=P.av.g==='m'?'m':'f';
-  let h='<div class="stack" style="padding-top:0"><div class="sticky-room"><div class="deco"><div class="avbox pb-flat"><canvas class="avprev" width="16" height="32" role="img" aria-label="Sua personagem"></canvas></div></div><div id="flash" class="flash'+(fl?' on':'')+'" role="status">'+esc(fl)+'</div></div>'+
+  let h='<div class="stack" style="padding-top:0"><div class="sticky-room"><div class="deco"><div class="avbox pb-flat"><canvas class="avprev" width="16" height="32" role="img" aria-label="'+sp()+'"></canvas></div></div><div id="flash" class="flash'+(fl?' on':'')+'" role="status">'+esc(fl)+'</div></div>'+
    '<div class="seg"><button class="btn pb" data-act="sub" data-s="decorar" aria-pressed="false">Decorar</button><button class="btn pb" data-act="sub" data-s="visual" aria-pressed="false">Meu visual</button><button class="btn pb" data-act="sub" data-s="anime" aria-pressed="true">Anime</button></div>'+
    '<p class="small muted">Visuais originais inspirados em animes de ação. Cada peça custa mais do que as da loja comum: junte moedas!</p>'+
    '<h3>Roupas</h3>'+optGrid(TOPS,'top',P.av.top,'body',0,'top')+'<h3>Cor da roupa</h3>'+swatchRow(TOPC,P.av.topC,'topC')+
@@ -1590,7 +1593,7 @@ function modalIntro(i,quiet){
   if(last){
     const g=P.av.g==='m'?'m':'f';
     h+='<label for="nome0" class="small muted">Seu nome (pode pular)</label><input id="nome0" type="text" maxlength="14" autocomplete="off" data-input="nome0" value="'+esc(P.nome)+'">'+
-     '<p class="small muted">Sua personagem é:</p><div class="intro-row"><button class="btn sm pb-flat" data-act="gen" data-g="f" aria-pressed="'+(g==='f')+'">Menina</button><button class="btn sm pb-flat" data-act="gen" data-g="m" aria-pressed="'+(g==='m')+'">Menino</button></div>'+
+     '<p class="small muted">'+sp()+' é:</p><div class="intro-row"><button class="btn sm pb-flat" data-act="gen" data-g="f" aria-pressed="'+(g==='f')+'">Menina</button><button class="btn sm pb-flat" data-act="gen" data-g="m" aria-pressed="'+(g==='m')+'">Menino</button></div>'+
      '<button class="btn gold pb" data-act="introok">'+(g==='m'?'Criar meu personagem':'Criar minha personagem')+'</button>';
   }else{
     h+='<div class="intro-row"><button class="btn pb-flat" data-act="introagain">Ouvir de novo</button><button class="btn gold pb" data-act="introgo">Próximo</button></div>'+
@@ -1615,6 +1618,7 @@ function drawAvPreview(){
 setInterval(()=>{frame++;if(!P.reduz||Date.now()<sparkUntil||V.sel)drawAll();},230);
 
 function render(keepScroll){
+  fixAvName();
   const inM=!!V.m&&V.m.stage!=='fim';
   document.body.classList.toggle('reduz',!!P.reduz);
   let body,bar=true;
@@ -1678,7 +1682,7 @@ const ACT={
   novo2:function(){P=padrao();save();V.m=null;V.sel=null;V.tab='base';V.splash=false;modal('');render();modalIntro(0);},
   instalar:function(){
     modal('<h2>Jogue como um app</h2><p>Instale o jogo no seu celular. Ele abre pelo ícone na tela inicial, em tela cheia, e funciona sem internet.</p>'+installBox()+
-     '<p class="small"><b>Android (Chrome):</b> toque nos três pontinhos e em <b>Instalar app</b>.</p><p class="small"><b>iPhone (Safari):</b> toque em Compartilhar e em <b>Adicionar à Tela de Início</b>. No iPhone tem que ser pelo Safari.</p><button class="btn gold pb" data-act="close">Entendi</button>');
+     (isIOS()?'<p class="small"><b>Android (Chrome):</b> toque nos três pontinhos e em <b>Instalar app</b>.</p>':'<p class="small"><b>iPhone (Safari):</b> toque em Compartilhar e em <b>Adicionar à Tela de Início</b>. No iPhone tem que ser pelo Safari.</p>')+'<button class="btn gold pb" data-act="close">Entendi</button>');
   },
   sobre:function(){
     modal('<div class="about stack" style="padding:0;gap:12px"><h2>Sobre o jogo</h2>'+
