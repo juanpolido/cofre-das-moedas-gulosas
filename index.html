@@ -328,6 +328,10 @@ canvas.avprev{height:min(22svh,160px);width:auto;aspect-ratio:1/2}
 canvas.stage{width:min(100%,calc(15svh * 2.727));min-width:220px}
 @media (max-height:700px){canvas.stage{width:min(100%,calc(13svh * 2.727))}}
 @media (min-width:700px){.roomwrap canvas.stage{height:min(18svh,170px);width:auto}}
+canvas.stage.tall{width:min(100%,calc(20svh * 1.875))}
+@media (max-height:700px){canvas.stage.tall{width:min(100%,calc(17svh * 1.875))}}
+@media (min-width:700px){.roomwrap canvas.stage.tall{height:min(26svh,240px);width:auto}}
+.modo{display:flex;gap:8px}.modo .btn{flex:1}.modo .btn.on{outline:3px solid var(--gold)}
 .ttxt{text-align:center;font-size:12px;color:var(--muted);margin:2px 0 0}
 .simbar{padding:8px 4px}.bar2{height:12px;background:#0d1b3a;border:2px solid #07101f;position:relative;flex:1}.bar2 i{display:block;height:100%;background:var(--mint);transition:width .3s}
 .simbar span{display:block;text-align:center;font-size:12px;margin-top:4px;color:var(--muted)}
@@ -1220,6 +1224,7 @@ function syncLevel(){
 }
 
 /* ================= palco da missão ================= */
+function cenaDe(k,th){return (P.modo==='cenario'&&k!=='sim')?th.id:'trilha';}
 const ST={anim:'idle',t0:0,open:0,target:0,coins:[],chew:0,oops:0,scene:'trilha',n:5,marks:[],pp:0};
 const R={phase:'idle',t0:0};
 function stageEvent(kind,okCount,total){
@@ -1405,7 +1410,7 @@ function logoHTML(){
    '<span class="t2">COFRE DAS</span><span class="t3">MOEDAS<br>GULOSAS</span></div>';
 }
 
-const APP_VER='1.6.1',IG_URL='https://www.instagram.com/jp.digitaal/';
+const APP_VER='1.7.0',IG_URL='https://www.instagram.com/jp.digitaal/';
 function sp(){return P.av.g==='m'?'Seu personagem':'Sua personagem';}
 function fixAvName(){if(FI.avatar)FI.avatar.nome=P.av.g==='m'?'Meu personagem':'Minha personagem';if(FI.tapete)FI.tapete.nome=P.av.g==='m'?'Tapete azul':'Tapete rosa';}
 function hasSave(){return !!(P.intro||P.corretas>0||P.moedas>0);}
@@ -1456,6 +1461,7 @@ function viewMissoes(){
   };
   let h='<div class="stack" style="gap:14px"><div><h2>Trilha do conhecimento</h2><p class="small muted">'+domAll+' de '+QS.length+' perguntas dominadas · Moedas de hoje: '+diaObj().c+' de '+CFG.capDia+'</p></div>';
   if(resumeOk()){const r=P.resume;h+='<section class="card hot"><h3 style="margin-bottom:4px">Missão em andamento</h3><p class="small">'+esc(MISSOES[r.k].titulo)+' · pergunta '+(r.res.length+1)+' de '+r.ids.length+'</p><div class="brow"><button class="btn gold pb sm" data-act="continuar">Continuar</button><button class="btn pb sm" data-act="descartar">Descartar</button></div></section>';}
+  h+='<section class="card"><h3 style="margin-bottom:6px">Como você quer jogar?</h3><div class="modo"><button class="btn pb sm '+(P.modo==='cenario'?'':'on gold')+'" data-act="modo" data-v="trilha" aria-pressed="'+(P.modo!=='cenario')+'">Trilha</button><button class="btn pb sm '+(P.modo==='cenario'?'on gold':'')+'" data-act="modo" data-v="cenario" aria-pressed="'+(P.modo==='cenario')+'">Desafio com cenário</button></div><p class="small muted" style="margin-top:6px">'+(P.modo==='cenario'?'Cada missão tem um cenário: porta, ponte, laboratório, mapa. Cada acerto avança a cena.':'A Senhorita Moedas caminha pela trilha até o baú do tesouro.')+'</p></section>';
   h+='<section class="card"><h3 style="margin-bottom:4px">Simulado do vestibulinho</h3><p class="small muted">20 perguntas misturadas, com nota por matéria no fim.</p>'+simHist()+'<button class="btn mint pb sm" data-act="start" data-k="sim" style="margin-top:8px">Fazer simulado</button></section>';
   h+='<section class="tmap pb" aria-label="Trilha da semana"><div class="tmh"><span>Trilha da semana</span><b>'+feitas+' de 4 paradas</b></div><ol class="tl">'+
    '<li class="st"><span class="nd cur"><img class="px" src="'+thumb(P.av,'head')+'" alt=""></span><div><b>Você está aqui</b><small>Conclua as 4 paradas para abrir o baú da semana. A trilha recomeça toda segunda-feira.</small></div></li>'+
@@ -1588,7 +1594,7 @@ function startMission(k,timed,pre){
   const th=themeOf(k);
   P.sess++;
   const tmax=k==='sim'?1800:(k==='rapido'?75:ids.length*45);
-  stageEvent('reset');ST.scene='trilha';ST.n=ids.length;R.phase='idle';
+  stageEvent('reset');ST.scene=cenaDe(k,th);ST.n=ids.length;R.phase='idle';
   V.m={k:k,th:th,ids:ids,i:0,res:[],coins:0,stage:'q',timed:!!timed,tleft:tmax,tmax:tmax,paused:false,cur:null,streak:0,say:say(k==='sim'?'missao_sim':varId(MISSOES[k].fala,2)),bau:false,msg:''};
   newQ();
 }
@@ -1703,8 +1709,8 @@ function viewMission(){
    '<div class="coins pb-flat" aria-label="'+P.moedas+' moedas"><img class="px" src="'+COIN_URL+'" alt=""><span>'+P.moedas+'</span></div>'+
    '<button class="btn sm pb-flat" data-act="pause">Pausar</button></div>'+
    (M.timed?'<div class="bar timer pb-flat"><i id="tbar" style="width:'+Math.max(0,M.tleft/(M.tmax||75)*100)+'%"></i></div><p class="ttxt" id="ttxt">'+fmtT(M.tleft)+'</p>':'')+
-   '<div class="roomwrap pb-flat"><canvas class="stage" width="120" height="44" role="img" aria-label="Trilha do tesouro"></canvas></div>'+
-   '<p class="obj">'+esc(M.k==='sim'?th.obj:'Siga a trilha até o baú do tesouro!')+'</p>'+
+   '<div class="roomwrap pb-flat"><canvas class="stage'+(ST.scene==='trilha'?'':' tall')+'" width="120" height="'+(ST.scene==='trilha'?44:64)+'" role="img" aria-label="'+(ST.scene==='trilha'?'Trilha do tesouro':esc(th.nome))+'"></canvas></div>'+
+   '<p class="obj">'+esc((M.k==='sim'||ST.scene!=='trilha')?th.obj:'Siga a trilha até o baú do tesouro!')+'</p>'+
    (M.k==='sim'?simBar(M):trailStrip(M,false))+'<div class="lrow" style="justify-content:center"><div class="streak" aria-label="Sequência de acertos"><span>Sequência</span> '+[0,1,2].map(i=>'<i class="'+(i<(M.streak%3)?'on':'')+'"></i>').join('')+'</div></div></div>'+
    '<div class="stack" style="gap:14px;padding-top:14px">'+
    '<div class="card qcard pb"><p class="small muted" style="margin-bottom:8px">Pergunta '+(M.i+1)+' de '+M.ids.length+' · '+q.tema+(q.src?' · '+q.src:'')+'</p>'+(q.ctx?'<details class="ctx" open><summary>Sobre o texto</summary><p>'+esc(q.ctx)+'</p><a href="'+q.url+'" target="_blank" rel="noopener">Abrir o caderno oficial ('+q.qn+')</a></details>':'')+'<p class="qtxt">'+esc(q.q)+'</p>'+qBody(q,C);
@@ -1759,7 +1765,7 @@ function resolve(ok){
     if(M.k==='rev'&&wasRev)setTimeout(()=>ganhar(CFG.revisao),500);
     if(M.k!=='sim'&&M.streak===3&&!M.seqPago){M.seqPago=1;setTimeout(()=>ganhar(CFG.sequencia),900);}
     if(M.k!=='sim'&&!M.surp&&Math.random()<CFG.surpresa){M.surp=1;setTimeout(()=>{ganhar(1);toast('Surpresa! A Senhorita Moedas achou 1 moeda extra!');},1400);}
-    const okN=M.res.filter(r=>r.ok).length;M.msg=M.k==='sim'?M.th.ok.replace('{n}',okN).replace('{t}',M.ids.length):('Moeda no baú! '+okN+' de '+M.ids.length+' paradas.');
+    const okN=M.res.filter(r=>r.ok).length;M.msg=(M.k==='sim'||ST.scene!=='trilha')?M.th.ok.replace('{n}',okN).replace('{t}',M.ids.length):('Moeda no baú! '+okN+' de '+M.ids.length+' paradas.');
     snd('ok');vibra(30);M.say=say(M.streak%3===0?varId('sequencia',2):rid('acerto',8));
     stageEvent('ok',M.res.filter(r=>r.ok).length,M.ids.length);
   }else{
@@ -1802,7 +1808,7 @@ function resumeOk(){const r=P.resume;return !!(r&&r.ids&&r.ids.length&&r.res&&r.
 function resumeMission(){
   if(!resumeOk())return false;
   const r=P.resume,th=themeOf(r.k);
-  stageEvent('reset');ST.scene='trilha';ST.n=r.ids.length;R.phase='idle';
+  stageEvent('reset');ST.scene=cenaDe(r.k,th);ST.n=r.ids.length;R.phase='idle';
   ST.marks=r.res.map(x=>x&&x.ok?'ok':'no');ST.pp=ST.marks.length/ST.n;ST.target=ST.marks.filter(x=>x==='ok').length/ST.n;
   V.m={k:r.k,th:th,ids:r.ids,i:r.res.length,res:r.res.slice(),coins:r.coins||0,stage:'q',timed:!!r.timed,tleft:r.tleft,tmax:r.tmax||75,paused:false,cur:null,streak:r.streak||0,say:{id:'retoma',txt:'Vamos continuar de onde você parou!'},bau:false,msg:'',seqPago:r.seqPago,surp:r.surp};
   newQ();
@@ -2056,6 +2062,7 @@ const ACT={
     M.say=say('dica_1');snd('tap');render(true);
   },
   listen:function(){lerPergunta();},
+  modo:function(d){P.modo=d.v==='cenario'?'cenario':'trilha';save();render();},
   pause:function(){V.m.paused=true;say('pausa');modal('<h2>Pausa</h2><p>Respire fundo. Seu progresso está salvo e a missão espera por você.</p><button class="btn gold pb" data-act="resume">Voltar para a missão</button><button class="btn pb" data-act="exit2">Sair da missão</button>');},
   resume:function(){V.m.paused=false;modal('');},
   exit:function(){clearInterval(TM);V.m=null;V.tab='missoes';render();},
