@@ -524,11 +524,11 @@ const EYEC=['#5b3420','#2f7bff','#1fae6b','#9b5bf0','#e0407c','#f0a020'];
 const SKINS=['#ffe0c4','#f6c8a0','#d9a073','#a86d45','#6f4529'];
 const TOPC=['#ff5d8f','#34e0a1','#4cc9f0','#ffd23f','#8f6bff','#fff7e3','#ff8a3d','#2b2f55','#17171f','#8a1530','#e8dcc0','#1f2a55'];
 const BOTC=['#27478a','#2b2f55','#ff5d8f','#8f6bff','#34e0a1','#fff7e3','#ff8a3d','#17171f','#c9b38a','#8a1530'];
-const HSTY=[{n:'Curto',p:0},{n:'Longo',p:0},{n:'Maria-chiquinha',p:0},{n:'Rabo de cavalo',p:6},{n:'Coque',p:6},{n:'Baixinho',p:0},{n:'Topete',p:0},{n:'Cacheado curto',p:0}];
-const TOPS=[{n:'Camiseta',p:0},{n:'Moletom',p:8},{n:'Marinheiro',p:10},{n:'Jaqueta',p:10},{n:'Vestido',p:12},{n:'Jaqueta de couro',p:14},{n:'Camiseta metal',p:10},{n:'Blazer',p:14}];
-const BOTS=[{n:'Saia',p:0},{n:'Shorts',p:0},{n:'Calça',p:6},{n:'Saia plissada',p:8},{n:'Calça social',p:8}];
+const HSTY=[{n:'Curto',p:0},{n:'Longo',p:0},{n:'Maria-chiquinha',p:0},{n:'Rabo de cavalo',p:6},{n:'Coque',p:6},{n:'Baixinho',p:0},{n:'Topete',p:0},{n:'Cacheado curto',p:0},{n:'Cabelo espetado',p:30,an:1}];
+const TOPS=[{n:'Camiseta',p:0},{n:'Moletom',p:8},{n:'Marinheiro',p:10},{n:'Jaqueta',p:10},{n:'Vestido',p:12},{n:'Jaqueta de couro',p:14},{n:'Camiseta metal',p:10},{n:'Blazer',p:14},{n:'Kimono de treino',p:60,an:1},{n:'Haori de caçador',p:70,an:1},{n:'Uniforme ninja',p:60,an:1}];
+const BOTS=[{n:'Saia',p:0},{n:'Shorts',p:0},{n:'Calça',p:6},{n:'Saia plissada',p:8},{n:'Calça social',p:8},{n:'Hakama',p:40,an:1},{n:'Calça ninja',p:35,an:1}];
 const SHOES=[{n:'Tênis',p:0},{n:'Bota',p:6},{n:'Sapatilha',p:4},{n:'Coturno',p:10},{n:'Mocassim',p:8}];
-const ACCS=[{id:'nenhum',n:'Nenhum',p:0},{id:'gato',n:'Orelhas de gato',p:8},{id:'oculos',n:'Óculos',p:6},{id:'laco',n:'Laço',p:6},{id:'fone',n:'Fone',p:8},{id:'estrela',n:'Presilha',p:6},{id:'coroa',n:'Coroa',p:12},{id:'bone',n:'Boné',p:8},{id:'choker',n:'Gargantilha',p:6},{id:'perolas',n:'Colar de pérolas',p:10},{id:'tiara',n:'Tiara de veludo',p:8},{id:'escuros',n:'Óculos escuros',p:8}];
+const ACCS=[{id:'nenhum',n:'Nenhum',p:0},{id:'gato',n:'Orelhas de gato',p:8},{id:'oculos',n:'Óculos',p:6},{id:'laco',n:'Laço',p:6},{id:'fone',n:'Fone',p:8},{id:'estrela',n:'Presilha',p:6},{id:'coroa',n:'Coroa',p:12},{id:'bone',n:'Boné',p:8},{id:'choker',n:'Gargantilha',p:6},{id:'perolas',n:'Colar de pérolas',p:10},{id:'tiara',n:'Tiara de veludo',p:8},{id:'escuros',n:'Óculos escuros',p:8},{id:'bandana',n:'Bandana ninja',p:40,an:1},{id:'mascara',n:'Máscara de raposa',p:50,an:1},{id:'faixa',n:'Faixa de lutador',p:30,an:1},{id:'aura',n:'Aura de energia',p:80,an:1}];
 const TH=[0,5,12,22,1e9];
 
 /* ================= estado ================= */
@@ -538,13 +538,14 @@ function padrao(){return{
   owned:{cama:1,tapete:1,'w:ceu':1,'f:madeira':1,'p:listras':1,'p:liso':1,hs0:1,hs1:1,hs2:1,top0:1,bot0:1,bot1:1,shoe0:1,'a:nenhum':1},
   pos:{cama:{x:0,y:3},tapete:{x:2,y:2},avatar:{x:3,y:3},cofrinho:{x:5,y:3}},
   wall:'ceu',pat:'listras',floor:'madeira',q:{},vales:[],
-  rewards:[{id:'r1',nome:'Doce pequeno',custo:30},{id:'r2',nome:'Salgadinho',custo:50},{id:'r3',nome:'Escolher um filme ou anime',custo:70},{id:'r4',nome:'Recompensa especial combinada',custo:100}]
+  rv2:1,serial:0,ganhas:0,
+  rewards:[{id:'r1',nome:'Doce pequeno',custo:60},{id:'r2',nome:'Salgadinho',custo:100},{id:'r3',nome:'Escolher um filme ou anime',custo:160},{id:'r4',nome:'Lanche ou sorvete',custo:220},{id:'r5',nome:'Recompensa especial combinada',custo:350}]
 };}
 function load(){
   const d=padrao();
   try{
     const s=JSON.parse(localStorage.getItem(SAVE)||'null');
-    if(s){for(const k in s){if(k==='av')d.av=Object.assign(d.av,s.av);else d[k]=s[k];}}
+    if(s){for(const k in s){if(k==='av')d.av=Object.assign(d.av,s.av);else d[k]=s[k];}if(!s.rv2){d.rewards=padrao().rewards;d.rv2=1;}}
     else{const o=JSON.parse(localStorage.getItem('cofre-moedas-gulosas-v1')||'null');if(o){d.moedas=o.moedas||0;d.corretas=o.corretas||0;d.nome=o.nome||'';d.q=o.q||{};d.vales=o.vales||[];if(o.rewards)d.rewards=o.rewards;d.intro=o.intro?1:0;}}
   }catch(e){}
   return d;
@@ -643,10 +644,11 @@ function avMap(A,pose){
   if(hs===3){r(13,4,2,11,hair);s(14,15,hD);}
   if(hs===4){r(2,5,12,6,hair);}
   if(hs===7){r(2,5,12,3,hair);s(2,7,hD);s(13,7,hD);}
+  if(hs===8){r(2,5,12,3,hair);}
   /* pernas */
   const dress=tp===4;
   const legTop=(dress||bt===0||bt===3)?24:(bt===1?22:20);
-  if((bt===2||bt===4)&&!dress){r(5,20,3,6,botC);r(8,20,3,6,botC);r(7,22,1,4,botD);if(bt===4){r(5,20,6,1,'#5a3b1f');s(8,20,'#ffd23f');s(6,23,botD);s(9,23,botD);s(6,24,botD);s(9,24,botD);}}
+  if((bt===2||bt===4||bt===6)&&!dress){r(5,20,3,6,botC);r(8,20,3,6,botC);r(7,22,1,4,botD);if(bt===6){r(5,24,3,1,'#f4f4ff');r(8,24,3,1,'#f4f4ff');r(5,20,6,1,botD);}if(bt===4){r(5,20,6,1,'#5a3b1f');s(8,20,'#ffd23f');s(6,23,botD);s(9,23,botD);s(6,24,botD);s(9,24,botD);}}
   else{r(6,legTop,2,3,skin);r(8,legTop,2,3,skin);if(legTop<24){r(6,legTop,2,24-legTop,skin);r(8,legTop,2,24-legTop,skin);}s(7,legTop+1,skinD);}
   /* sapatos */
   if(sh===0){r(5,25,3,2,'#f4f4ff');r(8,25,3,2,'#f4f4ff');r(5,26,3,1,'#b7c3ff');r(8,26,3,1,'#b7c3ff');}
@@ -658,6 +660,7 @@ function avMap(A,pose){
   if(!dress){
     if(bt===0){r(5,20,6,1,botC);r(4,21,8,1,botC);r(3,22,10,2,botC);r(3,23,10,1,botD);}
     if(bt===1){r(5,20,6,2,botC);r(5,21,6,1,botD);}
+    if(bt===5){r(4,20,8,5,botC);r(7,21,2,4,botD);r(4,20,8,1,'#8a1530');r(4,24,8,1,botD);}
     if(bt===3){r(5,20,6,1,botC);r(4,21,8,1,botC);r(3,22,10,2,botC);for(let x=4;x<=11;x+=2){s(x,22,botD);s(x,23,botD);}r(3,23,10,1,'#8a1530');}
   }
   /* tronco e mangas */
@@ -670,8 +673,11 @@ function avMap(A,pose){
   if(tp===5){r(5,14,6,6,'#1d1d26');r(7,14,2,6,topC);s(6,14,'#4a4a5e');s(9,14,'#4a4a5e');s(5,15,'#4a4a5e');s(10,15,'#4a4a5e');s(5,17,'#34344a');s(10,17,'#34344a');s(6,18,'#c9c9d6');s(9,18,'#c9c9d6');r(5,19,6,1,'#0f0f16');}
   if(tp===6){const e=shade(topC,.25);r(5,14,6,6,'#17171f');r(5,14,6,1,'#2b2b3a');r(6,15,4,1,e);r(6,16,1,1,e);r(9,16,1,1,e);r(6,17,4,1,e);s(7,18,e);s(9,18,e);s(7,16,'#07101f');s(8,16,'#07101f');r(5,19,6,1,'#0f0f16');}
   if(tp===7){r(5,14,6,6,topC);r(7,14,2,3,'#f4f4ff');s(7,17,'#f4f4ff');s(6,14,topD);s(9,14,topD);s(6,15,topD);s(9,15,topD);s(8,18,'#ffd23f');s(8,16,'#c4476b');r(5,19,6,1,topD);}
+  if(tp===8){r(5,14,6,6,'#f4f4ff');s(6,14,'#d9def5');s(9,14,'#d9def5');s(7,15,'#d9def5');s(8,15,'#d9def5');s(7,14,skin);s(8,14,skin);r(5,18,6,1,topC);s(8,19,topC);s(7,19,topD);}
+  if(tp===9){r(5,14,6,6,'#17171f');r(5,15,6,1,topC);r(5,18,6,1,topC);for(let x=6;x<11;x+=2)s(x,16,topC);r(4,19,8,1,'#17171f');s(7,14,'#f4f4ff');s(8,14,'#f4f4ff');}
+  if(tp===10){r(5,14,6,6,'#26304f');r(5,14,2,6,topC);r(9,14,2,6,topC);r(6,14,4,1,'#8f9bc4');s(6,18,topD);s(9,18,topD);r(5,19,6,1,'#151b30');}
   /* braços */
-  const LS={1:topC,3:topC,5:'#1d1d26',7:topC}[tp],SC=tp===6?'#17171f':topC;
+  const LS={1:topC,3:topC,5:'#1d1d26',7:topC,8:'#f4f4ff',9:'#17171f',10:'#26304f'}[tp],SC=tp===6?'#17171f':topC;
   const sleeve=(x,y,len)=>{for(let i=0;i<len;i++)s(x,y+i,LS?LS:(tp===2?'#f4f4ff':(i<2?SC:skin)));};
   if(happy){
     [[4,14],[3,13],[2,12],[2,11],[2,10]].forEach((p,i)=>{s(p[0],p[1],i<1?(LS||skin):skin);s(15-p[0],p[1],i<1?(LS||skin):skin);});
@@ -699,7 +705,7 @@ function avMap(A,pose){
   /* cabelo da frente */
   r(4,1,8,1,hair);r(3,2,10,2,hair);r(3,4,10,1,hair);
   r(3,5,4,1,hD);r(9,5,4,1,hD);r(5,2,3,1,hH);
-  const L={0:4,1:8,2:4,3:3,4:3,5:1,6:1,7:2}[hs];
+  const L={0:4,1:8,2:4,3:3,4:3,5:1,6:1,7:2,8:2}[hs];
   for(let i=0;i<L;i++){s(3,6+i,hair);s(12,6+i,hair);}
   if(hs===1){s(3,6+L,hD);s(12,6+L,hD);}
   if(hs===4){r(6,-2,4,3,hair);s(7,-2,hH);s(8,-1,hD);}
@@ -707,6 +713,7 @@ function avMap(A,pose){
   if(hs===3){r(12,4,2,1,'#ff5d8f');}
   if(hs===5){r(3,4,10,1,hair);r(3,5,10,1,skin);s(3,5,hD);s(12,5,hD);}
   if(hs===6){r(5,0,6,1,hair);r(6,-1,4,1,hair);s(7,-1,hH);s(6,0,hH);r(3,5,10,1,skin);s(3,5,hD);s(12,5,hD);}
+  if(hs===8){r(3,5,10,1,hair);[3,5,7,9,11].forEach(x=>{s(x,0,hair);s(x,-1,hair);});[4,6,8,10].forEach(x=>s(x,0,hair));s(7,-2,hair);s(4,-2,hair);s(10,-2,hair);s(5,1,hH);s(9,1,hH);[4,6,9,11].forEach(x=>s(x,5,hD));}
   if(hs===7){[4,6,8,10].forEach(x=>s(x,0,hair));[3,5,7,9,11].forEach(x=>s(x,3,hD));s(4,1,hH);s(8,1,hH);r(3,5,10,1,hair);[4,6,9,11].forEach(x=>s(x,5,hD));}
   /* acessórios */
   const a=A.acc;
@@ -724,6 +731,10 @@ function avMap(A,pose){
   if(a==='perolas'){[[5,13],[6,14],[7,15],[8,15],[9,14],[10,13]].forEach(q=>s(q[0],q[1],'#fdf6e3'));s(7,15,'#e8dcc0');}
   if(a==='tiara'){r(3,2,10,1,'#1f2a55');s(7,2,'#ffd23f');s(3,3,'#1f2a55');s(12,3,'#1f2a55');}
   if(a==='escuros'){r(4,8,8,2,'#0d0d14');s(5,8,'#4a4a6a');s(9,8,'#4a4a6a');s(3,8,'#0d0d14');s(12,8,'#0d0d14');}
+  if(a==='bandana'){r(3,3,10,2,'#2b3b7a');r(6,3,4,2,'#c9d2e6');s(7,3,'#8f9bc4');s(8,4,'#8f9bc4');s(2,3,'#2b3b7a');s(2,4,'#2b3b7a');s(1,5,'#2b3b7a');s(13,3,'#2b3b7a');}
+  if(a==='mascara'){r(9,0,5,5,'#f4f4ff');s(9,-1,'#f4f4ff');s(13,-1,'#f4f4ff');s(10,-1,'#f4f4ff');s(10,1,'#e03a3a');s(12,1,'#e03a3a');s(11,2,'#e03a3a');s(11,3,'#e03a3a');s(10,2,'#07101f');s(12,2,'#07101f');s(11,4,'#e03a3a');}
+  if(a==='faixa'){r(3,3,10,1,'#e8433c');s(13,3,'#e8433c');s(14,4,'#e8433c');s(14,5,'#e8433c');s(13,5,'#b52a24');s(2,3,'#e8433c');}
+  if(a==='aura'){for(let y=6;y<=26;y++){const c=y%3===0?'#fff3a8':'#ffd23f';if(y%2===0){s(0,y,c);s(15,y,c);}else{s(1,y,c);s(14,y,c);}}[4,7,10].forEach(x=>s(x,-3,'#ffd23f'));[5,8,11].forEach(x=>s(x,-2,'#fff3a8'));}
   return m;
 }
 function drawAvatar(ctx,x0,y0,A,pose){
@@ -1145,7 +1156,7 @@ function toast(msg){
   const t=document.createElement('div');t.className='toast pb-flat';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
 }
 function spark(ms){sparkUntil=Date.now()+(ms||2200);}
-function ganhar(n){P.moedas+=n;if(V.m)V.m.coins+=n;pop('+'+n);snd('coin');}
+function ganhar(n){P.moedas+=n;P.ganhas=(P.ganhas||0)+n;if(V.m)V.m.coins+=n;pop('+'+n);snd('coin');}
 function vibra(ms){try{if(navigator.vibrate&&!P.reduz)navigator.vibrate(ms);}catch(e){}}
 
 /* ================= telas ================= */
@@ -1153,11 +1164,11 @@ const app=document.getElementById('app'),modalEl=document.getElementById('modal'
 function mascotCanvas(){return '<canvas class="mascot-cv" width="16" height="15" aria-hidden="true"></canvas>';}
 function topo(){
   return '<header class="top"><div class="mini-logo"><img class="px" src="'+CHEST_URL+'" alt=""><span>COFRE DAS<br>MOEDAS GULOSAS</span></div>'+
-   '<div class="coins pb-flat" aria-label="'+P.moedas+' moedas gulosas"><img class="px" src="'+COIN_URL+'" alt=""><span>'+P.moedas+'</span></div>'+
+   '<div class="coins pb-flat" data-act="moedas" aria-label="'+P.moedas+' moedas gulosas"><img class="px" src="'+COIN_URL+'" alt=""><span>'+P.moedas+'</span></div>'+
    '<button class="icon-btn pb-flat" data-act="settings" aria-label="Opções">Menu</button></header>';
 }
 function tabs(){
-  const T=[['base','Base'],['missoes','Missões'],['loja','Loja'],['cofre','Cofre']];
+  const T=[['base','Base'],['missoes','Missões'],['loja','Loja'],['anime','Anime']];
   return '<nav class="tabs" aria-label="Seções"><div>'+T.map(t=>'<button class="tab pb-flat" data-act="go" data-tab="'+t[0]+'"'+(V.tab===t[0]?' aria-current="page"':'')+'>'+t[1]+'</button>').join('')+'</div></nav>';
 }
 function guide(txt){
@@ -1169,13 +1180,14 @@ function logoHTML(){
    '<span class="t2">COFRE DAS</span><span class="t3">MOEDAS<br>GULOSAS</span></div>';
 }
 
-const APP_VER='1.1.0',IG_URL='https://www.instagram.com/jp.digitaal/';
+const APP_VER='1.2.0',IG_URL='https://www.instagram.com/jp.digitaal/';
 function hasSave(){return !!(P.intro||P.corretas>0||P.moedas>0);}
 function viewSplash(){
   const sv=hasSave();
   return '<div class="menu">'+logoHTML()+
    '<button class="btn '+(sv?'':'gold ')+'pb" data-act="novo">Novo jogo</button>'+
    '<button class="btn '+(sv?'gold ':'')+'has-sub pb" data-act="jogar"'+(sv?'':' disabled')+'>Continuar'+(sv?(P.nome?'<small>'+esc(P.nome)+' · '+P.moedas+' moedas</small>':'<small>'+P.moedas+' moedas</small>'):'<small>nenhum jogo salvo ainda</small>')+'</button>'+
+   (isStandalone()?'':'<button class="btn mint pb" data-act="instalar">Instalar no celular</button>')+
    '<button class="btn pb" data-act="sobre">Sobre o jogo</button>'+
    '<a class="btn grape pb" href="'+IG_URL+'" target="_blank" rel="noopener">Conhecer a JP Digital</a>'+
    '<p class="menu-foot">Jogo gratuito, desenvolvido por <b>JP Digital</b> · v'+APP_VER+'</p></div>';
@@ -1272,8 +1284,11 @@ function viewLoja(){
 function swatchRow(arr,cur,kind){
   return '<div class="swatches">'+arr.map((c,i)=>'<button data-act="look" data-kind="'+kind+'" data-i="'+i+'" style="background:'+c+'" aria-label="Cor '+(i+1)+'" aria-pressed="'+(cur===i)+'"></button>').join('')+'</div>';
 }
+let ANIME_MODE=false;
 function optGrid(list,key,cur,crop,own,kind){
   return '<div class="grid">'+list.map((o,i)=>{
+    if(ANIME_MODE&&!o.an)return '';
+    if(!ANIME_MODE&&o.an)return '';
     const id=o.id||i,A=Object.assign({},P.av);
     if(kind==='hs')A.hs=i;else if(kind==='top')A.top=i;else if(kind==='bot')A.bot=i;else if(kind==='shoe')A.shoe=i;else A.acc=o.id;
     const owned=!!P.owned[key+id],sel=cur===(o.id||i);
@@ -1290,21 +1305,22 @@ function viewVisual(){
   if(V.vis==='rosto')h+='<h3>Pele</h3>'+swatchRow(SKINS,P.av.skin,'skin')+'<h3>Cor dos olhos</h3>'+swatchRow(EYEC,P.av.eye,'eye');
   if(V.vis==='roupa')h+='<h3>Blusa</h3>'+optGrid(TOPS,'top',P.av.top,'body',0,'top')+'<h3>Cor da blusa</h3>'+swatchRow(TOPC,P.av.topC,'topC')+'<h3>Parte de baixo</h3>'+optGrid(BOTS,'bot',P.av.bot,'body',0,'bot')+'<h3>Cor da parte de baixo</h3>'+swatchRow(BOTC,P.av.botC,'botC')+'<h3>Calçado</h3>'+optGrid(SHOES,'shoe',P.av.shoe,'body',0,'shoe');
   if(V.vis==='extras')h+='<h3>Acessórios</h3>'+optGrid(ACCS,'a:',P.av.acc,'head',0,'acc');
+  ANIME_MODE=false;
   return h;
 }
 
-function viewCofre(){
-  let h='<div class="stack"><div class="card pb" style="text-align:center"><img class="px" src="'+COIN_URL+'" width="64" height="64" alt="" style="margin:0 auto 8px;display:block"><div class="big">'+P.moedas+'</div><p class="muted">moedas gulosas no cofre</p></div>'+
-   '<h2>Trocar por prêmios reais</h2><p class="small muted">Combinados com a família. Moedas nunca se perdem por errar.</p>';
-  P.rewards.forEach(r=>{
-    if(V.edit)h+='<div class="item pb-flat"><input type="text" data-input="rname" data-id="'+r.id+'" value="'+esc(r.nome)+'" aria-label="Nome do prêmio"><input type="number" min="1" max="999" data-input="rcost" data-id="'+r.id+'" value="'+r.custo+'" aria-label="Custo em moedas"><button class="btn sm coral pb-flat" data-act="rdel" data-id="'+r.id+'">Remover</button></div>';
-    else h+='<div class="item pb-flat"><div class="n">'+esc(r.nome)+'<small>'+(P.moedas>=r.custo?'Você já pode trocar':'Faltam '+(r.custo-P.moedas)+' moedas')+'</small></div><button class="btn sm gold pb-flat" data-act="trade" data-id="'+r.id+'"'+(P.moedas<r.custo?' disabled':'')+'>'+r.custo+'</button></div>';
-  });
-  if(V.edit)h+='<button class="btn pb" data-act="radd">Adicionar prêmio</button>';
-  h+='<button class="btn ghost" data-act="edit">'+(V.edit?'Pronto, salvar combinados':'Editar combinados')+'</button>';
-  const vs=P.vales.filter(v=>!v.usado);
-  if(vs.length){h+='<h2>Meus vales</h2>';vs.forEach(v=>{h+='<div class="item pb-flat"><div class="n">'+esc(v.nome)+'<small>Mostre para a família</small></div><button class="btn sm mint pb-flat" data-act="usar" data-id="'+v.id+'">Recebi</button></div>';});}
-  return h+'</div>';
+function viewAnime(){
+  ANIME_MODE=true;
+  const fl=(V.flash&&Date.now()<V.flash.until)?V.flash.txt:'';
+  const g=P.av.g==='m'?'m':'f';
+  let h='<div class="stack" style="padding-top:0"><div class="sticky-room"><div class="deco"><div class="avbox pb-flat"><canvas class="avprev" width="16" height="32" role="img" aria-label="Sua personagem"></canvas></div></div><div id="flash" class="flash'+(fl?' on':'')+'" role="status">'+esc(fl)+'</div></div>'+
+   '<p class="small muted">Visuais originais inspirados em animes de ação. Cada peça custa mais do que as da loja comum: junte moedas!</p>'+
+   '<h3>Roupas</h3>'+optGrid(TOPS,'top',P.av.top,'body',0,'top')+'<h3>Cor da roupa</h3>'+swatchRow(TOPC,P.av.topC,'topC')+
+   '<h3>Calças</h3>'+optGrid(BOTS,'bot',P.av.bot,'body',0,'bot')+'<h3>Cor da calça</h3>'+swatchRow(BOTC,P.av.botC,'botC')+
+   '<h3>Cabelo</h3>'+optGrid(HSTY,'hs',P.av.hs,'head',0,'hs')+'<h3>Cor do cabelo</h3>'+swatchRow(HAIRC,P.av.hair,'hair')+
+   '<h3>Acessórios</h3>'+optGrid(ACCS,'a:',P.av.acc,'head',0,'acc')+'<button class="btn ghost" data-act="wear" data-kind="acc" data-i="0">Tirar acessório</button></div>';
+  ANIME_MODE=false;
+  return h;
 }
 
 /* ===== missão ===== */
@@ -1531,7 +1547,7 @@ function render(keepScroll){
   let body,bar=true;
   if(V.splash){body=viewSplash();bar=false;}
   else if(V.m){body=viewMission();bar=!inM;}
-  else body=V.tab==='base'?viewBase():V.tab==='missoes'?viewMissoes():V.tab==='loja'?viewLoja():viewCofre();
+  else body=V.tab==='base'?viewBase():V.tab==='missoes'?viewMissoes():V.tab==='loja'?viewLoja():viewAnime();
   app.className=bar?'':'nobar';
   const showTop=!V.splash&&!inM;
   app.innerHTML=(showTop?topo():'')+body+(bar&&!V.splash?tabs():'');
@@ -1547,6 +1563,24 @@ function lerPergunta(){
   if(q.t==='mc')M.cur.order.forEach((orig,k)=>{txt+='Alternativa '+'ABCDE'[k]+': '+q.o[orig]+'. ';});
   if(q.t==='ord')M.cur.order.forEach(i=>{txt+=q.itens[i]+'. ';});
   falar(txt);
+}
+
+
+/* ===== área da família: códigos assinados ===== */
+const SEG="99ea42c8223e44987af5e4bb";
+function h53(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>15),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>15),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
+function b64u(t){return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function gerarCodigo(campos){const pl=campos.join('|');return b64u(pl)+'.'+h53(pl+SEG,7).toString(36);}
+function boxCodigo(cod){return '<textarea id="codbox" readonly rows="4" style="width:100%;font:13px/1.3 monospace;background:#07101f;color:#fff7e3;border:0;padding:8px;word-break:break-all" onclick="this.select()">'+cod+'</textarea><button class="btn mint pb" data-act="copiar">Copiar código</button>';}
+function dataBR(){return new Date().toLocaleString('pt-BR');}
+function modalFamilia(){
+  let h='<h2>Área da família</h2><div class="card" style="text-align:center"><div class="big">'+P.moedas+'</div><p class="muted">moedas agora</p></div><h3>Recompensas presenciais</h3>';
+  P.rewards.forEach(r=>{h+='<div class="item pb-flat"><div class="n">'+esc(r.nome)+'<small>'+(P.moedas>=r.custo?'Dá para resgatar':'Faltam '+(r.custo-P.moedas)+' moedas')+'</small></div><button class="btn sm gold pb-flat" data-act="trade" data-id="'+r.id+'"'+(P.moedas<r.custo?' disabled':'')+'>'+r.custo+'</button></div>';});
+  const vs=P.vales.filter(v=>!v.usado&&v.codigo);
+  if(vs.length){h+='<h3>Vales abertos</h3>';vs.forEach(v=>{h+='<div class="item pb-flat"><div class="n">'+esc(v.nome)+'<small>Vale nº '+v.serial+'</small></div><button class="btn sm mint pb-flat" data-act="vale" data-id="'+v.id+'">Ver código</button></div>';});}
+  h+='<button class="btn pb" data-act="relatorio">Gerar relatório de moedas</button><button class="btn gold pb" data-act="close">Fechar</button>';
+  modal(h);
 }
 
 /* ================= ações ================= */
@@ -1569,6 +1603,10 @@ const ACT={
     modal('<h2>Começar um jogo novo?</h2><p>Isso apaga as moedas, os itens e o progresso deste aparelho.</p><button class="btn coral pb" data-act="novo2">Sim, começar do zero</button><button class="btn pb" data-act="close">Voltar</button>');
   },
   novo2:function(){P=padrao();save();V.m=null;V.sel=null;V.tab='base';V.splash=false;modal('');render();modalIntro(0);},
+  instalar:function(){
+    modal('<h2>Jogue como um app</h2><p>Instale o jogo no seu celular. Ele abre pelo ícone na tela inicial, em tela cheia, e funciona sem internet.</p>'+installBox()+
+     '<p class="small"><b>Android (Chrome):</b> toque nos três pontinhos e em <b>Instalar app</b>.</p><p class="small"><b>iPhone (Safari):</b> toque em Compartilhar e em <b>Adicionar à Tela de Início</b>. No iPhone tem que ser pelo Safari.</p><button class="btn gold pb" data-act="close">Entendi</button>');
+  },
   sobre:function(){
     modal('<div class="about stack" style="padding:0;gap:12px"><h2>Sobre o jogo</h2>'+
      '<p>Oi! Eu sou o Juan, da JP Digital. Já fui aluno da Etec e sei o frio na barriga que o vestibulinho dá.</p>'+
@@ -1661,21 +1699,31 @@ const ACT={
     else if(d.kind==='wall')P.wall=d.id;else if(d.kind==='floor')P.floor=d.id;else P.pat=d.id;
     snd('up');spark(2200);V.say=say(varId('compra',2));toast((it.nome)+' é seu!');save();render(true);
   },
+  moedas:function(){
+    const n=Date.now();if(n-(V.tapT||0)>2500)V.tapN=0;V.tapT=n;V.tapN=(V.tapN||0)+1;
+    if(V.tapN>=5){V.tapN=0;modalFamilia();}
+  },
   trade:function(d){
     const r=P.rewards.find(x=>x.id===d.id);if(!r||P.moedas<r.custo)return;
-    modal('<h2>Trocar moedas?</h2><p>Trocar <b>'+r.custo+' moedas</b> por <b>'+esc(r.nome)+'</b>?</p><button class="btn gold pb" data-act="trade2" data-id="'+r.id+'">Trocar</button><button class="btn pb" data-act="close">Agora não</button>');
+    modal('<h2>Resgatar recompensa?</h2><p>Trocar <b>'+r.custo+' moedas</b> por <b>'+esc(r.nome)+'</b>? Vai gerar um código para mostrar à família.</p><button class="btn gold pb" data-act="trade2" data-id="'+r.id+'">Resgatar</button><button class="btn pb" data-act="fam">Voltar</button>');
   },
   trade2:function(d){
     const r=P.rewards.find(x=>x.id===d.id);if(!r||P.moedas<r.custo){modal('');return;}
-    P.moedas-=r.custo;P.vales.push({id:'v'+Date.now(),nome:r.nome,custo:r.custo,usado:false});
-    snd('up');say('vale');save();
-    modal('<h2>Vale criado!</h2><p>Mostre este vale para a família: <b>'+esc(r.nome)+'</b>.</p><button class="btn gold pb" data-act="close">Fechar</button>');
-    render(true);
+    P.moedas-=r.custo;P.serial=(P.serial||0)+1;
+    const cod=gerarCodigo(['V',P.nome||'-',r.nome,r.custo,P.serial,P.moedas,dataBR()]);
+    P.vales.push({id:'v'+Date.now(),nome:r.nome,custo:r.custo,usado:false,codigo:cod,serial:P.serial});
+    snd('up');save();render(true);
+    modal('<h2>Vale gerado!</h2><p><b>'+esc(r.nome)+'</b> · vale nº '+P.serial+'. Mande este código para conferir:</p>'+boxCodigo(cod)+'<button class="btn pb" data-act="fam">Voltar</button>');
   },
-  usar:function(d){P.vales.forEach(v=>{if(v.id===d.id)v.usado=true;});save();render(true);},
-  edit:function(){V.edit=!V.edit;save();render(true);},
-  radd:function(){P.rewards.push({id:'r'+Date.now(),nome:'Novo prêmio',custo:40});save();render(true);},
-  rdel:function(d){P.rewards=P.rewards.filter(r=>r.id!==d.id);save();render(true);},
+  vale:function(d){const v=P.vales.find(x=>x.id===d.id);if(!v)return;
+    modal('<h2>'+esc(v.nome)+'</h2><p>Vale nº '+v.serial+'</p>'+boxCodigo(v.codigo)+'<button class="btn coral pb" data-act="usar" data-id="'+v.id+'">Já foi entregue</button><button class="btn pb" data-act="fam">Voltar</button>');},
+  usar:function(d){P.vales.forEach(v=>{if(v.id===d.id)v.usado=true;});save();modalFamilia();},
+  relatorio:function(){
+    const cod=gerarCodigo(['R',P.nome||'-',P.moedas,P.ganhas||0,P.corretas,P.missoes,dataBR()]);
+    modal('<h2>Relatório de moedas</h2><p>Moedas agora: <b>'+P.moedas+'</b><br>Ganhas no total: <b>'+(P.ganhas||0)+'</b><br>Acertos: <b>'+P.corretas+'</b> · Missões: <b>'+P.missoes+'</b></p><p class="small muted">Mande este código para conferir.</p>'+boxCodigo(cod)+'<button class="btn pb" data-act="fam">Voltar</button>');
+  },
+  fam:function(){modalFamilia();},
+  copiar:function(){const t=document.getElementById('codbox');if(!t)return;t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Código copiado!'),()=>{document.execCommand('copy');toast('Código copiado!');});}catch(e){try{document.execCommand('copy');toast('Código copiado!');}catch(_){}}},
   settings:function(){modalSettings();},
   tgl:function(d){P[d.id]=!P[d.id];save();modalSettings();render(true);},
   close:function(){modal('');},
@@ -1702,7 +1750,7 @@ render();
   const b=document.getElementById('boot');if(!b)return;
   const rm=P.reduz||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
   let done=false;
-  function fim(){if(done)return;done=true;b.classList.add('out');setTimeout(()=>b.remove(),500);}
+  function fim(){if(done)return;done=true;b.classList.add('out');setTimeout(()=>b.remove(),500);if(!isStandalone()&&!P.instVisto){P.instVisto=1;save();setTimeout(()=>ACT.instalar(),600);}}
   b.addEventListener('click',fim);document.addEventListener('keydown',fim,{once:true});
   setTimeout(fim,rm?1400:3400);
 })();
