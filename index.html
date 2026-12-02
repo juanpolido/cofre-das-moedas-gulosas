@@ -324,6 +324,17 @@ canvas.avprev{height:min(22svh,160px);width:auto;aspect-ratio:1/2}
 .big{font-family:var(--font-p);font-size:18px;color:var(--gold)}
 .reduz *,.reduz *::before{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){.pop,.logo .coinfly,.shake{animation:none!important}.timer>i{transition:none}}
+
+canvas.stage{width:min(100%,calc(15svh * 2.727));min-width:220px}
+@media (max-height:700px){canvas.stage{width:min(100%,calc(13svh * 2.727))}}
+@media (min-width:700px){.roomwrap canvas.stage{height:min(18svh,170px);width:auto}}
+.ttxt{text-align:center;font-size:12px;color:var(--muted);margin:2px 0 0}
+.simbar{padding:8px 4px}.bar2{height:12px;background:#0d1b3a;border:2px solid #07101f;position:relative;flex:1}.bar2 i{display:block;height:100%;background:var(--mint);transition:width .3s}
+.simbar span{display:block;text-align:center;font-size:12px;margin-top:4px;color:var(--muted)}
+.simrow{display:flex;align-items:center;gap:10px;margin:8px 0}.simrow b{width:128px;flex:none;text-align:left;font-size:13px}.simrow span{font-size:13px;min-width:34px;text-align:right}
+.hist{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.brow .btn{flex:1 1 auto}
+.nd.chest.got{filter:drop-shadow(0 0 6px #ffd23f)}
 </style>
 </head>
 <body>
@@ -462,7 +473,77 @@ const QS=[
  {"id": "c37", "mat": "cie", "t": "mc", "tema": "Física · eletricidade", "q": "A unidade de medida da corrente elétrica é o:", "o": ["volt", "ohm", "ampère", "watt"], "c": 2, "exp": "Corrente se mede em ampère (A). Volt é tensão, ohm é resistência e watt é potência.", "dica": "A letra do símbolo na fórmula U = R · i é a mesma que aparece em \"ampère\", o i."},
  {"id": "c38", "mat": "cie", "t": "mc", "tema": "Biologia · célula", "q": "Qual organela da célula é responsável pela respiração celular, liberando energia?", "o": ["núcleo", "ribossomo", "mitocôndria", "vacúolo"], "c": 2, "exp": "A mitocôndria é a usina de energia da célula: ela transforma o alimento em energia utilizável.", "dica": "É chamada de \"usina de energia\"."},
  {"id": "c39", "mat": "cie", "t": "mc", "tema": "Biologia · corpo humano", "q": "A maior parte da absorção dos nutrientes dos alimentos acontece no:", "o": ["estômago", "intestino delgado", "esôfago", "intestino grosso"], "c": 1, "exp": "O intestino delgado tem muitas dobras e vilosidades, o que aumenta a área para absorver os nutrientes.", "dica": "O intestino grosso absorve sobretudo água."},
- {"id": "c40", "mat": "cie", "t": "mc", "tema": "Ambiente", "q": "Qual destes é um dos principais gases do efeito estufa?", "o": ["oxigênio", "nitrogênio", "gás carbônico", "hélio"], "c": 2, "exp": "O gás carbônico (CO₂), liberado ao queimar combustíveis, retém calor na atmosfera e intensifica o efeito estufa.", "dica": "Sai do escapamento dos carros."}
+ {"id": "c40", "mat": "cie", "t": "mc", "tema": "Ambiente", "q": "Qual destes é um dos principais gases do efeito estufa?", "o": ["oxigênio", "nitrogênio", "gás carbônico", "hélio"], "c": 2, "exp": "O gás carbônico (CO₂), liberado ao queimar combustíveis, retém calor na atmosfera e intensifica o efeito estufa.", "dica": "Sai do escapamento dos carros."},
+/* ===== v1.6: mais questões ===== */
+ {"id": "e29", "mat": "mat", "t": "mc", "tema": "Pitágoras", "src": "ETEC 1º sem/2024 · Q13", "q": "Um caçador parte de um ponto P na floresta, caminha 6 km a leste e 16 km para o sul. Depois caminha 10 km para leste e 4 km para o norte, chegando ao acampamento A. Qual é a distância em linha reta entre P e A, em quilômetros?", "o": ["18", "20", "26", "28", "32"], "c": 1, "exp": "No sentido leste ele andou 6 + 10 = 16 km. No sentido norte-sul, andou 16 km para o sul e voltou 4 km para o norte, ficando 12 km ao sul. Pelo teorema de Pitágoras: 16² + 12² = 256 + 144 = 400, e a raiz de 400 é 20.", "dica": "Some os deslocamentos para o leste e compense o norte com o sul. Depois use a² + b² = c²."},
+ {"id": "c41", "mat": "cie", "t": "mc", "tema": "Biologia · adaptações", "src": "ETEC 1º sem/2024 · Q17", "q": "A vitória-régia flutua porque suas folhas têm forma circular, que distribui o peso, e compartimentos cheios de ar nos tecidos. Essas adaptações podem ser comparadas ao uso de:", "o": ["pés de pato por mergulhadores.", "sinalizadores em barcos de passeio.", "toucas de natação por competidores olímpicos.", "coletes salva-vidas infláveis por pessoas que não sabem nadar.", "roupas de neoprene por surfistas durante as competições no mar."], "c": 3, "exp": "O ar guardado nos tecidos da folha funciona como o ar que enche um colete salva-vidas: ele deixa o conjunto mais leve e ajuda a flutuar.", "dica": "Procure o item que também usa ar guardado para ajudar a boiar."},
+ {"id": "c42", "mat": "cie", "t": "mc", "tema": "Biologia · sangue e oxigênio", "src": "ETEC 2º sem/2026 · Q47", "q": "A liberação do oxigênio da oxi-hemoglobina das hemácias para os tecidos do corpo é favorecida porque:", "o": ["a concentração do oxigênio nos tecidos do corpo é menor do que a concentração do oxigênio das hemácias do sangue.", "a temperatura corporal diminui durante o processo de difusão do oxigênio das hemácias para os tecidos.", "o oxigênio é atraído pelo nitrogênio, presente nas células, para neutralizar o gás carbônico.", "as hemácias são destruídas ao chegar aos tecidos, liberando o oxigênio para o metabolismo celular.", "o aumento da concentração de gás carbônico é maior nas hemácias do que nos tecidos."], "c": 0, "exp": "A difusão vai de onde tem mais para onde tem menos. Nas hemácias há mais oxigênio do que nos tecidos, então ele sai do sangue e entra nas células.", "dica": "Pense na difusão: a substância anda do lugar mais concentrado para o menos concentrado."},
+ {"id": "c43", "mat": "cie", "t": "mc", "tema": "Biologia · doenças respiratórias", "src": "ETEC 2º sem/2026 · Q44", "q": "Transportes públicos lotados, com pouca renovação do ar, favorecem a disseminação de doenças respiratórias porque:", "o": ["acarretam o acúmulo de aerossóis infectantes, que são partículas microscópicas capazes de permanecer suspensas no ar.", "transformam corrimãos e catracas em reservatórios de anticorpos deixados pelas mãos dos passageiros.", "estimulam as glândulas sudoríparas a produzirem enzimas que atuam na multiplicação de bactérias.", "facilitam a entrada de luz solar direta, o que acelera a reprodução dos vírus nas superfícies.", "estimulam o aumento da temperatura corporal dos passageiros, impedindo o aumento da sudorese."], "c": 0, "exp": "Com muita gente e pouco ar novo, as gotículas e partículas com microrganismos ficam acumuladas no ambiente. Por isso ventilar e usar máscara em lugares cheios ajuda.", "dica": "Qual alternativa fala de partículas que ficam no ar parado?"},
+ {"id": "c44", "mat": "cie", "t": "mc", "tema": "Biologia · exercício e saúde", "src": "ETEC 2º sem/2026 · Q50", "q": "A prática regular de exercícios melhora o transporte de oxigênio para músculos e cérebro e aumenta a eficiência do coração. Isso contribui para a qualidade de vida porque:", "o": ["altera sua estrutura genética.", "proporciona maior vitalidade e energia.", "provoca o estresse emocional e a irritabilidade.", "dispensa a necessidade de uma hidratação regular.", "diminui o metabolismo a ponto de dispensar o descanso."], "c": 1, "exp": "Mais oxigênio chegando aos músculos e ao cérebro significa mais disposição. Exercício não muda os genes e não dispensa água nem descanso.", "dica": "Qual alternativa é uma consequência boa e realista?"},
+ {"id": "c45", "mat": "cie", "t": "mc", "tema": "Biologia · organelas", "src": "ETEC 2º sem/2026 · Q49", "q": "Em uma célula animal com função secretora, as principais organelas envolvidas na produção e no empacotamento de substâncias, respectivamente, são:", "o": ["ribossomos e cloroplastos.", "cloroplastos e complexo golgiense.", "complexo golgiense e lisossomos.", "lisossomos e retículo endoplasmático rugoso.", "retículo endoplasmático rugoso e complexo golgiense."], "c": 4, "exp": "As proteínas são produzidas no retículo endoplasmático rugoso, que tem ribossomos presos nele, e depois são empacotadas e enviadas pelo complexo golgiense. Cloroplastos existem só em células de plantas.", "dica": "Uma célula animal não tem cloroplasto. Quem produz e quem embala?"},
+ {"id": "c46", "mat": "cie", "t": "mc", "tema": "Biologia · osmose", "src": "ETEC 2º sem/2026 · Q48", "q": "Frutas cristalizadas são conservadas em xarope de açúcar. O açúcar atua como conservante porque:", "o": ["aumenta a umidade relativa do ar ao redor das frutas, facilitando a hidratação celular.", "aumenta o pH e a acidez dos tecidos das frutas, acelerando a deterioração.", "inibe a ação do lactato nos tecidos, facilitando a proliferação dos microrganismos aeróbicos.", "cria uma alta pressão osmótica, que retira a água disponível do interior das células das frutas e dos microrganismos.", "atua como um antibiótico natural que penetra nas células e mata os fungos."], "c": 3, "exp": "Com muito açúcar do lado de fora, a água sai das células por osmose. Sem água, os microrganismos não conseguem se multiplicar. É o mesmo princípio do sal na carne seca.", "dica": "Pense em osmose: a água sai de onde tem pouco soluto para onde tem muito."},
+ {"id": "c47", "mat": "cie", "t": "mc", "tema": "Ecologia · carbono", "src": "ETEC 1º sem/2023 · Q14", "q": "No processo biológico de absorção do sequestro de carbono, há:", "o": ["a retirada de dióxido de carbono da água pelo fitoplâncton por meio da fotossíntese, formando glicose.", "animais marinhos que convertem carbonato de cálcio em bicarbonato para a formação de conchas.", "a formação de recifes de corais devido à alteração na salinidade pela presença de cloreto de sódio.", "o transporte de nutrientes para o zooplâncton a fim de realizar a fotossíntese e construir suas conchas.", "a preservação na salinidade da água devido à formação de gelo, à ebulição, à precipitação e à descarga fluvial."], "c": 0, "exp": "O fitoplâncton faz fotossíntese: tira CO₂ da água e produz glicose. É assim que o oceano guarda carbono de forma biológica. Zooplâncton não faz fotossíntese.", "dica": "Quem faz fotossíntese no mar?"},
+ {"id": "c48", "mat": "cie", "t": "mc", "tema": "Ecologia · poluição marinha", "src": "ETEC 1º sem/2023 · Q18", "q": "Qual ação indivíduos e empresas deveriam adotar para evitar a poluição marinha?", "o": ["Usar microplásticos em artigos de higiene, roupas e cosméticos, porque servem de alimento aos seres marinhos.", "Descartar o lixo reciclável em locais inadequados, pois isso facilita o retorno da matéria-prima à cadeia produtiva.", "Substituir copos, talheres, canudos e garrafas descartáveis por produtos reutilizáveis.", "Usar sacolinhas plásticas nas compras, pois não prejudicam o meio ambiente.", "Estimular a produção de objetos descartáveis para diminuir o consumo de recursos naturais."], "c": 2, "exp": "Trocar o descartável pelo reutilizável reduz o lixo que chega ao mar. Microplástico e sacolinha prejudicam a vida marinha, e descartar em local errado também.", "dica": "Procure a atitude que diminui o lixo descartável."},
+ {"id": "c49", "mat": "cie", "t": "mc", "tema": "Ecologia · esgoto", "src": "ETEC 1º sem/2023 · Q17", "q": "Todos os dias milhões de litros de esgoto sanitário não tratado são despejados no oceano. A melhor forma de minimizar esse impacto é:", "o": ["despejar os esgotos sanitários nos rios interiores.", "lançar os esgotos sanitários nos lençóis freáticos.", "armazenar os esgotos sanitários nas lagoas costeiras.", "jogar os esgotos sanitários nos lagos das usinas hidrelétricas.", "tratar os esgotos sanitários antes de despejá-los no oceano."], "c": 4, "exp": "Só tratar o esgoto resolve o problema. As outras opções apenas mudam a poluição de lugar.", "dica": "Qual alternativa resolve em vez de apenas mudar o esgoto de lugar?"},
+ {"id": "c50", "mat": "cie", "t": "mc", "tema": "Ecologia · preservação", "src": "ETEC 1º sem/2024 · Q33", "q": "Algumas atitudes podem fazer diferença na preservação do meio ambiente e da biodiversidade, como:", "o": ["evitar comprar de pequenos produtores de hortifrúti, que aumentam as áreas desmatadas.", "comprar móveis e papéis de matéria-prima que não seja de reflorestamento e sem certificação.", "aumentar o consumo de itens descartáveis, evitando a reciclagem.", "aumentar o consumo de carne bovina, pois na criação extensiva as florestas são derrubadas para o pasto.", "plantar árvores nativas, com autorização dos órgãos responsáveis, para ajudar no reflorestamento de áreas urbanas e rurais."], "c": 4, "exp": "Plantar árvores nativas, com autorização, ajuda a recuperar o ambiente. Todas as outras alternativas estimulam o desmatamento ou o desperdício.", "dica": "Qual alternativa ajuda o ambiente em vez de prejudicar?"},
+ {"id": "c51", "mat": "cie", "t": "mc", "tema": "Zoologia · vertebrados", "src": "ETEC 1º sem/2024 · Q08", "q": "Pirarucu, poraquê, arraia, tucunaré, peixe-boi e boto-cor-de-rosa vivem nos rios da Amazônia. Sobre todos esses animais, é correto afirmar que:", "o": ["realizam as trocas gasosas por um par de pulmões do tipo alveolar.", "mantêm a temperatura corporal constante apesar da variação do ambiente.", "dependem de oxigênio, usado na oxidação de moléculas orgânicas, como a glicose, para obter energia.", "apresentam fecundação externa, com desenvolvimento indireto e metamorfose.", "possuem bexiga natatória, órgão responsável pelo equilíbrio hidrostático."], "c": 2, "exp": "Todos eles são animais aeróbicos: usam oxigênio para queimar a glicose e liberar energia. As demais afirmações valem só para alguns do grupo (por exemplo, peixe-boi e boto são mamíferos, e peixes não têm pulmão alveolar).", "dica": "Procure a característica que vale para todos os seres aeróbicos."},
+ {"id": "c52", "mat": "cie", "t": "mc", "tema": "Química · petróleo", "src": "ETEC 1º sem/2024 · Q44", "q": "Do petróleo se obtêm, por destilação fracionada, gás natural, gás liquefeito, gasolina e diesel. Esses combustíveis são de origem:", "o": ["fóssil, portanto de fonte renovável.", "fóssil, portanto de fonte não renovável.", "não fóssil, portanto de fonte não renovável.", "animal, portanto de fonte renovável.", "vegetal, portanto de fonte renovável."], "c": 1, "exp": "O petróleo se formou ao longo de milhões de anos a partir de restos de seres vivos. Por levar tanto tempo para se refazer, é uma fonte não renovável.", "dica": "Fóssil leva milhões de anos para se formar. Isso é renovável?"},
+ {"id": "c53", "mat": "cie", "t": "mc", "tema": "Química · substâncias", "src": "ETEC 2º sem/2026 · Q11", "q": "O gás oxigênio (O₂) é transportado no corpo para a respiração celular, que também produz gás carbônico (CO₂). Esses gases são classificados, respectivamente, como:", "o": ["substância pura simples e mistura.", "substância pura simples e substância pura composta.", "substância pura composta e substância pura simples.", "substância pura composta e mistura.", "mistura e substância pura composta."], "c": 1, "exp": "O₂ tem só um tipo de átomo (oxigênio): é substância simples. CO₂ tem carbono e oxigênio: é substância composta.", "dica": "Conte quantos tipos de átomo diferentes há em cada fórmula."},
+ {"id": "c54", "mat": "cie", "t": "mc", "tema": "Química · átomos", "src": "ETEC 1º sem/2023 · Q24", "q": "O iodo tem número de massa 127 e número atômico 53. A partir desses dados, pode-se afirmar corretamente que ele apresenta:", "o": ["53 prótons.", "53 nêutrons.", "74 elétrons.", "74 prótons.", "127 nêutrons."], "c": 0, "exp": "O número atômico é o número de prótons: 53. Os nêutrons são 127 − 53 = 74. Em um átomo neutro, os elétrons são 53.", "dica": "Número atômico = prótons. Nêutrons = massa − número atômico."},
+ {"id": "c55", "mat": "cie", "t": "mc", "tema": "Física · evaporação", "src": "ETEC 1º sem/2024 · Q31", "q": "A evapotranspiração nas florestas ajuda a regular o clima porque, conforme a água evapora, ela:", "o": ["contribui na formação de arco-íris por meio da refração dos raios solares, aquecendo o ambiente.", "produz gás hidrogênio, que libera calor para o ambiente.", "libera átomos de hidrogênio e oxigênio no ambiente, resfriando-o.", "consome oxigênio do ambiente, resfriando-o.", "absorve calor do ambiente e, consequentemente, o resfria."], "c": 4, "exp": "Para evaporar, a água precisa de energia, que ela retira do ambiente em forma de calor. Por isso o ambiente esfria. É o mesmo que sentimos quando o suor evapora da pele.", "dica": "Evaporar gasta calor. O ambiente ganha ou perde?"},
+ {"id": "c56", "mat": "cie", "t": "mc", "tema": "Física · energia", "src": "ETEC 2º sem/2026 · Q38", "q": "Uma luz de bicicleta é alimentada por um pequeno gerador acoplado à roda. Quais são as transformações de energia, na ordem em que ocorrem, desde o movimento da roda até a iluminação?", "o": ["mecânica → luminosa → elétrica", "elétrica → mecânica → luminosa", "térmica → mecânica → luminosa", "elétrica → luminosa → mecânica", "mecânica → elétrica → luminosa"], "c": 4, "exp": "A roda girando é energia mecânica. O gerador transforma esse movimento em energia elétrica. A lâmpada transforma a energia elétrica em luz.", "dica": "Siga o caminho: roda, gerador, lâmpada."},
+ {"id": "c57", "mat": "cie", "t": "mc", "tema": "Física · queda livre", "src": "ETEC 1º sem/2024 · Q42", "q": "Um fruto cai do repouso de 45 m de altura, sem força dissipativa, com g = 10 m/s². A velocidade ao atingir o chão pode ser calculada por v = √(2·g·H). Qual é essa velocidade, em m/s?", "o": ["30", "25", "10", "9", "3"], "c": 0, "exp": "v = √(2 × 10 × 45) = √900 = 30 m/s.", "dica": "Multiplique 2 × 10 × 45 e depois tire a raiz quadrada."},
+ {"id": "c58", "mat": "cie", "t": "mc", "tema": "Física · velocidade média", "src": "ETEC 2º sem/2026 · Q42", "q": "Uma embarcação percorre cerca de 12 km até a Ilha do Cardoso, mantendo velocidade média de 5 m/s. O tempo necessário para o trajeto é de:", "o": ["20 minutos.", "30 minutos.", "40 minutos.", "50 minutos.", "60 minutos."], "c": 2, "exp": "Converta 12 km para 12 000 m. O tempo é 12 000 ÷ 5 = 2 400 s. Dividindo por 60, são 40 minutos.", "dica": "Passe os quilômetros para metros antes de dividir."},
+ {"id": "c59", "mat": "cie", "t": "mc", "tema": "Física · velocidade relativa", "src": "ETEC 2º sem/2026 · Q37", "q": "Devido à correnteza do rio, o tempo de viagem de um barco varia conforme o sentido do movimento. A velocidade do barco em relação às margens:", "o": ["não se altera, no mesmo sentido ou em sentido contrário à correnteza.", "diminui tanto no mesmo sentido quanto no sentido contrário à correnteza.", "aumenta tanto no mesmo sentido quanto no sentido contrário à correnteza.", "diminui no mesmo sentido da correnteza e aumenta no sentido contrário.", "aumenta no mesmo sentido da correnteza e diminui no sentido contrário."], "c": 4, "exp": "A favor da correnteza, as velocidades se somam e o barco anda mais rápido. Contra a correnteza, a velocidade da água é subtraída e o barco anda mais devagar.", "dica": "Imagine nadar a favor e contra a correnteza."},
+ {"id": "c60", "mat": "cie", "t": "mc", "tema": "Física · ondas sonoras", "src": "ETEC 2º sem/2026 · Q41", "q": "A comunicação sonora é muito usada por animais marinhos porque as ondas sonoras:", "o": ["sofrem refração, alterando apenas sua direção de vibração, mas mantendo a velocidade.", "necessitam de um meio material e se propagam com maior velocidade na água do que no ar.", "aumentam sua amplitude à medida que se propagam na água.", "independem de meio material e podem se propagar no vácuo.", "mantêm sua intensidade constante independentemente da distância percorrida."], "c": 1, "exp": "O som precisa de um meio (sólido, líquido ou gás) para se propagar, e na água ele é bem mais rápido do que no ar. No vácuo não há som.", "dica": "O som se propaga no vácuo? Em qual meio ele é mais rápido?"},
+ {"id": "c61", "mat": "cie", "t": "mc", "tema": "Física · pressão", "src": "ETEC 1º sem/2023 · Q29", "q": "Ao subir à superfície rápido demais, um mergulhador pode ter a \"doença da descompressão\", porque os gases dissolvidos no sangue formam bolhas quando a pressão cai depressa. Para evitá-la, a atitude mais cautelosa é:", "o": ["mergulhar o mais fundo possível antes de retornar.", "fazer exames médicos de pressão sanguínea antes de mergulhar.", "subir até a metade do caminho e aumentar a velocidade na metade final.", "subir rapidamente até o nível do mar para diminuir a pressão o mais rápido possível.", "subir lentamente até o nível do mar para que a pressão varie o mínimo possível ao longo do tempo."], "c": 4, "exp": "Se a pressão cai aos poucos, os gases saem do corpo devagar pela respiração e não formam bolhas. Subir rápido causa justamente o problema.", "dica": "O problema vem da variação rápida da pressão. Qual atitude faz a variação ser lenta?"},
+ {"id": "e30", "mat": "his", "t": "mc", "tema": "Antigo Egito", "src": "ETEC 2º sem/2026 · Q01", "q": "O Nilo garantia a fertilidade do solo e era a principal \"estrada\" do Egito antigo, ligando o Alto Egito (sul) ao Baixo Egito (norte). Os meios de transporte mais usados pelos egípcios eram:", "o": ["as carroças, puxadas por cavalos, em estradas asfaltadas nas margens do rio.", "os camelos, usados em caravanas que cruzavam o Saara até a África do Sul.", "as embarcações a vela ou a remo, que navegavam pelo Nilo e transportavam cereais e pedras.", "os trenós, arrastados por bois sobre a areia, para levar blocos de pedra às pirâmides.", "as carruagens puxadas por éguas, para o deslocamento rápido entre as cidades-Estado."], "c": 2, "exp": "O Nilo era a grande via de transporte: barcos a vela e a remo levavam cargas como cereais e blocos de pedra. Não existiam estradas asfaltadas na época.", "dica": "Qual meio de transporte combina com um rio?"},
+ {"id": "e31", "mat": "his", "t": "mc", "tema": "Comércio triangular", "src": "ETEC 2º sem/2026 · Q04", "q": "As embarcações saíam da Europa com mercadorias para a África, trocavam por pessoas escravizadas, que eram levadas pelo Atlântico até a América. Entre os séculos XVI e XIX, esse conjunto de relações comerciais é chamado de:", "o": ["Rota Transpacífica.", "Rota das Especiarias.", "Rota da Seda.", "Comércio Triangular.", "Comércio Intercolonial."], "c": 3, "exp": "Eram três pontos ligados em forma de triângulo: Europa, África e América. Por isso o nome é Comércio Triangular.", "dica": "O nome fala da forma do trajeto."},
+ {"id": "e32", "mat": "his", "t": "mc", "tema": "Idade Média", "src": "ETEC 2º sem/2026 · Q02", "q": "As peregrinações medievais levaram à construção de pontes e hospedarias e dinamizaram a economia local. A principal motivação desse fluxo e sua consequência eram, respectivamente:", "o": ["comercial, ligada às feiras de Champagne, o que formou uma rede bancária internacional.", "religiosa, com visitas a locais sagrados como Santiago de Compostela e Roma, o que dinamizou o comércio e revitalizou cidades e rotas.", "política, para centralizar o poder nas mãos dos reis, o que ocasionou o fim da vassalagem.", "militar, com exércitos nas Cruzadas, o que expandiu o Império Bizantino.", "acadêmica, ligada às primeiras universidades, o que padronizou o latim como língua universal."], "c": 1, "exp": "Peregrinação é uma viagem religiosa. Os peregrinos precisavam de comida, abrigo e estradas, o que movimentava o comércio e as cidades.", "dica": "A palavra peregrinação já indica a motivação."},
+ {"id": "e33", "mat": "his", "t": "mc", "tema": "Grandes Navegações", "src": "ETEC 2º sem/2026 · Q03", "q": "No século XV, as tecnologias náuticas e as expedições marítimas de longa distância estavam diretamente associadas à:", "o": ["ascensão do poder político dos senhores feudais, que financiavam a busca por novas terras.", "aliança entre a Igreja Católica e as cidades italianas para contornar a crise do Mediterrâneo.", "organização dos trabalhadores urbanos em corporações de ofício, que fugiam da servidão.", "expansão do Império Mongol, que forçava os europeus a buscar caminhos pelo mar.", "centralização política nas monarquias, que buscavam ampliar o comércio, acumular riquezas e fortalecer o Estado."], "c": 4, "exp": "Os reis de Portugal e Espanha tinham o poder centralizado e financiaram as viagens para conseguir comércio e riqueza para o Estado.", "dica": "Quem tinha dinheiro e poder para pagar as expedições?"},
+ {"id": "e34", "mat": "his", "t": "mc", "tema": "Diáspora africana", "src": "ETEC 1º sem/2023 · Q33", "q": "O culto a Iemanjá existe no Brasil, assim como outros aspectos das culturas africanas, devido:", "o": ["aos deslocamentos de milhares de brasileiros para a África na segunda metade do século XVI.", "ao isolamento geográfico entre os dois territórios, que impediu os contatos.", "à intolerância religiosa, que responsabiliza Iemanjá pela escravização de africanos.", "ao período imperial do Brasil, quando governado por Iemanjá.", "à escravização e ao tráfico de mão de obra africana para trabalhos no Brasil."], "c": 4, "exp": "Os africanos escravizados trouxeram para o Brasil suas religiões, músicas, comidas e saberes. É daí que vem o culto a Iemanjá.", "dica": "Quem trouxe a cultura africana para cá?"},
+ {"id": "e35", "mat": "his", "t": "mc", "tema": "Grandes Navegações", "src": "ETEC 1º sem/2023 · Q19", "q": "Entre as consequências das Grandes Navegações estão:", "o": ["o domínio espanhol nos oceanos Atlântico e Pacífico e a imposição de condições específicas às colônias.", "a colonização da Antártida e a descoberta de territórios desabitados, como a Oceania.", "a assinatura do Tratado de Madri e a disputa pelas ilhas do Pacífico entre Portugal e Espanha.", "o avanço da Inglaterra sobre os territórios portugueses e a Guerra dos Cem Anos.", "a assinatura do Tratado de Tordesilhas e a chegada dos portugueses ao território do atual Brasil."], "c": 4, "exp": "Tordesilhas (1494) dividiu as terras entre Portugal e Espanha, e em 1500 os portugueses chegaram ao Brasil. A Guerra dos Cem Anos foi anterior e a Antártida não foi colonizada.", "dica": "Procure o par de fatos que realmente ocorreu na época."},
+ {"id": "e36", "mat": "his", "t": "mc", "tema": "Segunda Revolução Industrial", "src": "ETEC 1º sem/2023 · Q30", "q": "No contexto da Segunda Revolução Industrial, o desenvolvimento dos navios a vapor:", "o": ["provocou a ruralização da população mundial, antes concentrada nas grandes cidades.", "diminuiu o tempo do transporte de matérias-primas e mercadorias, barateou o frete e ampliou os mercados consumidores.", "concentrou a produção industrial nas manufaturas dos países periféricos da África.", "favoreceu o turismo e a conquista de direitos trabalhistas como férias pelos operários escravizados.", "reorientou a economia inglesa para a produção de insumos navais, abandonando a produção de tecidos."], "c": 1, "exp": "Navios a vapor eram mais rápidos e mais regulares que os de vela. Isso reduziu o tempo e o custo do frete e ligou mercados distantes.", "dica": "O vapor deixou o transporte mais rápido e mais barato?"},
+ {"id": "e37", "mat": "his", "t": "mc", "tema": "Biomas · Amazônia", "src": "ETEC 1º sem/2024 · Q03", "q": "A Floresta Amazônica, apesar de ser um maciço contínuo, é composta por estratos com características diferentes. Ela é subdividida em:", "o": ["floresta aciculifoliada, mata de transição e mata ciliar.", "mata de igapó, mata de várzea e mata de terra firme.", "restinga, campos limpos e mata dos cocais.", "pantanal, cerrado e floresta de araucária.", "caatinga, campos sujos e manguezais."], "c": 1, "exp": "A Amazônia tem três tipos principais de mata: igapó (sempre alagada), várzea (alagada em parte do ano) e terra firme (nunca alaga).", "dica": "São três nomes que falam do nível da água."},
+ {"id": "e38", "mat": "his", "t": "mc", "tema": "Biomas · Amazônia", "src": "ETEC 1º sem/2024 · Q04", "q": "Considerando o tipo de vegetação, o bioma Amazônia se caracteriza principalmente por:", "o": ["gramíneas e arbustos, árvores de pequeno e médio porte com folhas transformadas em espinhos e caules suculentos.", "plantas de solos lamacentos e salgados, com troncos finos e raízes que sobem à superfície para respirar.", "plantas herbáceas e arbustivas, árvores médias com troncos grossos e retorcidos e raízes profundas.", "árvores de médio e grande porte com folhas largas e perenes, flores e frutos variados, arbustos, trepadeiras, cipós e epífitas.", "gramíneas, plantas herbáceas, leguminosas e algumas árvores decíduas com matas ciliares."], "c": 3, "exp": "A Amazônia tem floresta densa e úmida, com árvores altas de folhas largas que não caem, além de cipós e epífitas. Espinhos e caules suculentos são da Caatinga, e raízes aéreas são do manguezal.", "dica": "Pense na floresta úmida e fechada."},
+ {"id": "e39", "mat": "his", "t": "mc", "tema": "Território brasileiro", "src": "ETEC 1º sem/2024 · Q18", "q": "No estado do Acre, que o Brasil adquiriu da Bolívia pelo Tratado de Petrópolis em 1903, se encontra o ponto:", "o": ["central geodésico do território brasileiro, na capital.", "mais ocidental do território brasileiro, a nascente do Rio Moa.", "mais setentrional do território brasileiro, a nascente do Rio Ailã.", "mais oriental do território brasileiro, a Ponta do Seixas.", "mais meridional do território brasileiro, o Arroio Chuí."], "c": 1, "exp": "O Acre fica no extremo oeste do Brasil, onde está a nascente do Rio Moa. O Ailã fica em Roraima (norte), a Ponta do Seixas na Paraíba (leste) e o Chuí no Rio Grande do Sul (sul).", "dica": "Onde fica o Acre no mapa: norte, sul, leste ou oeste?"},
+ {"id": "e40", "mat": "his", "t": "mc", "tema": "Transportes", "src": "ETEC 2º sem/2026 · Q17", "q": "Algumas rotas aéreas entre a Ásia e a América do Norte sobrevoam áreas próximas ao Polo Norte. Essas rotas são escolhidas para:", "o": ["evitar as tempestades tropicais que ocorrem nas regiões polares.", "economizar tempo, combustível e garantir segurança operacional.", "fugir do tráfego de satélites que ocorre na linha do Equador.", "aproveitar a ausência de gravidade nos polos para economizar combustível.", "garantir que o avião esteja sempre em contato visual com o solo congelado."], "c": 1, "exp": "Perto dos polos, a distância entre os dois continentes é a menor possível, o que economiza tempo e combustível. Não existe ausência de gravidade nos polos.", "dica": "Em um globo, o caminho mais curto passa perto do polo."},
+ {"id": "e41", "mat": "his", "t": "mc", "tema": "Transportes · Dutra", "src": "ETEC 2º sem/2026 · Q20", "q": "A Rodovia Presidente Dutra, inaugurada em 1951, liga São Paulo ao Rio de Janeiro pelo Vale do Paraíba. Ela foi o principal indutor:", "o": ["da industrialização do Vale do Paraíba, baseada na extração de madeira da Serra da Mantiqueira.", "da construção de portos secos para o comércio com países do Mercosul.", "do surgimento de um microclima árido pela circulação de caminhões.", "da transformação do Vale do Paraíba na principal área agrícola do Brasil.", "da consolidação do Vale do Paraíba como um importante eixo industrial e tecnológico."], "c": 4, "exp": "A rodovia facilitou o transporte entre as duas maiores metrópoles e atraiu indústrias para o Vale do Paraíba, que virou um eixo industrial e tecnológico.", "dica": "Uma grande rodovia entre duas metrópoles atrai o quê?"},
+ {"id": "e42", "mat": "his", "t": "mc", "tema": "Transportes · Rodoanel", "src": "ETEC 2º sem/2026 · Q19", "q": "O Rodoanel é um anel viário em torno da cidade de São Paulo. Seu objetivo é:", "o": ["interligar as cidades da região metropolitana por um sistema ferroviário.", "incentivar a ocupação populacional ao redor dele, com moradias populares.", "eliminar a necessidade do transporte público entre a capital e as outras cidades.", "desviar o fluxo de veículos pesados que atravessam a cidade de São Paulo, reduzindo o congestionamento urbano.", "transformar as avenidas centrais em pistas de alta velocidade para caminhões."], "c": 3, "exp": "Um anel viário permite que os caminhões contornem a cidade em vez de atravessá-la, o que diminui o trânsito nas vias urbanas.", "dica": "Um anel passa em volta ou dentro do que ele circunda?"},
+ {"id": "e43", "mat": "his", "t": "mc", "tema": "Cidadania", "src": "ETEC 2º sem/2026 · Q21", "q": "Realizar um projeto pessoal de vida às vezes exige mudar de município, de estado ou de país. Desenvolver a adaptabilidade como competência socioemocional é necessário para:", "o": ["impedir que o indivíduo sinta saudades de seu local de origem.", "dificultar o aprendizado de novos conhecimentos em uma nova fase.", "lidar com os novos ritmos, fluxos e dinâmicas espaciais do local de destino.", "limitar a criação de novas necessidades ou de trajetórias diante de um obstáculo.", "inviabilizar o amadurecimento individual decorrente das mudanças."], "c": 2, "exp": "Adaptabilidade é a capacidade de se ajustar a situações novas. As outras alternativas descrevem efeitos ruins ou impossíveis.", "dica": "Adaptar-se é lidar bem com o que é novo."},
+ {"id": "e44", "mat": "his", "t": "mc", "tema": "Cidadania", "src": "ETEC 2º sem/2026 · Q28", "q": "Qual resumo biográfico é marcado por ações voltadas ao cuidado, à assistência ou à melhoria das condições de vida de outras pessoas, e que transcendem as fronteiras entre nações?", "o": ["Henry Dunant, empresário e humanitário suíço, cofundador da Cruz Vermelha e idealizador das Convenções de Genebra, dedicou-se à assistência de feridos em conflitos.", "William Shakespeare, dramaturgo e poeta inglês, autor de obras que exploram as emoções e relações humanas.", "Drauzio Varella, médico e escritor brasileiro, conhecido pela comunicação sobre saúde em livros, programas de TV e campanhas educativas.", "Alberto Santos Dumont, aeronauta e inventor brasileiro, desenvolveu o 14-Bis e contribuiu para o avanço dos transportes.", "Neymar, jogador de futebol brasileiro, conhecido pela habilidade e pelos títulos em clubes e na seleção."], "c": 0, "exp": "Henry Dunant fundou a Cruz Vermelha para cuidar de feridos de guerra em qualquer país. É o único resumo centrado em assistência internacional.", "dica": "Procure o resumo sobre ajuda humanitária entre países."},
+ {"id": "e45", "mat": "his", "t": "mc", "tema": "Cidadania · sustentabilidade", "src": "ETEC 2º sem/2026 · Q29", "q": "O argumento usado para justificar que \"ser sustentável é ser coletivo\" é:", "o": ["a ideia de carros de aplicativo e ônibus emitirem menos poluentes.", "o uso de bicicletas e carros ser mais eficiente que o transporte público.", "a necessidade de deixar a poluição em casa para usar o transporte coletivo.", "o fato de carros particulares poluírem muito transportando poucas pessoas.", "a comparação entre a quantidade de poluentes emitidos por bicicletas e ônibus."], "c": 3, "exp": "Um ônibus leva muita gente emitindo, por pessoa, menos poluição do que vários carros com um passageiro cada. Compartilhar o transporte é mais sustentável.", "dica": "Compare poluição por pessoa transportada."},
+ {"id": "p25", "mat": "por", "t": "mc", "tema": "Concordância", "q": "Qual frase está de acordo com a norma-padrão?", "o": ["Fazem dois anos que moro aqui.", "Faz dois anos que moro aqui.", "Houveram muitos problemas na festa.", "Haviam muitas pessoas na fila.", "Existe muitos livros na estante."], "c": 1, "exp": "Os verbos fazer (indicando tempo) e haver (no sentido de existir) ficam no singular: \"Faz dois anos\", \"Houve muitos problemas\", \"Havia muitas pessoas\". Já \"existir\" concorda com o sujeito: \"Existem muitos livros\".", "dica": "Fazer indicando tempo e haver com sentido de existir não vão para o plural."},
+ {"id": "p26", "mat": "por", "t": "mc", "tema": "Crase", "q": "Assinale a frase em que o uso da crase está correto.", "o": ["Vou à pé para a escola.", "Entreguei o bilhete à diretora.", "Começamos à estudar cedo.", "Sou contra à violência.", "Não falei à ninguém."], "c": 1, "exp": "Crase é a junção da preposição \"a\" com o artigo \"a\": entreguei o bilhete A + A diretora. Não há crase diante de verbo (estudar), de pronome indefinido (ninguém) ou depois de \"contra\" e \"a pé\".", "dica": "Só há crase quando dá para trocar por \"ao\" no masculino: \"entreguei ao diretor\"."},
+ {"id": "p27", "mat": "por", "t": "mc", "tema": "Ortografia", "q": "Assinale a alternativa em que todas as palavras estão escritas corretamente.", "o": ["excessão, beneficente, mexerica", "exceção, beneficente, mexerica", "exceção, beneficiente, mixerica", "excessão, beneficiente, mixerica", "exeção, beneficente, mexerica"], "c": 1, "exp": "As formas corretas são exceção (com ç), beneficente (de \"bene-ficente\") e mexerica (com x).", "dica": "Desconfie de \"excessão\" e de \"beneficiente\"."},
+ {"id": "p28", "mat": "por", "t": "mc", "tema": "Mal e mau", "q": "Complete: \"Ele ficou de ____ humor porque dormiu ____.\"", "o": ["mal / mal", "mau / mal", "mal / mau", "mau / mau"], "c": 1, "exp": "\"Mau\" é o contrário de bom (mau humor). \"Mal\" é o contrário de bem (dormiu mal).", "dica": "Troque por \"bom\" ou \"bem\" para descobrir: bom humor, dormiu bem."},
+ {"id": "p29", "mat": "por", "t": "mc", "tema": "Por que / porque", "q": "Assinale a alternativa que completa corretamente: \"____ você não veio ontem?\"", "o": ["Porque", "Por que", "Porquê", "Por quê"], "c": 1, "exp": "Em perguntas, no meio ou no início da frase, usa-se \"por que\" separado e sem acento. \"Por quê\" só aparece no fim da frase.", "dica": "É pergunta e a frase continua depois. Use separado e sem acento."},
+ {"id": "p30", "mat": "por", "t": "mc", "tema": "Figuras de linguagem", "q": "Em qual frase há uma metáfora?", "o": ["Seus olhos são duas estrelas.", "Ele é forte como um touro.", "O vento sussurrou segredos.", "Chorei rios de lágrimas.", "Já falei isso mil vezes."], "c": 0, "exp": "Metáfora é uma comparação sem usar \"como\": os olhos \"são\" estrelas. \"Forte como um touro\" é comparação, \"o vento sussurrou\" é personificação e \"rios de lágrimas\" é exagero (hipérbole).", "dica": "Procure a comparação que não usa a palavra \"como\"."},
+ {"id": "p31", "mat": "por", "t": "mc", "tema": "Figuras de linguagem", "q": "Em \"Esperei por você uma eternidade\", há uma figura de linguagem chamada:", "o": ["metáfora", "hipérbole", "comparação", "ironia"], "c": 1, "exp": "Hipérbole é o exagero. Ninguém espera uma eternidade de verdade: a frase exagera para mostrar que a espera foi muito longa.", "dica": "Qual figura é um exagero?"},
+ {"id": "p32", "mat": "por", "t": "mc", "tema": "Figuras de linguagem", "q": "Em \"O sol sorriu para as crianças\", ocorre:", "o": ["hipérbole", "ironia", "personificação", "comparação"], "c": 2, "exp": "Personificação (ou prosopopeia) é dar ação ou sentimento humano a algo que não é humano. Sol não sorri de verdade.", "dica": "Quem pratica a ação \"sorrir\" normalmente?"},
+ {"id": "p33", "mat": "por", "t": "mc", "tema": "Figuras de linguagem", "q": "Em \"Que ótimo! Choveu justo no dia do meu piquenique\", a expressão \"Que ótimo!\" tem sentido de:", "o": ["elogio sincero", "ironia", "pergunta", "ordem"], "c": 1, "exp": "Ironia é dizer o contrário do que se pensa. A pessoa está chateada com a chuva e fala \"que ótimo\" para mostrar isso.", "dica": "Ela está feliz ou chateada com a chuva?"},
+ {"id": "p34", "mat": "por", "t": "mc", "tema": "Classes de palavras", "q": "Em \"Ela correu rapidamente\", a palavra \"rapidamente\" é:", "o": ["substantivo", "adjetivo", "advérbio", "preposição"], "c": 2, "exp": "Advérbio modifica um verbo, um adjetivo ou outro advérbio. Aqui \"rapidamente\" diz como ela correu.", "dica": "Pergunte ao verbo: correu como?"},
+ {"id": "p35", "mat": "por", "t": "mc", "tema": "Classes de palavras", "q": "Em \"A menina inteligente ganhou o prêmio\", o adjetivo é:", "o": ["menina", "inteligente", "ganhou", "prêmio"], "c": 1, "exp": "Adjetivo é a palavra que dá uma característica ao substantivo. \"Inteligente\" caracteriza a menina.", "dica": "Qual palavra diz como é a menina?"},
+ {"id": "p36", "mat": "por", "t": "mc", "tema": "Substantivos coletivos", "q": "Qual é o coletivo de abelhas?", "o": ["cardume", "enxame", "manada", "matilha"], "c": 1, "exp": "Enxame é o conjunto de abelhas. Cardume é de peixes, manada é de bois ou elefantes e matilha é de cães.", "dica": "Pense no zumbido."},
+ {"id": "p37", "mat": "por", "t": "mc", "tema": "Sujeito", "q": "Em \"Choveu muito na madrugada\", o sujeito é:", "o": ["simples", "composto", "oculto", "inexistente"], "c": 3, "exp": "Verbos que indicam fenômenos da natureza (chover, ventar, nevar) não têm sujeito. A oração tem sujeito inexistente.", "dica": "Quem choveu? Não dá para responder."},
+ {"id": "p38", "mat": "por", "t": "mc", "tema": "Sujeito", "q": "Em \"Pedro e Ana viajaram ontem\", o sujeito é:", "o": ["simples", "composto", "oculto", "inexistente"], "c": 1, "exp": "O sujeito tem dois núcleos, Pedro e Ana. Por isso é composto.", "dica": "Conte quantos núcleos o sujeito tem."},
+ {"id": "p39", "mat": "por", "t": "mc", "tema": "Verbos", "q": "Em \"Quando eu era criança, brincava na rua todos os dias\", o tempo verbal de \"brincava\" é:", "o": ["presente do indicativo", "pretérito perfeito", "pretérito imperfeito", "futuro do presente"], "c": 2, "exp": "O pretérito imperfeito indica uma ação passada que se repetia ou durava, como \"brincava todos os dias\".", "dica": "A ação aconteceu várias vezes no passado."},
+ {"id": "p40", "mat": "por", "t": "mc", "tema": "Vozes verbais", "q": "Em \"O livro foi lido pela turma\", a voz verbal é:", "o": ["ativa", "passiva", "reflexiva", "imperativa"], "c": 1, "exp": "Na voz passiva, o sujeito (o livro) sofre a ação. Quem pratica a ação (a turma) aparece como agente da passiva.", "dica": "O livro leu ou foi lido?"},
+ {"id": "p41", "mat": "por", "t": "mc", "tema": "Vocabulário", "q": "Qual palavra é sinônimo de \"efêmero\"?", "o": ["eterno", "passageiro", "forte", "antigo"], "c": 1, "exp": "Efêmero é aquilo que dura pouco, ou seja, passageiro.", "dica": "É o contrário de eterno."},
+ {"id": "p42", "mat": "por", "t": "mc", "tema": "Vocabulário", "q": "Qual é o antônimo de \"escassez\"?", "o": ["falta", "carência", "abundância", "pobreza"], "c": 2, "exp": "Escassez é falta. O contrário é abundância, que é ter muito.", "dica": "Escassez = pouco. Qual é o contrário?"},
+ {"id": "p43", "mat": "por", "t": "mc", "tema": "Pontuação", "q": "Qual frase está corretamente pontuada?", "o": ["Maria venha cá.", "Maria, venha cá.", "Maria venha, cá.", "Maria venha cá,"], "c": 1, "exp": "O vocativo, que é o nome de quem a gente chama, vem separado por vírgula.", "dica": "Quem está sendo chamado?"},
+ {"id": "p44", "mat": "por", "t": "mc", "tema": "Pontuação", "q": "Assinale a frase em que as vírgulas da enumeração estão corretas.", "o": ["Comprei, maçã pera uva, e banana.", "Comprei maçã, pera, uva, e banana.", "Comprei maçã, pera, uva e banana.", "Comprei maçã pera, uva e, banana."], "c": 2, "exp": "Na enumeração separam-se os itens com vírgula e, antes do último, usa-se \"e\" sem vírgula.", "dica": "Antes do \"e\" final não se usa vírgula."},
+ {"id": "p45", "mat": "por", "t": "mc", "tema": "Interpretação", "q": "Qual foi a principal razão para a mudança no horário da biblioteca?", "o": ["O aumento do número de funcionários.", "Pedidos de estudantes que trabalham durante a semana.", "A reforma do prédio.", "A queda no número de livros."], "c": 1, "exp": "O texto diz que a mudança atende a pedidos de estudantes que trabalham durante a semana.", "dica": "Releia a última frase do texto.", "ctx": "A biblioteca do bairro passou a abrir também aos sábados, das 9h às 13h. Segundo a coordenadora, a mudança atende a pedidos de estudantes que trabalham durante a semana."},
+ {"id": "p46", "mat": "por", "t": "mc", "tema": "Interpretação", "q": "O que se pode concluir do trecho?", "o": ["Lia nunca usa guarda-chuva.", "Provavelmente havia chovido ou ainda estava chovendo.", "Lia estava sem sair de casa há dias.", "A janela estava quebrada."], "c": 1, "exp": "Chão molhado e guarda-chuva sugerem chuva. O texto não diz isso diretamente, mas permite concluir.", "dica": "Chão molhado mais guarda-chuva, o que isso sugere?", "ctx": "Quando Lia abriu a janela e viu o chão molhado, pegou o guarda-chuva e saiu."},
+ {"id": "p47", "mat": "por", "t": "mc", "tema": "Interpretação", "q": "A ideia central do texto é que:", "o": ["adolescentes devem dormir menos para estudar.", "dormir bem é importante para o aprendizado e para a saúde.", "o cérebro descansa totalmente durante o sono.", "memórias são formadas apenas de dia."], "c": 1, "exp": "O texto afirma que o sono é importante para organizar memórias e recuperar o corpo, e que dormir pouco atrapalha a concentração.", "dica": "Qual alternativa resume o texto inteiro?", "ctx": "Dormir bem não é luxo: durante o sono, o cérebro organiza memórias e o corpo se recupera. Por isso, adolescentes que dormem pouco costumam ter mais dificuldade de concentração."},
+ {"id": "p48", "mat": "por", "t": "mc", "tema": "Tipos de texto", "q": "Um texto que ensina, passo a passo, como preparar uma receita é:", "o": ["narrativo", "instrucional", "descritivo", "poético"], "c": 1, "exp": "Texto instrucional ensina a fazer algo, com verbos no imperativo e etapas organizadas.", "dica": "Receitas e manuais de montagem pertencem a qual tipo?"},
+ {"id": "p49", "mat": "por", "t": "mc", "tema": "Gêneros textuais", "q": "A principal finalidade de uma propaganda é:", "o": ["informar com imparcialidade.", "convencer o público a consumir um produto ou aderir a uma ideia.", "narrar uma história fictícia.", "explicar um conceito científico."], "c": 1, "exp": "A propaganda quer persuadir, ou seja, convencer o leitor a comprar ou a adotar uma ideia.", "dica": "Pense: por que anúncios existem?"},
+ {"id": "p50", "mat": "por", "t": "mc", "tema": "Coesão", "q": "Em \"Ana encontrou Bia e entregou-lhe o livro\", a palavra \"lhe\" se refere a:", "o": ["Ana", "Bia", "o livro", "ninguém"], "c": 1, "exp": "O pronome \"lhe\" substitui \"a Bia\", que recebeu o livro.", "dica": "Quem recebeu o livro?"},
+ {"id": "p51", "mat": "por", "t": "mc", "tema": "Conjunções", "q": "Em \"Estudei muito, mas não passei\", a conjunção \"mas\" indica:", "o": ["causa", "oposição", "conclusão", "tempo"], "c": 1, "exp": "\"Mas\" liga duas ideias que se opõem: estudou muito e, ainda assim, não passou.", "dica": "A segunda parte contraria a primeira?"},
+ {"id": "p52", "mat": "por", "t": "mc", "tema": "Conjunções", "q": "Em \"Não saí de casa porque chovia\", a conjunção \"porque\" indica:", "o": ["causa", "oposição", "finalidade", "condição"], "c": 0, "exp": "\"Porque\" apresenta o motivo de não ter saído: a chuva.", "dica": "Qual é o motivo de não ter saído?"},
+ {"id": "p53", "mat": "por", "t": "mc", "tema": "Regência", "q": "Assinale a frase de acordo com a norma-padrão.", "o": ["Assistimos o filme ontem.", "Assistimos ao filme ontem.", "Assistimos no filme ontem.", "Assistimos do filme ontem."], "c": 1, "exp": "No sentido de \"ver\", o verbo assistir pede a preposição \"a\": assistimos AO filme.", "dica": "Assistir no sentido de ver pede preposição."},
+ {"id": "p54", "mat": "por", "t": "mc", "tema": "Plural", "q": "Qual é o plural de \"cidadão\"?", "o": ["cidadões", "cidadãos", "cidadães", "cidadans"], "c": 1, "exp": "A maioria das palavras terminadas em -ão faz plural em -ãos, como cidadão e irmão. Outras fazem em -ões (balão, balões) ou -ães (pão, pães).", "dica": "É a mesma regra de \"irmão\"."},
+ {"id": "p55", "mat": "por", "t": "mc", "tema": "Concordância", "q": "Assinale a frase correta:", "o": ["Os meninos chegou cedo.", "Os meninos chegaram cedo.", "Os meninos chegarão ontem.", "Os menino chegaram cedo."], "c": 1, "exp": "O verbo concorda com o sujeito: \"os meninos\" está no plural, então o verbo vai para \"chegaram\".", "dica": "Quem chegou? O sujeito está no plural."}
 ];
 const QB={};QS.forEach(q=>{QB[q.id]=q;});
 
@@ -472,7 +553,8 @@ const MISSOES={
  cie:{titulo:'Laboratório Secreto',mat:'Ciências',fala:'missao_cie'},
  por:{titulo:'Biblioteca Encantada',mat:'Português',fala:'missao_por'},
  rapido:{titulo:'Desafio rápido',mat:'Mistura',fala:'missao_rapido'},
- rev:{titulo:'Revisão dos erros',mat:'Revisão',fala:'missao_rev'}
+ rev:{titulo:'Revisão dos erros',mat:'Revisão',fala:'missao_rev'},
+ sim:{titulo:'Simulado',mat:'Mistura',fala:'missao_sim'}
 };
 
 /* falas do guia: o texto aparece na tela e, se existir o arquivo audio/<id>.mp3, ele toca */
@@ -492,6 +574,7 @@ const FALAS={
  missao_por:'As palavras fugiram dos livros! Bora colocar tudo no lugar?',
  missao_por_2:'Hora de ler com atenção. Cada detalhe conta!',
  missao_rapido:'Desafio rápido! Poucas perguntas, sem pressão.',
+ missao_sim:'Hora do simulado! Vinte perguntas misturadas, como na prova. Leia com calma e vá até o fim.',
  missao_rev:'Essas perguntas voltaram para você mostrar que ficou mais forte.',
  acerto_1:'Nham! Essa moeda tinha gosto de acerto!',
  acerto_2:'Cling! A tranca estalou!',
@@ -543,6 +626,7 @@ const THEMES={
   {id:'arquivo',nome:'A Biblioteca Encantada',ab:'As palavras fugiram dos livros! Cada acerto devolve um livro para a estante.',obj:'Arrume a biblioteca!',ok:'Livro {n} de {t} no lugar!',fim:'Biblioteca arrumada! Que leitura!'},
   {id:'sala',nome:'O Diário Secreto',ab:'Um diário antigo está trancado com enigmas de português.',obj:'Destranque o diário!',ok:'Cadeado {n} de {t} aberto!',fim:'Diário aberto! Mandou bem!'}],
  rapido:[{id:'invasao',nome:'A Invasão das Questões Antigas',ab:'Poucas perguntas rápidas para defender o cofre. Sem pressa se quiser.',obj:'Defenda o cofre!',ok:'Defesa {n} de {t} ativada!',fim:'Cofre protegido!'}],
+ sim:[{id:'invasao',nome:'Simulado do vestibulinho',ab:'Vinte perguntas misturadas, como na prova.',obj:'Simulado: vinte perguntas, uma de cada vez.',ok:'Certo! {n} acertos até agora.',fim:'Simulado concluído!'}],
  rev:[{id:'sala',nome:'A Sala Secreta',ab:'Essas perguntas voltaram para você mostrar que ficou mais forte.',obj:'Abra a sala secreta!',ok:'Trava {n} da sala secreta aberta!',fim:'Sala secreta aberta!'}]
 };
 function themeOf(k){const a=THEMES[k];return a[P.sess%a.length];}
@@ -641,7 +725,7 @@ function padrao(){return{
   owned:{cama:1,tapete:1,'w:ceu':1,'f:madeira':1,'p:listras':1,'p:liso':1,hs0:1,hs1:1,hs2:1,top0:1,bot0:1,bot1:1,shoe0:1,'a:nenhum':1},
   pos:{cama:{x:0,y:3},tapete:{x:2,y:2},avatar:{x:3,y:3},cofrinho:{x:5,y:3}},
   wall:'ceu',pat:'listras',floor:'madeira',q:{},vales:[],
-  rv2:1,serial:0,ganhas:0,
+  rv2:1,serial:0,ganhas:0,sims:[],trilha:{},resume:null,bk:0,
   rewards:[{id:'r1',nome:'Doce pequeno',custo:60},{id:'r2',nome:'Salgadinho',custo:100},{id:'r3',nome:'Escolher um filme ou anime',custo:160},{id:'r4',nome:'Lanche ou sorvete',custo:220},{id:'r5',nome:'Recompensa especial combinada',custo:350}]
 };}
 function load(){
@@ -1136,13 +1220,13 @@ function syncLevel(){
 }
 
 /* ================= palco da missão ================= */
-const ST={anim:'idle',t0:0,open:0,target:0,coins:[],chew:0,oops:0,scene:'cofre',n:5};
+const ST={anim:'idle',t0:0,open:0,target:0,coins:[],chew:0,oops:0,scene:'trilha',n:5,marks:[],pp:0};
 const R={phase:'idle',t0:0};
 function stageEvent(kind,okCount,total){
   const n=Date.now();
-  if(kind==='ok'){ST.anim='happy';ST.t0=n;ST.coins.push({t:n});ST.target=okCount/total;}
-  else if(kind==='bad'){ST.anim='oops';ST.t0=n;ST.oops=n;}
-  else if(kind==='reset'){ST.anim='idle';ST.open=0;ST.target=0;ST.coins=[];}
+  if(kind==='ok'){ST.anim='happy';ST.t0=n;ST.coins.push({t:n,x:4+Math.round(ST.pp*76)+8});ST.target=okCount/total;ST.marks.push('ok');}
+  else if(kind==='bad'){ST.anim='oops';ST.t0=n;ST.oops=n;ST.marks.push('no');}
+  else if(kind==='reset'){ST.anim='idle';ST.open=0;ST.target=0;ST.coins=[];ST.marks=[];ST.pp=0;}
 }
 function drawDoor(prog,col,col2){
   const dx=48,dy=8,dw=24,dh=48;
@@ -1196,9 +1280,38 @@ function drawScene(sc,now){
   }
   rect(0,56,120,1,'#07101f');
 }
+function drawTrilha(now){
+  const n=ST.n||5,mk=ST.marks||[],x0=14,x1=86;
+  const goal=mk.length/n;ST.pp+=(goal-ST.pp)*.12;
+  rect(0,0,120,44,'#16385a');
+  for(let i=0;i<10;i++){if((i+Math.floor(now/400))%3)rect((i*41)%118,(i*13)%20,1,1,'#fff7e3');}
+  rect(0,26,120,6,'#1f4f6e');rect(0,29,120,3,'#27658a');
+  rect(0,34,120,10,'#3f8f3a');rect(0,34,120,1,'#5cbf52');rect(0,40,120,4,'#8a6a35');
+  for(let x=x0;x<=x1+8;x+=4)rect(x,37,2,1,'#e8d3a0');
+  if(n<=8){for(let i=0;i<n;i++){const sx=Math.round(x0+((i+1)/n)*(x1-x0)),m=mk[i];
+    if(m==='ok')coinSpr(sx-4,27,i);
+    else if(m==='no'){for(let k=0;k<5;k++){rect(sx-3+k,31+k,1,1,'#ff5d8f');rect(sx+1-k,31+k,1,1,'#ff5d8f');}}
+    else{rect(sx-1,36,3,3,'#ffd23f');rect(sx,35,1,1,'#ffd23f');}}}
+  const ph=ST.anim==='happy'&&now-ST.t0<900?'happy':(ST.anim==='oops'&&now-ST.t0<1400?'oops':'idle');
+  let jy=0;if(ph==='happy')jy=-Math.round(Math.abs(Math.sin((now-ST.t0)/900*Math.PI*2))*6);
+  else if(Math.abs(goal-ST.pp)>.01)jy=-(Math.floor(now/130)%2);
+  const ax=4+Math.round(ST.pp*76);
+  rect(ax-1,39,17,2,'rgba(0,0,0,.3)');
+  drawAvatar(X,ax,11+jy,P.av,ph);
+  if(ph==='oops'&&Math.floor(now/200)%2===0){rect(ax+12,4,5,5,'#ffe27a');rect(ax+13,9,3,2,'#b9803f');}
+  const chewing=now-ST.chew<700,fr=chewing?'open':(Math.floor(now/2500)%7===0&&Math.floor(now/120)%3===0?'blink':'idle');
+  rect(97,39,17,2,'rgba(0,0,0,.3)');
+  sprRows(X,chestFrame(fr),CHP,98,40-15-(chewing?(Math.floor(now/100)%2):0));
+  ST.coins=ST.coins.filter(c=>{
+    const p=(now-c.t)/750;if(p>=1){ST.chew=now;snd('chew');return false;}
+    const sx=c.x==null?20:c.x,x=sx+(104-sx)*p,y=14+(30-14)*p-Math.sin(p*Math.PI)*10;
+    coinSpr(x,y,0);return true;
+  });
+}
 function drawStage(cv){
   X=cv.getContext('2d');X.clearRect(0,0,120,64);
   const now=Date.now();
+  if(ST.scene==='trilha'){drawTrilha(now);return;}
   ST.open+=(ST.target-ST.open)*.18;
   drawScene(ST.scene,now);
   const ph=ST.anim==='happy'&&now-ST.t0<900?'happy':(ST.anim==='oops'&&now-ST.t0<1400?'oops':'idle');
@@ -1259,7 +1372,7 @@ function toast(msg){
   const t=document.createElement('div');t.className='toast pb-flat';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
 }
 function spark(ms){sparkUntil=Date.now()+(ms||2200);}
-const CFG={capDia:80,acerto:2,revisao:1,sequencia:1,missao:2,minAcerto:0.6,bauMin:2,bauMax:4,surpresa:0.1};
+const CFG={simAcerto:1,semana:6,capDia:80,acerto:2,revisao:1,sequencia:1,missao:2,minAcerto:0.6,bauMin:2,bauMax:4,surpresa:0.1};
 function diaKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function diaObj(){const k=diaKey();if(!P.dia||P.dia.d!==k)P.dia={d:k,c:0,av:0};return P.dia;}
 function restaHoje(){return Math.max(0,CFG.capDia-diaObj().c);}
@@ -1292,7 +1405,7 @@ function logoHTML(){
    '<span class="t2">COFRE DAS</span><span class="t3">MOEDAS<br>GULOSAS</span></div>';
 }
 
-const APP_VER='1.5.0',IG_URL='https://www.instagram.com/jp.digitaal/';
+const APP_VER='1.6.0',IG_URL='https://www.instagram.com/jp.digitaal/';
 function sp(){return P.av.g==='m'?'Seu personagem':'Sua personagem';}
 function fixAvName(){if(FI.avatar)FI.avatar.nome=P.av.g==='m'?'Meu personagem':'Minha personagem';if(FI.tapete)FI.tapete.nome=P.av.g==='m'?'Tapete azul':'Tapete rosa';}
 function hasSave(){return !!(P.intro||P.corretas>0||P.moedas>0);}
@@ -1330,26 +1443,33 @@ function domTotals(mat){
   return r;
 }
 function viewMissoes(){
-  const rev=revIds().length;
+  const rev=revIds().length,t=trl();
   const tot=k=>QS.filter(q=>q.mat===k).length;
-  let domAll=0;['mat','his','por','cie'].forEach(k=>{domAll+=domTotals(k).dom;});
+  let domAll=0;TRI_K.forEach(k=>{domAll+=domTotals(k).dom;});
+  const feitas=TRI_K.filter(k=>t.p[k]).length;
   const stop=(k,letra,nome)=>{
-    const th=themeOf(k),d=domTotals(k),t=tot(k),pct=t?Math.round(d.dom/t*100):0;
-    return '<li class="st sub"><span class="nd '+(pct>=80?'ok':'fut')+'"><b>'+letra+'</b></span><div><b>'+nome+'</b><small>'+esc(th.nome)+'</small>'+
-      '<div class="pbar" role="img" aria-label="'+d.dom+' de '+t+' dominadas"><i style="width:'+pct+'%"></i></div>'+
-      '<span class="pgl">'+d.dom+' de '+t+' dominadas'+(d.rev?' · '+d.rev+' para revisar':'')+'</span>'+
-      '<button class="btn gold pb sm" data-act="start" data-k="'+k+'" style="margin-top:8px">Explorar · 5 perguntas</button></div></li>';
+    const th=themeOf(k),d=domTotals(k),n=tot(k),pct=n?Math.round(d.dom/n*100):0,feita=!!t.p[k];
+    return '<li class="st sub"><span class="nd '+(feita?'ok':'fut')+'">'+(feita?'<img class="px" src="'+COIN_URL+'" alt="">':'<b>'+letra+'</b>')+'</span><div><b>'+nome+'</b><small>'+(feita?'Concluída nesta semana':esc(th.nome))+'</small>'+
+      '<div class="pbar" role="img" aria-label="'+d.dom+' de '+n+' dominadas"><i style="width:'+pct+'%"></i></div>'+
+      '<span class="pgl">'+d.dom+' de '+n+' dominadas'+(d.rev?' · '+d.rev+' para revisar':'')+'</span>'+
+      '<div class="brow"><button class="btn gold pb sm" data-act="start" data-k="'+k+'">'+(feita?'Explorar de novo':'Explorar · 5 perguntas')+'</button><button class="btn pb sm" data-act="start" data-k="'+k+'" data-t="1">Com tempo ('+fmtT(225)+')</button></div></div></li>';
   };
-  let h='<div class="stack" style="gap:14px"><div><h2>Trilha do conhecimento</h2><p class="small muted">'+domAll+' de '+QS.length+' perguntas dominadas · Moedas de hoje: '+diaObj().c+' de '+CFG.capDia+'</p></div>'+
-   '<section class="tmap pb" aria-label="Trilha do conhecimento"><ol class="tl">'+
-   '<li class="st"><span class="nd cur"><img class="px" src="'+thumb(P.av,'head')+'" alt=""></span><div><b>Você está aqui</b><small>Escolha uma parada e siga a trilha</small></div></li>'+
+  let h='<div class="stack" style="gap:14px"><div><h2>Trilha do conhecimento</h2><p class="small muted">'+domAll+' de '+QS.length+' perguntas dominadas · Moedas de hoje: '+diaObj().c+' de '+CFG.capDia+'</p></div>';
+  if(resumeOk()){const r=P.resume;h+='<section class="card hot"><h3 style="margin-bottom:4px">Missão em andamento</h3><p class="small">'+esc(MISSOES[r.k].titulo)+' · pergunta '+(r.res.length+1)+' de '+r.ids.length+'</p><div class="brow"><button class="btn gold pb sm" data-act="continuar">Continuar</button><button class="btn pb sm" data-act="descartar">Descartar</button></div></section>';}
+  h+='<section class="card"><h3 style="margin-bottom:4px">Simulado do vestibulinho</h3><p class="small muted">20 perguntas misturadas, com nota por matéria no fim.</p>'+simHist()+'<button class="btn mint pb sm" data-act="start" data-k="sim" style="margin-top:8px">Fazer simulado</button></section>';
+  h+='<section class="tmap pb" aria-label="Trilha da semana"><div class="tmh"><span>Trilha da semana</span><b>'+feitas+' de 4 paradas</b></div><ol class="tl">'+
+   '<li class="st"><span class="nd cur"><img class="px" src="'+thumb(P.av,'head')+'" alt=""></span><div><b>Você está aqui</b><small>Conclua as 4 paradas para abrir o baú da semana. A trilha recomeça toda segunda-feira.</small></div></li>'+
    stop('mat','M','Matemática')+stop('his','H','História e Geografia')+stop('por','P','Português')+stop('cie','C','Ciências')+
-   '<li class="st sub"><span class="nd '+(rev?'no':'fut')+'">'+(rev?SVG_X:'<b>R</b>')+'</span><div><b>Revisão dos erros</b><small>'+(rev?rev+' pergunta'+(rev>1?'s':'')+' esperando':'Nada para revisar. Bom sinal!')+'</small>'+
-   (rev?'<button class="btn coral pb sm" data-act="start" data-k="revi" style="margin-top:8px">Revisar agora</button>':'')+'</div></li>'+
-   '<li class="st end sub"><span class="nd chest">'+SVG_CHEST.closed+'</span><div><b>Baú final: desafio rápido</b><small>3 perguntas misturadas, com ou sem tempo</small><button class="btn mint pb sm" data-act="start" data-k="rapido" style="margin-top:8px">Abrir desafio rápido</button></div></li>'+
+   '<li class="st end sub"><span class="nd chest'+(t.bau?' got':'')+'">'+(t.bau?SVG_CHEST.open:SVG_CHEST.closed)+'</span><div><b>Baú da semana</b><small>'+(t.bau?'Aberto! Uma nova trilha começa na segunda-feira.':(feitas===4?'Pronto para abrir: +'+CFG.semana+' moedas':'Faltam '+(4-feitas)+' parada'+(4-feitas>1?'s':'')+' para abrir'))+'</small>'+
+   (!t.bau&&feitas===4?'<button class="btn gold pb sm" data-act="bausemana" style="margin-top:8px">Abrir o baú da semana</button>':'')+'</div></li>'+
    '</ol></section>'+
-   '<p class="small muted">'+QS.length+' perguntas: parte vem de provas reais do vestibulinho da ETEC e parte foi escrita para este jogo no mesmo estilo. Nas de Português das provas, um resumo mostra do que trata o texto, e o link abre o caderno oficial.</p></div>';
-  return h.replace('data-k="revi"','data-k="rev"');
+   '<section class="card"><h3 style="margin-bottom:6px">Mais para treinar</h3>'+
+   '<div class="brow"><button class="btn mint pb sm" data-act="start" data-k="rapido">Desafio rápido</button>'+(rev?'<button class="btn coral pb sm" data-act="start" data-k="rev">Revisar erros ('+rev+')</button>':'')+'</div>'+
+   (rev?'':'<p class="small muted" style="margin-top:6px">Nada para revisar. Bom sinal!</p>')+'</section>';
+  const velho=!P.bk||(Date.now()-P.bk)>7*864e5;
+  if(P.moedas>=20&&velho)h+='<section class="card"><h3 style="margin-bottom:4px">Guarde seu progresso</h3><p class="small muted">Se o navegador for limpo, as moedas se perdem. Faça um backup rápido.</p><button class="btn pb sm" data-act="backup" style="margin-top:8px">Fazer backup</button></section>';
+  h+='<p class="small muted">'+QS.length+' perguntas: parte vem de provas reais do vestibulinho da ETEC e parte foi escrita para este jogo no mesmo estilo. Nas de Português das provas, um resumo mostra do que trata o texto, e o link abre o caderno oficial.</p></div>';
+  return h;
 }
 
 /* ----- loja: decorar ----- */
@@ -1452,6 +1572,12 @@ function pickIds(k){
     const pool=QS.filter(q=>q.mat===k).map(q=>q.id);
     const rank=id=>({revisar:0,nova:1,praticando:2,dominada:3})[stateOf(id)]+Math.random()*1.2;
     ids=pool.sort((a,b)=>rank(a)-rank(b)).slice(0,5);ids=shuffle(ids);
+  }else if(k==='sim'){
+    const quota={mat:5,por:6,his:4,cie:5};ids=[];
+    Object.keys(quota).forEach(m=>{const pool=QS.filter(q=>q.mat===m).map(q=>q.id);
+      const rank=id=>({revisar:0,nova:1,praticando:2,dominada:3})[stateOf(id)]+Math.random()*1.5;
+      ids=ids.concat(pool.sort((a,b)=>rank(a)-rank(b)).slice(0,quota[m]));});
+    ids=shuffle(ids);
   }else if(k==='rev')ids=shuffle(revIds()).slice(0,5);
   else{const nd=QS.filter(q=>stateOf(q.id)!=='dominada').map(q=>q.id);ids=shuffle(nd.length>=3?nd:QS.map(q=>q.id)).slice(0,3);}
   return ids;
@@ -1461,8 +1587,9 @@ function startMission(k,timed,pre){
   if(!ids.length){toast('Nada para jogar agora.');return;}
   const th=themeOf(k);
   P.sess++;
-  stageEvent('reset');ST.scene=th.id;ST.n=ids.length;R.phase='idle';
-  V.m={k:k,th:th,ids:ids,i:0,res:[],coins:0,stage:'q',timed:!!timed,tleft:75,paused:false,cur:null,streak:0,say:say(varId(MISSOES[k].fala,2)),bau:false,msg:''};
+  const tmax=k==='sim'?1800:(k==='rapido'?75:ids.length*45);
+  stageEvent('reset');ST.scene='trilha';ST.n=ids.length;R.phase='idle';
+  V.m={k:k,th:th,ids:ids,i:0,res:[],coins:0,stage:'q',timed:!!timed,tleft:tmax,tmax:tmax,paused:false,cur:null,streak:0,say:say(k==='sim'?'missao_sim':varId(MISSOES[k].fala,2)),bau:false,msg:''};
   newQ();
 }
 function newQ(){
@@ -1473,11 +1600,12 @@ function newQ(){
   if(M.i===0&&M.timed)startTimer();
 }
 let TM=null;
+function fmtT(s){s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function startTimer(){
   clearInterval(TM);
   TM=setInterval(()=>{
     const M=V.m;if(!M||M.paused||M.stage==='fim')return;
-    M.tleft--;const el=document.getElementById('tbar');if(el)el.style.width=Math.max(0,M.tleft/75*100)+'%';
+    M.tleft--;const el=document.getElementById('tbar');if(el)el.style.width=Math.max(0,M.tleft/(M.tmax||75)*100)+'%';const tt=document.getElementById('ttxt');if(tt)tt.textContent=fmtT(M.tleft);
     if(M.tleft<=0){clearInterval(TM);finishMission(true);render();}
   },1000);
 }
@@ -1566,6 +1694,7 @@ function qBody(q,C){
 }
 function viewMission(){
   const M=V.m;
+  if(M.stage==='choose'&&M.k==='sim')return viewSimChoose(M);
   if(M.stage==='choose')return '<div class="stack" style="gap:14px"><button class="btn ghost sm" data-act="exit">Voltar</button>'+guide(FALAS.missao_rapido)+trailMap(M,'Desafio rápido')+
      '<button class="btn mint pb" data-act="timed" data-v="1">Explorar com tempo (75 s)</button><button class="btn pb" data-act="timed" data-v="0">Explorar sem pressa</button><p class="tnote">Com tempo, você tem 75 segundos para chegar ao baú.</p></div>';
   if(M.stage==='fim')return viewFim();
@@ -1573,10 +1702,10 @@ function viewMission(){
   let h='<div class="mtop"><div class="mbar"><button class="btn ghost sm" data-act="exit">Sair</button>'+
    '<div class="coins pb-flat" aria-label="'+P.moedas+' moedas"><img class="px" src="'+COIN_URL+'" alt=""><span>'+P.moedas+'</span></div>'+
    '<button class="btn sm pb-flat" data-act="pause">Pausar</button></div>'+
-   (M.timed?'<div class="bar timer pb-flat"><i id="tbar" style="width:'+Math.max(0,M.tleft/75*100)+'%"></i></div>':'')+
-   '<div class="roomwrap pb-flat"><canvas class="stage" width="120" height="64" role="img" aria-label="'+esc(th.nome)+'"></canvas></div>'+
-   '<p class="obj">'+esc(th.obj)+'</p>'+
-   trailStrip(M,false)+'<div class="lrow" style="justify-content:center"><div class="streak" aria-label="Sequência de acertos"><span>Sequência</span> '+[0,1,2].map(i=>'<i class="'+(i<(M.streak%3)?'on':'')+'"></i>').join('')+'</div></div></div>'+
+   (M.timed?'<div class="bar timer pb-flat"><i id="tbar" style="width:'+Math.max(0,M.tleft/(M.tmax||75)*100)+'%"></i></div><p class="ttxt" id="ttxt">'+fmtT(M.tleft)+'</p>':'')+
+   '<div class="roomwrap pb-flat"><canvas class="stage" width="120" height="44" role="img" aria-label="Trilha do tesouro"></canvas></div>'+
+   '<p class="obj">'+esc(M.k==='sim'?th.obj:'Siga a trilha até o baú do tesouro!')+'</p>'+
+   (M.k==='sim'?simBar(M):trailStrip(M,false))+'<div class="lrow" style="justify-content:center"><div class="streak" aria-label="Sequência de acertos"><span>Sequência</span> '+[0,1,2].map(i=>'<i class="'+(i<(M.streak%3)?'on':'')+'"></i>').join('')+'</div></div></div>'+
    '<div class="stack" style="gap:14px;padding-top:14px">'+
    '<div class="card qcard pb"><p class="small muted" style="margin-bottom:8px">Pergunta '+(M.i+1)+' de '+M.ids.length+' · '+q.tema+(q.src?' · '+q.src:'')+'</p>'+(q.ctx?'<details class="ctx" open><summary>Sobre o texto</summary><p>'+esc(q.ctx)+'</p><a href="'+q.url+'" target="_blank" rel="noopener">Abrir o caderno oficial ('+q.qn+')</a></details>':'')+'<p class="qtxt">'+esc(q.q)+'</p>'+qBody(q,C);
   if(!C.done){
@@ -1592,6 +1721,7 @@ function viewMission(){
   return h+'</div>';
 }
 function viewFim(){
+  if(V.m.k==='sim')return viewFimSim();
   const M=V.m,ok=M.res.filter(r=>r.ok).length,th=M.th;
   const playing=R.phase==='play'&&!M.bau;
   let h='<div class="stack" style="gap:14px"><div class="card hot" style="text-align:center"><h2 style="margin-bottom:6px">'+(M.timeout?'O tempo acabou':esc(th.nome))+'</h2>'+
@@ -1625,17 +1755,17 @@ function resolve(ok){
   M.res[M.i]={ok:ok,hint:C.hint};
   if(ok){
     P.corretas++;M.streak++;
-    ganhar(CFG.acerto);
+    ganhar(M.k==='sim'?CFG.simAcerto:CFG.acerto);
     if(M.k==='rev'&&wasRev)setTimeout(()=>ganhar(CFG.revisao),500);
-    if(M.streak===3&&!M.seqPago){M.seqPago=1;setTimeout(()=>ganhar(CFG.sequencia),900);}
-    if(!M.surp&&Math.random()<CFG.surpresa){M.surp=1;setTimeout(()=>{ganhar(1);toast('Surpresa! A Senhorita Moedas achou 1 moeda extra!');},1400);}
-    const okN=M.res.filter(r=>r.ok).length;M.msg=M.th.ok.replace('{n}',okN).replace('{t}',M.ids.length);
+    if(M.k!=='sim'&&M.streak===3&&!M.seqPago){M.seqPago=1;setTimeout(()=>ganhar(CFG.sequencia),900);}
+    if(M.k!=='sim'&&!M.surp&&Math.random()<CFG.surpresa){M.surp=1;setTimeout(()=>{ganhar(1);toast('Surpresa! A Senhorita Moedas achou 1 moeda extra!');},1400);}
+    const okN=M.res.filter(r=>r.ok).length;M.msg=M.k==='sim'?M.th.ok.replace('{n}',okN).replace('{t}',M.ids.length):('Moeda no baú! '+okN+' de '+M.ids.length+' paradas.');
     snd('ok');vibra(30);M.say=say(M.streak%3===0?varId('sequencia',2):rid('acerto',8));
     stageEvent('ok',M.res.filter(r=>r.ok).length,M.ids.length);
   }else{
     M.streak=0;snd('bad');M.say=say(rid('erro',6));stageEvent('bad');
   }
-  updMastery(q,ok,C.hint);save();
+  updMastery(q,ok,C.hint);snapResume();save();
 }
 function answerMC(k){
   const M=V.m,C=M.cur,q=QB[M.ids[M.i]];
@@ -1644,11 +1774,105 @@ function answerMC(k){
 }
 function finishMission(timeout){
   const M=V.m;clearInterval(TM);M.timeout=!!timeout;
-  if(!timeout){const okN=M.res.filter(r=>r&&r.ok).length;M.bom=okN>=Math.ceil(M.ids.length*CFG.minAcerto);if(M.bom){ganhar(CFG.missao);P.missoes++;ST.target=1;snd('door');}else{ST.target=okN/M.ids.length;snd('bad');}M.nOk=okN;}
+  const okN=M.res.filter(r=>r&&r.ok).length;M.nOk=okN;
+  if(M.k==='sim'){
+    M.bom=okN>=Math.ceil(M.ids.length*CFG.minAcerto);
+    const pm={};M.ids.forEach((id,i)=>{const m=QB[id].mat;(pm[m]=pm[m]||[0,0])[1]++;if(M.res[i]&&M.res[i].ok)pm[m][0]++;});
+    M.pm=pm;M.prev=(P.sims||[]).slice(-1)[0]||null;
+    P.sims=(P.sims||[]).concat([{d:diaKey(),ok:okN,n:M.ids.length,pm:pm,to:timeout?1:0,sec:(M.tmax||0)-(M.tleft||0)}]).slice(-12);
+    snd(M.bom?'up':'bad');
+  }else if(!timeout){M.bom=okN>=Math.ceil(M.ids.length*CFG.minAcerto);if(M.bom){ganhar(CFG.missao);P.missoes++;ST.target=1;snd('door');}else{ST.target=okN/M.ids.length;snd('bad');}}
+  if(!timeout&&M.bom&&TRI_K.indexOf(M.k)>=0){trl().p[M.k]=1;}
+  P.resume=null;
   M.novos=syncLevel();
   if(M.novos.length){snd('up');spark(4000);}
-  M.stage='fim';M.say=say(timeout?'fim_tempo':(M.bom===false?(M.nOk===0?'fim_zero':'fim_pouco'):(M.novos.length?'nivel':varId('fim_ok',3))));
+  M.stage='fim';
+  if(M.k==='sim')M.say={id:'sim_fim',txt:timeout?'O tempo acabou! Veja o que você fez até aqui e o que vale revisar.':'Simulado terminado! Veja onde você foi bem e o que vale revisar.'};
+  else M.say=say(timeout?'fim_tempo':(M.bom===false?(M.nOk===0?'fim_zero':'fim_pouco'):(M.novos.length?'nivel':varId('fim_ok',3))));
   V.say={id:M.say.id,txt:M.say.txt};save();
+}
+
+/* ===== trilha da semana, retomada, simulado, backup ===== */
+const TRI_K=['mat','his','por','cie'];
+function semanaKey(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function trl(){const w=semanaKey();if(!P.trilha||P.trilha.w!==w)P.trilha={w:w,p:{},bau:0};if(!P.trilha.p)P.trilha.p={};return P.trilha;}
+function snapResume(){const M=V.m;if(!M||!M.ids||M.stage==='choose')return;
+  P.resume={k:M.k,ids:M.ids,res:M.res.map(r=>r?{ok:!!r.ok,hint:!!r.hint}:null),coins:M.coins||0,streak:M.streak||0,timed:!!M.timed,tleft:M.tleft,tmax:M.tmax,seqPago:!!M.seqPago,surp:!!M.surp,t:Date.now()};}
+function resumeOk(){const r=P.resume;return !!(r&&r.ids&&r.ids.length&&r.res&&r.res.length<r.ids.length&&r.ids.every(id=>QB[id]));}
+function resumeMission(){
+  if(!resumeOk())return false;
+  const r=P.resume,th=themeOf(r.k);
+  stageEvent('reset');ST.scene='trilha';ST.n=r.ids.length;R.phase='idle';
+  ST.marks=r.res.map(x=>x&&x.ok?'ok':'no');ST.pp=ST.marks.length/ST.n;ST.target=ST.marks.filter(x=>x==='ok').length/ST.n;
+  V.m={k:r.k,th:th,ids:r.ids,i:r.res.length,res:r.res.slice(),coins:r.coins||0,stage:'q',timed:!!r.timed,tleft:r.tleft,tmax:r.tmax||75,paused:false,cur:null,streak:r.streak||0,say:{id:'retoma',txt:'Vamos continuar de onde você parou!'},bau:false,msg:'',seqPago:r.seqPago,surp:r.surp};
+  newQ();
+  if(V.m.timed&&V.m.i>0)startTimer();
+  return true;
+}
+function simBar(M){
+  const ok=M.res.filter(r=>r&&r.ok).length,pct=Math.round(M.i/M.ids.length*100);
+  return '<div class="simbar" role="img" aria-label="Pergunta '+(M.i+1)+' de '+M.ids.length+'"><div class="bar2"><i style="width:'+pct+'%"></i></div><span>Pergunta '+(M.i+1)+' de '+M.ids.length+' · acertos: '+ok+'</span></div>';
+}
+function simHist(){
+  const h=(P.sims||[]).slice(-5);
+  if(!h.length)return '';
+  return '<div class="hist" aria-label="Últimos simulados">'+h.map(x=>'<span class="chip">'+x.ok+'/'+x.n+'</span>').join('')+'</div>';
+}
+function viewSimChoose(M){
+  const last=(P.sims||[]).slice(-1)[0],best=(P.sims||[]).reduce((a,x)=>Math.max(a,Math.round(x.ok/x.n*100)),0);
+  return '<div class="stack" style="gap:14px"><button class="btn ghost sm" data-act="exit">Voltar</button>'+guide(FALAS.missao_sim)+
+   '<section class="card hot"><h2 style="margin-bottom:6px">Simulado do vestibulinho</h2><p>'+M.ids.length+' perguntas misturadas: Matemática 5, Português 6, História e Geografia 4, Ciências 5.</p>'+
+   '<p class="small muted" style="margin-top:8px">Sem dica e sem pausa de verdade: faça como na prova. No fim você vê a nota e o que revisar.</p>'+
+   (last?'<p class="small" style="margin-top:8px">Último: <b>'+last.ok+'/'+last.n+'</b>'+(best?' · Melhor: <b>'+best+'%</b>':'')+'</p>':'')+simHist()+'</section>'+
+   '<button class="btn mint pb" data-act="timed" data-v="1">Com relógio ('+fmtT(1800)+' min)</button><button class="btn pb" data-act="timed" data-v="0">Sem relógio</button>'+
+   '<p class="tnote">Cada acerto vale '+CFG.simAcerto+' moeda, dentro do limite diário. Não há baú neste modo.</p></div>';
+}
+function viewFimSim(){
+  const M=V.m,n=M.ids.length,ok=M.nOk,pct=Math.round(ok/n*100),nm={mat:'Matemática',por:'Português',his:'História e Geografia',cie:'Ciências'};
+  const verdict=pct>=80?'Excelente! Continue assim.':pct>=60?'Bom caminho. Revise os erros e suba mais.':pct>=40?'Dá para melhorar. Os erros são o seu mapa de estudo.':'Comece pelos erros: é por eles que você mais evolui.';
+  let h='<div class="stack" style="gap:14px"><div class="card hot" style="text-align:center"><h2 style="margin-bottom:6px">'+(M.timeout?'O tempo acabou':'Simulado concluído')+'</h2>'+
+   '<p class="big" style="margin:8px 0">'+ok+' de '+n+'</p><p>'+pct+'% de acertos</p><p class="small muted" style="margin-top:8px">'+verdict+'</p>'+
+   (M.prev?'<p class="small muted" style="margin-top:6px">Simulado anterior: '+M.prev.ok+' de '+M.prev.n+'</p>':'')+
+   (M.tmax&&M.timed?'<p class="small muted">Tempo usado: '+fmtT(M.tmax-M.tleft)+'</p>':'')+
+   '<p class="small muted" style="margin-top:6px">Na prova real a classificação depende da concorrência. Use esta nota para se comparar com você mesma.</p></div>'+
+   '<section class="card"><h3 style="margin-bottom:8px">Por matéria</h3>';
+  Object.keys(nm).forEach(k=>{const a=M.pm[k]||[0,0];if(!a[1])return;const pc=Math.round(a[0]/a[1]*100);
+    h+='<div class="simrow"><b>'+nm[k]+'</b><div class="bar2"><i style="width:'+pc+'%"></i></div><span>'+a[0]+'/'+a[1]+'</span></div>';});
+  h+='</section>';
+  h+='<p class="small muted" style="text-align:center">Moedas deste simulado: '+M.coins+' · Moedas de hoje: '+diaObj().c+' de '+CFG.capDia+'</p>'+guide(M.say.txt);
+  const rev=revIds().length;
+  h+=(rev?'<button class="btn coral pb" data-act="start" data-k="rev">Revisar erros ('+rev+')</button>':'')+
+     '<button class="btn gold pb" data-act="start" data-k="sim">Fazer outro simulado</button>'+
+     '<button class="btn pb" data-act="go" data-tab="missoes">Voltar à trilha</button></div>';
+  return h;
+}
+/* backup do progresso */
+function bkCode(){const j=JSON.stringify(P);return 'CMG1.'+b64u(j)+'.'+h53(j,3).toString(36);}
+function bkParse(txt){
+  txt=String(txt||'').trim().replace(/\s+/g,'');
+  const m=/^CMG1\.([A-Za-z0-9_-]+)\.([a-z0-9]+)$/.exec(txt);if(!m)return null;
+  let j;try{j=decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))));}catch(e){return null;}
+  if(h53(j,3).toString(36)!==m[2])return null;
+  let o;try{o=JSON.parse(j);}catch(e){return null;}
+  if(!o||typeof o!=='object'||typeof o.moedas!=='number'||!o.q||typeof o.q!=='object'||!o.av)return null;
+  return o;
+}
+function mergeSave(sv){
+  const d=padrao();
+  for(const k in sv){if(k==='av')d.av=Object.assign(d.av,sv.av);else d[k]=sv[k];}
+  if(!sv.rv2){d.rewards=padrao().rewards;d.rv2=1;}
+  return d;
+}
+let BK_PEND=null;
+function modalBackup(){
+  const when=P.bk?new Date(P.bk).toLocaleDateString('pt-BR'):'nunca';
+  modal('<h2>Backup do progresso</h2><p class="small muted">Seu progresso fica só neste aparelho. Copie o código abaixo e guarde em um lugar seguro, por exemplo mandando para você mesma. Último backup: '+when+'.</p>'+
+   '<textarea id="bkbox" readonly rows="4" style="width:100%;font:12px/1.3 monospace;background:#07101f;color:#fff7e3;border:0;padding:8px;word-break:break-all" onclick="this.select()">'+bkCode()+'</textarea>'+
+   '<button class="btn mint pb" data-act="bkcopy">Copiar código</button><button class="btn pb" data-act="bkdl">Baixar como arquivo</button>'+
+   '<h3>Restaurar</h3><p class="small muted">Cole o código aqui ou escolha o arquivo salvo. Isso substitui o progresso deste aparelho.</p>'+
+   '<textarea id="bkin" rows="3" placeholder="Cole o código que começa com CMG1." style="width:100%;font:12px/1.3 monospace;background:#fff7e3;color:#07101f;border:0;padding:8px"></textarea>'+
+   '<input type="file" accept=".txt,text/plain" onchange="var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){document.getElementById(\'bkin\').value=r.result;};r.readAsText(f);" style="margin:6px 0">'+
+   '<button class="btn gold pb" data-act="bkrestore">Restaurar progresso</button><button class="btn pb" data-act="close">Fechar</button>');
 }
 
 /* ===== modal ===== */
@@ -1669,7 +1893,7 @@ function installBox(){
 function modalSettings(){
   const tg=(id,rot,on)=>'<div class="toggle"><span>'+rot+'</span><button class="btn sm '+(on?'mint':'')+' pb-flat" data-act="tgl" data-id="'+id+'" aria-pressed="'+on+'">'+(on?'Ligado':'Desligado')+'</button></div>';
   modal('<h2>Opções</h2>'+tg('sons','Sons',P.sons)+tg('voz','Falas gravadas do guia',P.voz)+(TTS?tg('vozAparelho','Voz do aparelho quando não houver gravação',P.vozAparelho)+tg('leAuto','Ler perguntas em voz alta sozinho',P.leAuto):'')+tg('reduz','Menos animações',P.reduz)+
-   installBox()+'<p class="small muted">Seu progresso fica salvo neste aparelho.</p><button class="btn pb" data-act="menu">Voltar ao menu</button><button class="btn coral pb" data-act="reset">Recomeçar do zero</button><button class="btn gold pb" data-act="close">Fechar</button>');
+   installBox()+'<p class="small muted">Seu progresso fica salvo neste aparelho.</p><button class="btn pb" data-act="menu">Voltar ao menu</button><button class="btn mint pb" data-act="backup">Backup do progresso</button><button class="btn coral pb" data-act="reset">Recomeçar do zero</button><button class="btn gold pb" data-act="close">Fechar</button>');
 }
 const INTRO=['boas_vindas','intro_2','intro_3','intro_4','intro_5','intro_6'];
 let INTRO_I=0;
@@ -1794,10 +2018,27 @@ const ACT={
   convidada:function(){P.intro=1;V.say=null;save();modal('');V.tab='missoes';toast('Pode jogar! Nome e visual você muda depois.');render();},
   go:function(d){V.m=null;clearInterval(TM);V.tab=d.tab;V.edit=false;V.sel=null;if(d.tab==='base'&&!V.say)V.say=say(rid('volta',4));render();},
   start:function(d){
-    if(d.k==='rapido'){V.m={k:'rapido',stage:'choose',ids:pickIds('rapido'),i:0,res:[],coins:0,cur:null,streak:0};render();return;}
-    startMission(d.k,false);render();
+    if(d.k==='rapido'||d.k==='sim'){V.m={k:d.k,stage:'choose',ids:pickIds(d.k),i:0,res:[],coins:0,cur:null,streak:0};render();return;}
+    startMission(d.k,d.t==='1');render();
   },
-  timed:function(d){startMission('rapido',d.v==='1',V.m&&V.m.ids);render();},
+  timed:function(d){startMission(V.m.k,d.v==='1',V.m&&V.m.ids);render();},
+  continuar:function(){if(!resumeMission())toast('Não deu para continuar essa missão.');render();},
+  descartar:function(){P.resume=null;save();render(true);},
+  bausemana:function(){
+    const t=trl();if(t.bau||!TRI_K.every(k=>t.p[k]))return;
+    if(restaHoje()<=0){toast('A meta de moedas de hoje já foi batida. Abra o baú amanhã!');return;}
+    t.bau=1;ganhar(CFG.semana);save();render(true);toast('Baú da semana aberto!');
+  },
+  backup:function(){modalBackup();},
+  bkcopy:function(){P.bk=Date.now();save();const t=bkCode();try{navigator.clipboard.writeText(t).then(()=>toast('Código copiado!'),()=>{const b=document.getElementById('bkbox');if(b){b.select();}toast('Selecione e copie o código.');});}catch(e){const b=document.getElementById('bkbox');if(b){b.select();}toast('Selecione e copie o código.');}},
+  bkdl:function(){P.bk=Date.now();save();try{const b=new Blob([bkCode()],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cofre-progresso-'+diaKey()+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);toast('Arquivo baixado.');}catch(e){toast('Não consegui baixar. Use Copiar código.');}},
+  bkrestore:function(){
+    const el=document.getElementById('bkin'),o=bkParse(el?el.value:'');
+    if(!o){toast('Código inválido ou incompleto.');return;}
+    BK_PEND=o;const nq=Object.keys(o.q||{}).length;
+    modal('<h2>Restaurar este progresso?</h2><p>Ele tem <b>'+o.moedas+'</b> moedas e '+nq+' perguntas treinadas. O progresso atual deste aparelho será substituído.</p><button class="btn coral pb" data-act="bkok">Sim, restaurar</button><button class="btn pb" data-act="backup">Cancelar</button>');
+  },
+  bkok:function(){if(!BK_PEND)return;P=mergeSave(BK_PEND);BK_PEND=null;save();V.m=null;V.sel=null;V.tab='base';modal('');render();toast('Progresso restaurado!');},
   ans:function(d){answerMC(+d.k);render(true);showFb();},
   key:function(d){const M=V.m,C=M.cur,q=QB[M.ids[M.i]];if(C.done||C.typed.length>=q.ans.length)return;C.typed+=d.d;snd('tap');render(true);},
   kdel:function(){const M=V.m,C=M.cur;if(C.done||C.typed.length<=C.pre)return;C.typed=C.typed.slice(0,-1);render(true);},
