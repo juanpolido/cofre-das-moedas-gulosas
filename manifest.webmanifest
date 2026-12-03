@@ -1,6 +1,6 @@
 {
  "name": "O Cofre das Moedas Gulosas",
- "short_name": "Cofre",
+ "short_name": "Cofre das Moedas Gulosas",
  "description": "Jogo de estudo para o vestibulinho da ETEC: Matemática e História com moedas, avatar e decoração.",
  "lang": "pt-BR",
  "dir": "ltr",
@@ -9,8 +9,8 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#1b0d22",
- "theme_color": "#1b0d22",
+ "background_color": "#180a2e",
+ "theme_color": "#180a2e",
  "categories": [
   "education",
   "games"
